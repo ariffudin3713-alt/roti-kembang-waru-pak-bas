@@ -1,9 +1,23 @@
 (() => {
   'use strict';
 
-  /* ---------- 1. MOBILE NAVIGATION ---------- */
+  /* ---------- 1. FLOATING NAVIGATION, SCROLLSPY & FLOATING ORDER SHORTCUT ---------- */
+  const topNav = document.getElementById('top-nav');
   const navToggle = document.querySelector('.top-nav__toggle');
   const navList = document.getElementById('nav-daftar');
+  const navLinks = [...document.querySelectorAll('.top-nav__link')];
+  const floatOrder = document.getElementById('float-order');
+  const floatOrderLabel = document.getElementById('float-order-label');
+  const floatOrderBadge = document.getElementById('float-order-badge');
+  const footerEl = document.querySelector('.footer');
+  const orderBoxEl = document.querySelector('.order-box');
+
+  function closeMobileNav() {
+    if (!navList || !navToggle) return;
+    navList.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = 'Menu';
+  }
 
   if (navToggle && navList) {
     navToggle.addEventListener('click', () => {
@@ -13,13 +27,66 @@
     });
 
     navList.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navList.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.textContent = 'Menu';
-      });
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navList.classList.contains('is-open') && topNav && !topNav.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+        closeMobileNav();
+        navToggle.focus();
+      }
     });
   }
+
+  const trackedSections = navLinks
+    .map((link) => {
+      const id = (link.getAttribute('href') || '').replace('#', '');
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
+  function syncFloatingChrome() {
+    const vh = window.innerHeight;
+
+    if (footerEl) {
+      const fRect = footerEl.getBoundingClientRect();
+      if (topNav) {
+        topNav.classList.toggle('is-on-gold', fRect.top <= 44 && fRect.bottom > 20);
+      }
+      if (floatOrder) {
+        floatOrder.classList.toggle('is-on-gold', fRect.top <= vh - 20);
+      }
+    }
+
+    if (floatOrder && orderBoxEl) {
+      const oRect = orderBoxEl.getBoundingClientRect();
+      const insideOrder = oRect.top < vh * 0.68 && oRect.bottom > vh * 0.32;
+      floatOrder.classList.toggle('is-at-target', insideOrder);
+    }
+
+    const probeY = vh * 0.32;
+    let activeLink = null;
+    for (const item of trackedSections) {
+      const rect = item.el.getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom > 80) {
+        activeLink = item.link;
+      }
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-current', link === activeLink);
+    });
+  }
+
+  window.addEventListener('scroll', syncFloatingChrome, { passive: true });
+  window.addEventListener('resize', syncFloatingChrome, { passive: true });
+  syncFloatingChrome();
 
   /* ---------- 2. SCROLL REVEAL OBSERVER (WITH STAGGER) ---------- */
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -393,6 +460,45 @@
   renderOctofoil();
   startAutoTour();
 
+  /* ---------- 3B. MOBILE CHARCOAL KITCHEN TABS (ADON / BAKAR / KEMAS) ---------- */
+  const craftTabBtns = [...document.querySelectorAll('[data-craft-tab]')];
+  const craftPanels = [...document.querySelectorAll('[data-craft-panel]')];
+
+  function selectCraftStage(stageKey, scrollToTop = false) {
+    craftTabBtns.forEach((btn) => {
+      const active = btn.dataset.craftTab === stageKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    craftPanels.forEach((panel) => {
+      const active = panel.dataset.craftPanel === stageKey;
+      panel.classList.toggle('is-active', active);
+      if (active) {
+        panel.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      }
+    });
+
+    if (scrollToTop) {
+      const dapurSec = document.getElementById('dapur');
+      if (dapurSec && window.innerWidth <= 720) {
+        dapurSec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  craftTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectCraftStage(btn.dataset.craftTab || 'adon');
+    });
+  });
+
+  document.querySelectorAll('[data-craft-goto]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectCraftStage(btn.dataset.craftGoto || 'adon', true);
+    });
+  });
+
   /* ---------- 4. INTERACTIVE PRE-ORDER CALCULATOR & SELLER CONTACT ---------- */
   const PACKAGES = [
     { id: 'satuan', nama: 'Satuan Hangat Tungku', biji: 1, harga: 2500 },
@@ -560,6 +666,17 @@
 
     const totals = computeTotals();
     if (sumBijiEl) sumBijiEl.textContent = `${totals.totalBiji} buah`;
+    if (floatOrder && floatOrderLabel && floatOrderBadge) {
+      if (totals.totalBiji > 0) {
+        floatOrderLabel.textContent = 'Pesan';
+        floatOrderBadge.textContent = `${totals.totalBiji}`;
+        floatOrder.setAttribute('aria-label', `Lompat ke meja pesan roti (${totals.totalBiji} buah dipilih)`);
+      } else {
+        floatOrderLabel.textContent = 'Pesan roti';
+        floatOrderBadge.textContent = '';
+        floatOrder.setAttribute('aria-label', 'Lompat ke meja pesan roti');
+      }
+    }
     if (sumHargaEl) {
       const nextText = formatRupiah(totals.totalHarga);
       if (sumHargaEl.textContent !== nextText) {
@@ -700,6 +817,11 @@
 
       window.open('https://www.instagram.com/rotikembangwaru_pakbas/', '_blank', 'noopener,noreferrer');
     });
+  }
+
+  const previewDrawer = document.getElementById('preview-drawer');
+  if (previewDrawer && window.innerWidth <= 720) {
+    previewDrawer.open = false;
   }
 
   setDefaultDate();

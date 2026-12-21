@@ -16,6 +16,21 @@
   <a class="skip-link" href="#konten-utama">Lewati ke isi utama</a>
 
   <header class="hero" id="beranda">
+    <nav class="top-nav" id="top-nav" aria-label="Navigasi utama">
+      <a class="top-nav__home" href="#beranda">Pak Bas · Kotagede</a>
+      <button class="top-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-daftar">
+        Menu
+      </button>
+      <ul class="top-nav__list" id="nav-daftar">
+        <li><a class="link top-nav__link" href="#filosofi">Filosofi</a></li>
+        <li><a class="link top-nav__link" href="#dapur">Dapur</a></li>
+        <li><a class="link top-nav__link" href="#pesan">Pesan</a></li>
+        <li><a class="link top-nav__link" href="#cerita">Cerita</a></li>
+        <li><a class="link top-nav__link" href="#rute">Rute</a></li>
+        <li><a class="link top-nav__link" href="#tanya">Tanya</a></li>
+      </ul>
+    </nav>
+
     <div class="hero__media">
       <img
         src="assets/roti-hero.jpg"
@@ -25,20 +40,6 @@
         decoding="async"
         alt="Tiga roti kembang waru berkelopak delapan berwarna cokelat keemasan di samping cetakan besi tempa dan tungku bara arang"
       >
-      <nav class="top-nav" aria-label="Navigasi utama">
-        <a class="top-nav__home" href="#beranda">Pak Bas · Kotagede</a>
-        <button class="top-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-daftar">
-          Menu
-        </button>
-        <ul class="top-nav__list" id="nav-daftar">
-          <li><a class="link" href="#filosofi">Filosofi</a></li>
-          <li><a class="link" href="#dapur">Dapur</a></li>
-          <li><a class="link" href="#pesan">Pesan</a></li>
-          <li><a class="link" href="#cerita">Cerita</a></li>
-          <li><a class="link" href="#rute">Rute</a></li>
-          <li><a class="link" href="#tanya">Tanya</a></li>
-        </ul>
-      </nav>
     </div>
 
     <div class="hero__band wrap">
@@ -190,9 +191,14 @@
         <p class="lead" data-reveal>
           Tidak ada oven listrik maupun pengukur suhu digital di rumah Kampung Bumen. Pak Bas dan Bu Gidah menakar kematangan dari suara desis cetakan besi dan wangi mentega di atas kayu arang.
         </p>
+        <div class="craft-tabs" role="tablist" aria-label="Tahap pembuatan roti">
+          <button class="craft-tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tahap-adon" data-craft-tab="adon">Adon</button>
+          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-bakar" data-craft-tab="bakar">Bakar</button>
+          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-kemas" data-craft-tab="kemas">Kemas</button>
+        </div>
       </div>
 
-      <article class="craft__row">
+      <article class="craft__row is-active" id="tahap-adon" data-craft-panel="adon">
         <figure class="craft__media shutter" data-reveal>
           <img
             src="assets/roti-hero.jpg"
@@ -211,10 +217,13 @@
           <p>
             Takaran adonan dijaga tetap sama seperti panggangan pertama tahun 1983 agar pori-pori roti padat namun lembut ketika disantap bersama teh hangat.
           </p>
+          <div class="craft__mobile-foot">
+            <button class="link-plain small" type="button" data-craft-goto="bakar">Tahap berikutnya: Bakar →</button>
+          </div>
         </div>
       </article>
 
-      <article class="craft__row craft__row--reverse">
+      <article class="craft__row craft__row--reverse" id="tahap-bakar" data-craft-panel="bakar">
         <figure class="craft__media shutter" data-reveal>
           <img
             src="assets/dapur-arang.jpg"
@@ -233,10 +242,13 @@
           <p>
             Panas dua arah dari kayu arang mematangkan kelopak roti secara merata dan meninggalkan wangi panggangan klasik yang tidak bisa ditiru oven gas modern.
           </p>
+          <div class="craft__mobile-foot">
+            <button class="link-plain small" type="button" data-craft-goto="kemas">Tahap berikutnya: Kemas →</button>
+          </div>
         </div>
       </article>
 
-      <article class="craft__row">
+      <article class="craft__row" id="tahap-kemas" data-craft-panel="kemas">
         <figure class="craft__media shutter" data-reveal>
           <img
             src="assets/besek-oleh-oleh.jpg"
@@ -255,6 +267,9 @@
           <p>
             Tanpa perlu masuk lemari pendingin, roti siap dibawa bepergian jauh maupun dijadikan ubo rampe kenduri dan hantaran adat Jawa.
           </p>
+          <div class="craft__mobile-foot">
+            <a class="link-plain small" href="#pesan">Pesan panggangan hangat →</a>
+          </div>
         </div>
       </article>
     </section>
@@ -265,7 +280,7 @@
         <div class="menu-list">
           <h2 class="head" id="judul-pesan" data-reveal>Menu dan pesanan</h2>
           <p class="menu-list__sub" data-reveal>
-            Satu rasa klasik orisinal sejak 1983. Klik tombol tambah pada menu untuk langsung memasukkan paket ke kalkulator pesanan.
+            Satu rasa klasik orisinal sejak 1983. Pilih paket harian, kotak oleh-oleh, atau besek tradisi untuk langsung menyusun pesanan ke penjual.
           </p>
 
           <div class="menu-group">
@@ -429,10 +444,13 @@
               <input class="field" id="input-catatan" name="catatan" type="text" placeholder="Contoh: Diambil pukul 15.00 WIB selagi hangat">
             </div>
 
-            <div class="order-form__row">
-              <label class="small" for="preview-pesan">Pratinjau pesan otomatis ke penjual</label>
-              <textarea class="field order-form__preview" id="preview-pesan" rows="5" readonly></textarea>
-            </div>
+            <details class="preview-drawer" id="preview-drawer" open>
+              <summary class="small muted">Lihat pratinjau pesan otomatis ke penjual</summary>
+              <div class="order-form__row preview-drawer__body">
+                <label class="small sr-only" for="preview-pesan">Pratinjau pesan otomatis ke penjual</label>
+                <textarea class="field order-form__preview" id="preview-pesan" rows="5" readonly></textarea>
+              </div>
+            </details>
 
             <div class="order-actions">
               <button class="button order-actions__main" type="submit" id="btn-kirim-wa">
@@ -759,6 +777,14 @@
       </div>
     </div>
   </footer>
+
+  <a class="float-order nums" id="float-order" href="#pesan" aria-label="Lompat ke meja pesan roti">
+    <svg class="float-order__icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 7V5.5a5 5 0 0 1 10 0V7h2.5l-1.2 10.5H3.7L2.5 7H5Zm2 0h6V5.5a3 3 0 0 0-6 0V7Z" fill="currentColor"/>
+    </svg>
+    <span class="float-order__label" id="float-order-label">Pesan</span>
+    <span class="float-order__badge" id="float-order-badge">10</span>
+  </a>
 
   <script src="app.js" defer></script>
 </body>

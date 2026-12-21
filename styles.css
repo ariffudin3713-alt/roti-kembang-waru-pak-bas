@@ -18,8 +18,8 @@
 
   /* Strict 5-step fluid type scale */
   --step-small: clamp(0.875rem, 0.84rem + 0.14vw, 0.9375rem);
-  --step-body: clamp(1.0625rem, 1rem + 0.24vw, 1.1875rem);
-  --step-lead: clamp(1.25rem, 1.12rem + 0.65vw, 1.625rem);
+  --step-body: clamp(1rem, 0.96rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.1875rem, 1.08rem + 0.65vw, 1.625rem);
   --step-head: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
   --step-display: clamp(3.35rem, 11.4vw, 10.6rem);
 
@@ -113,7 +113,19 @@ a {
 }
 
 :target {
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 4rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 ::selection {
@@ -303,43 +315,139 @@ p {
 }
 
 .top-nav {
-  position: absolute;
-  top: 1.25rem;
-  left: var(--margin);
-  right: var(--margin);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: max(0.85rem, env(safe-area-inset-top)) var(--margin) 0.65rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  z-index: 10;
+  background: transparent;
+  pointer-events: none;
+  z-index: 45;
 }
 
 .top-nav__home {
-  padding: 0.45rem 0.85rem;
-  background: var(--scrim);
+  pointer-events: auto;
+  padding: 0.35rem 0;
+  background: transparent;
   color: var(--ink);
   font-size: var(--step-small);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 240ms var(--ease-fluid), opacity 240ms ease;
 }
 
 .top-nav__toggle {
+  pointer-events: auto;
   display: none;
   min-height: 2.75rem;
-  padding: 0.45rem 1rem;
-  background: var(--scrim);
+  padding: 0.35rem 0.25rem;
+  background: transparent;
   color: var(--ink);
   font-size: var(--step-small);
-  font-weight: 500;
+  font-weight: 600;
+  transition: color 240ms var(--ease-fluid);
 }
 
 .top-nav__list {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--scrim);
+  gap: 1.45rem;
+  padding: 0.35rem 0;
+  background: transparent;
+  color: var(--body-ink);
   font-size: var(--step-small);
+  font-weight: 500;
+  transition: color 240ms var(--ease-fluid);
+}
+
+.top-nav__link.is-current {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.top-nav.is-on-gold .top-nav__home,
+.top-nav.is-on-gold .top-nav__toggle,
+.top-nav.is-on-gold .top-nav__list,
+.top-nav.is-on-gold .top-nav__link.is-current {
+  color: var(--bg);
+}
+
+/* Floating Persistent Order Shortcut */
+.float-order {
+  position: fixed;
+  right: var(--margin);
+  bottom: max(1.05rem, env(safe-area-inset-bottom));
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-small);
+  font-weight: 600;
+  border-radius: var(--radius);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 360ms var(--ease-expo), opacity 280ms var(--ease-fluid), background-color 260ms var(--ease-fluid), color 260ms var(--ease-fluid);
+}
+
+.float-order:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .float-order:hover {
+    background: #ffe685;
+    transform: translateY(-2px);
+  }
+}
+
+.float-order__icon {
+  flex-shrink: 0;
+}
+
+.float-order__badge {
+  padding: 0.12rem 0.45rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 260ms var(--ease-fluid), color 260ms var(--ease-fluid);
+}
+
+.float-order__badge:empty {
+  display: none;
+}
+
+.float-order.is-on-gold {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .float-order.is-on-gold:hover {
+    background: var(--surface);
+  }
+}
+
+.float-order.is-on-gold .float-order__badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.float-order.is-at-target {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
 }
 
 .hero__band {
@@ -730,6 +838,11 @@ p {
   max-width: 52ch;
 }
 
+.craft-tabs,
+.craft__mobile-foot {
+  display: none;
+}
+
 .craft__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1050,6 +1163,15 @@ p {
   min-height: 7.2rem;
   font-size: var(--step-small);
   line-height: 1.45;
+}
+
+.preview-drawer summary {
+  cursor: pointer;
+  padding-block: 0.25rem;
+}
+
+.preview-drawer__body {
+  margin-top: 0.5rem;
 }
 
 .order-actions {
@@ -1400,7 +1522,7 @@ p {
 
 .footer__inner {
   width: 100%;
-  padding-block: 3.5rem 2rem;
+  padding-block: 3.5rem 4.75rem;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 3rem;
@@ -1589,6 +1711,7 @@ p {
   .petal-card__progress,
   .route-panel p,
   .faq__icon,
+  .float-order,
   #sum-harga {
     transition: none;
   }
@@ -1599,8 +1722,12 @@ p {
   }
 }
 
-/* ---------- RESPONSIVE: Tablet & Phone Compositions ---------- */
+/* ---------- RESPONSIVE: Tablet & Dedicated Per-Page Phone Compositions ---------- */
 @media (max-width: 1024px) {
+  .hero__band {
+    padding-bottom: 4.75rem;
+  }
+
   .showcase__stage {
     grid-template-columns: 1fr;
   }
@@ -1634,8 +1761,13 @@ p {
 }
 
 @media (max-width: 720px) {
-  .hero__media {
-    height: 50svh;
+  :root {
+    --section: 3.25rem;
+  }
+
+  /* Floating Top Shortcuts (No Background Box on Triggers) */
+  .top-nav {
+    padding: max(0.7rem, env(safe-area-inset-top)) var(--margin) 0.5rem;
   }
 
   .top-nav__toggle {
@@ -1645,44 +1777,201 @@ p {
 
   .top-nav__list {
     display: none;
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    right: 0;
-    left: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding: 1rem;
+    position: fixed;
+    top: calc(max(0.7rem, env(safe-area-inset-top)) + 2.6rem);
+    right: var(--margin);
+    left: var(--margin);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.9rem;
     background: var(--bg);
+    color: var(--body-ink);
   }
 
   .top-nav__list.is-open {
-    display: flex;
+    display: grid;
+  }
+
+  .top-nav.is-on-gold .top-nav__list.is-open,
+  .top-nav.is-on-gold .top-nav__list.is-open .top-nav__link.is-current {
+    color: var(--ink);
   }
 
   .top-nav__list a {
-    display: block;
-    padding: 0.65rem 0.5rem;
-    font-size: var(--step-body);
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    font-size: var(--step-small);
+    text-decoration: none;
+  }
+
+  .top-nav__list .top-nav__link.is-current {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Page 1: Compact 1-Screen Hero */
+  .hero__media {
+    height: 44svh;
+    min-height: 240px;
+  }
+
+  .hero__band {
+    padding-top: 1.15rem;
+    padding-bottom: 4.85rem;
+    gap: 1rem;
   }
 
   .hero__bar {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero__lead {
+    font-size: 1.15rem;
+    line-height: 1.38;
   }
 
   .hero__actions {
     flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* Page 2: Compact Heritage + 2-Up Archival Gallery */
+  .intro__grid {
+    row-gap: 1.4rem;
+  }
+
+  .intro__pin {
+    gap: 0.85rem;
+  }
+
+  .intro__highlights {
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .intro__stat {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .intro__stream {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
   .intro__shot--archival,
   .intro__shot--brick {
     max-width: 100%;
+    margin-left: 0;
+    gap: 0.5rem;
+  }
+
+  .intro__shot--archival img,
+  .intro__shot--brick img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Page 3: Unified 1-Screen 8-Petal Compass + Meaning Card */
+  .showcase__grid {
+    row-gap: 1.1rem;
+  }
+
+  .showcase__left {
+    gap: 0.8rem;
+  }
+
+  .petal-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .petal-nav__btn {
+    min-height: 2.6rem;
+    padding: 0.35rem 0.25rem;
+    text-align: center;
+    font-size: var(--step-small);
+  }
+
+  .petal-nav__btn.is-active {
+    transform: none;
+  }
+
+  .showcase__stage {
+    gap: 0.95rem;
+  }
+
+  .octofoil {
+    max-width: 244px;
+  }
+
+  .petal-card {
+    padding: 1.15rem 1.2rem;
+    min-height: 12.2rem;
+    gap: 0.65rem;
+  }
+
+  .petal-step-btn {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+
+  /* Page 4: Interactive 1-Screen Charcoal Kitchen Tabs (Adon · Bakar · Kemas) */
+  .craft {
+    padding-bottom: var(--section);
+  }
+
+  .craft__intro {
+    padding-bottom: 1.1rem;
+    row-gap: 0.75rem;
   }
 
   .craft__intro .head,
   .craft__intro .lead {
     grid-column: 1 / 13;
+  }
+
+  .craft__intro .lead {
+    font-size: var(--step-body);
+    line-height: 1.45;
+  }
+
+  .craft-tabs {
+    grid-column: 1 / 13;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  .craft-tabs__btn {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.5rem;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: var(--step-small);
+    font-weight: 500;
+    transition: background-color 280ms var(--ease-fluid), color 280ms var(--ease-fluid);
+  }
+
+  .craft-tabs__btn.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .js .craft__row {
+    display: none;
+    margin-inline: var(--margin);
+    background: var(--surface);
+  }
+
+  .js .craft__row.is-active {
+    display: grid;
   }
 
   .craft__row {
@@ -1695,23 +1984,101 @@ p {
   }
 
   .craft__media {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     min-height: 0;
   }
 
-  .order-form__two {
-    grid-template-columns: 1fr;
+  .craft__copy {
+    padding: 1.2rem;
+    gap: 0.7rem;
   }
 
-  .menu-list__photo {
-    max-width: 75%;
+  .craft__verb {
+    font-size: var(--step-head);
+  }
+
+  .craft__copy .lead {
+    font-size: var(--step-body);
+  }
+
+  .craft__mobile-foot {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 0.2rem;
+  }
+
+  /* Page 5: Streamlined Single-Flow Order Calculator (No Duplicated Menu List) */
+  .menu-order__grid {
+    row-gap: 0.85rem;
+  }
+
+  .menu-list {
+    gap: 0.45rem;
+  }
+
+  .menu-group,
+  .menu-list__photo,
+  .order-box > p.muted {
+    display: none;
+  }
+
+  .order-box {
+    padding: 1.15rem;
+    gap: 0.95rem;
+  }
+
+  .order-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .preset-btn {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.4rem;
+    text-align: center;
+    line-height: 1.22;
+  }
+
+  .qty-btn {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+
+  .order-form__two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .order-form__two .field {
+    padding-inline: 0.55rem;
+    font-size: var(--step-small);
+  }
+
+  /* Page 6: Compact Story & 1-Screen Alley Route Card */
+  .about__top {
+    margin-bottom: 1.35rem;
+    gap: 0.75rem;
+  }
+
+  .about__top .lead {
+    font-size: var(--step-body);
+  }
+
+  .about__mosaic {
+    row-gap: 1.15rem;
   }
 
   .about__caption-box {
     position: static;
     max-width: none;
-    margin-top: 0.85rem;
+    margin-top: 0;
+    padding: 0.95rem 1.05rem;
     background: var(--bg);
+  }
+
+  .about__map-tile svg {
+    max-height: 175px;
   }
 
   .visit {
@@ -1721,33 +2088,51 @@ p {
 
   .visit__media {
     position: relative;
-    height: 54svh;
+    height: 26svh;
+    min-height: 168px;
   }
 
   .visit__wrap {
     padding-top: 0;
-    padding-bottom: 3.5rem;
-    margin-top: -3.5rem;
+    padding-bottom: 2.5rem;
+    margin-top: -2.25rem;
   }
 
   .visit__card {
     max-width: none;
-    padding: 1.5rem;
+    padding: 1.3rem;
+    gap: 1rem;
   }
 
+  .route-panel {
+    min-height: 6.2rem;
+    padding: 0.85rem 0.95rem;
+  }
+
+  /* Page 7: Clean 1-Screen FAQ & Compact Footer */
   .faq__right {
-    order: -1;
+    display: none;
   }
 
-  .faq__tall img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
+  .faq__left {
+    gap: 1.15rem;
   }
 
-  .faq__inset {
-    left: auto;
-    right: 0;
-    width: 40%;
+  .faq__list {
+    gap: 0.7rem;
+  }
+
+  .faq__item {
+    padding: 0.95rem 1.05rem;
+  }
+
+  .footer {
+    min-height: auto;
+  }
+
+  .footer__inner {
+    padding-block: 2.5rem 4.85rem;
+    gap: 1.75rem;
   }
 
   .footer__col {

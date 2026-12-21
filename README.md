@@ -28,7 +28,9 @@ Website ini dirancang bukan sekadar brosur profil statis, melainkan **jembatan t
 - Pengunjung disambut animasi delapan kelopak yang berputar otomatis secara halus sejak halaman dibuka (*Bumi, Air, Angin, Api, Matahari, Bulan, Bintang, Langit*), jeda otomatis saat kursor diarahkan untuk membaca, serta tetap dapat memilih kelopak mana saja secara langsung melalui roda roti, daftar unsur, atau panah navigasi.
 - Mendukung navigasi penuh menggunakan papan ketik (`Tab`, `Enter`, `Space`) dan atribut aksesibilitas ARIA (`role="tablist"`, `aria-live="polite"`).
 
-### B. Meja Pesan Langsung & Hubungi Penjual (`#pesan`)
+### B. Meja Pesan Langsung, Shortcut Melayang, & Hubungi Penjual (`#pesan`)
+- **Tombol Shortcut Pesan Menggambang**: Mengikuti ke mana pun halaman digeser (*scroll*) lengkap dengan penghitung jumlah roti aktif secara *real-time*, otomatis merunduk saat pengunjung sudah tiba di formulir `#pesan` agar tidak menghalangi tombol kirim, serta otomatis membalik kontras warna di atas *footer* emas.
+- **Navigasi Shortcut Melayang Tanpa Latar**: Tautan pintas bagian melayang bersih tanpa kotak latar di bagian atas layar, lengkap dengan penanda bagian aktif (*scrollspy*) dan panel lompat cepat 2 kolom di ponsel.
 - **Daftar Paket Nyata**: Mulai dari *Satuan Hangat Tungku* (`Rp2.500`), *Kotak Oleh-Oleh Isi 10* (`Rp25.000`), *Besek Bambu Tradisi Isi 16* (`Rp45.000`), hingga *Paket Kenduri 50 Buah* dan *Paket Hajatan Adat 100 Buah*.
 - **Kalkulator Pre-Order Otomatis**: Menghitung total jumlah buah roti, estimasi biaya dalam Rupiah, **rekomendasi waktu pemesanan** berdasarkan kapasitas tungku arang (pesan hari ini, H-1, atau H-2), serta **estimasi tanggal batas ketahanan alami di suhu ruang** (5–7 hari tanpa pengawet sejak tanggal ambil).
 - **Integrasi Langsung ke Penjual**:
@@ -47,7 +49,7 @@ Website ini dirancang bukan sekadar brosur profil statis, melainkan **jembatan t
   - Hijau daun waru tua (`#133621` & `#1a4429`) berpadu dengan kuning keemasan bunga waru dan kulit roti panggang (`#f4d96c`), selaras dengan nuansa pusaka Mataram Yogyakarta.
   - Rasio kontras teks utama terhadap latar mencapai **9,5 : 1** (melampaui standar aksesibilitas WCAG AAA).
 - **Tipografi Bersih & Terukur**: Menggunakan keluarga huruf **Clash Grotesk** dalam skala 5 ukuran terstruktur dengan angka sejajar (`tabular-nums`) pada seluruh daftar harga, jam buka, dan kalkulator.
-- **Responsif & Aksesibel**: Tata letak beradaptasi penuh pada layar desktop (`1440px`), tablet (`768px`), dan ponsel (`390px`), dilengkapi `skip-link`, fokus keyboard jelas, serta dukungan penuh terhadap `prefers-reduced-motion`.
+- **Responsif & Tampilan Khusus Mobile per Bagian**: Tata letak beradaptasi penuh pada layar desktop (`1440px`), tablet (`768px`), dan ponsel (`390px`) — di mana pada layar ponsel setiap topik dirancang khusus agar ringkas per layar (roda *Asta Brata* menyatu dengan kartu makna, *tab* interaktif *Adon / Bakar / Kemas* di bagian Dapur, serta kalkulator pesanan tunggal tanpa daftar menu ganda), dilengkapi `skip-link`, fokus keyboard jelas, dan dukungan `prefers-reduced-motion`.
 
 ---
 
