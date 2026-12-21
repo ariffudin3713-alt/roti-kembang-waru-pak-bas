@@ -3,6 +3,7 @@
 
   /* ---------- 1. FLOATING NAVIGATION, SCROLLSPY & FLOATING ORDER SHORTCUT ---------- */
   const topNav = document.getElementById('top-nav');
+  const scrollProgress = document.getElementById('scroll-progress');
   const navToggle = document.querySelector('.top-nav__toggle');
   const navList = document.getElementById('nav-daftar');
   const navLinks = [...document.querySelectorAll('.top-nav__link')];
@@ -54,11 +55,21 @@
 
   function syncFloatingChrome() {
     const vh = window.innerHeight;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+    if (scrollProgress) {
+      scrollProgress.style.setProperty('--scroll-p', progress.toFixed(4));
+    }
 
     if (footerEl) {
       const fRect = footerEl.getBoundingClientRect();
+      const topOnGold = fRect.top <= 44 && fRect.bottom > 20;
       if (topNav) {
-        topNav.classList.toggle('is-on-gold', fRect.top <= 44 && fRect.bottom > 20);
+        topNav.classList.toggle('is-on-gold', topOnGold);
+      }
+      if (scrollProgress) {
+        scrollProgress.classList.toggle('is-on-gold', fRect.top <= 6 && fRect.bottom > 0);
       }
       if (floatOrder) {
         floatOrder.classList.toggle('is-on-gold', fRect.top <= vh - 20);
@@ -88,17 +99,59 @@
   window.addEventListener('resize', syncFloatingChrome, { passive: true });
   syncFloatingChrome();
 
-  /* ---------- 2. SCROLL REVEAL OBSERVER (WITH STAGGER) ---------- */
+  /* ---------- 2. SCROLL REVEAL, INK-FILL, STAT COUNT-UP & MAP DRAW ---------- */
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const revealEls = [...document.querySelectorAll('[data-reveal]')];
+  const revealEls = [...document.querySelectorAll('[data-reveal], [data-craft-copy]')];
 
   document.querySelectorAll('section').forEach((sec) => {
     const items = [...sec.querySelectorAll('[data-reveal]')];
     items.forEach((el, i) => {
-      const delay = Math.min(i, 3) * 85;
+      const delay = Math.min(i, 4) * 75;
       el.style.setProperty('--reveal-delay', `${delay}ms`);
     });
   });
+
+  if (CSS.supports('animation-timeline: view()') && !reducedMotion.matches) {
+    document.querySelectorAll('[data-fill]').forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      words.forEach((word, i) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        el.append(span, i < words.length - 1 ? ' ' : '');
+      });
+      el.classList.add('is-filling');
+    });
+  }
+
+  function animateStatValue(el) {
+    if (el.dataset.counted === '1') return;
+    el.dataset.counted = '1';
+    const to = Number(el.dataset.countTo || 0);
+    const from = Number(el.dataset.countFrom || 0);
+    const prefix = el.dataset.countPrefix || '';
+    const suffix = el.dataset.countSuffix || '';
+    const useIdFmt = el.dataset.countFormat === 'id';
+    const fmt = (n) => (useIdFmt ? new Intl.NumberFormat('id-ID').format(n) : String(n));
+    const start = performance.now();
+    const duration = 950;
+
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(from + (to - from) * eased);
+      el.textContent = `${prefix}${fmt(val)}${suffix}`;
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = `${prefix}${fmt(to)}${suffix}`;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const statVals = [...document.querySelectorAll('[data-count-to]')];
+  const kotagedeMap = document.getElementById('kotagede-map');
 
   function sweepReveals() {
     const cutoff = window.innerHeight + 120;
@@ -119,16 +172,49 @@
           }
         }
       },
-      { rootMargin: '0px 0px 240px 0px', threshold: 0.01 }
+      { rootMargin: '0px 0px 200px 0px', threshold: 0.01 }
     );
     revealEls.forEach((el) => io.observe(el));
+
+    if (statVals.length) {
+      const statIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              animateStatValue(entry.target);
+              statIo.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      statVals.forEach((el) => statIo.observe(el));
+    }
+
+    if (kotagedeMap) {
+      const mapIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              kotagedeMap.classList.add('is-drawn');
+              mapIo.unobserve(kotagedeMap);
+            }
+          }
+        },
+        { threshold: 0.25 }
+      );
+      mapIo.observe(kotagedeMap);
+    }
+
     window.addEventListener('scroll', sweepReveals, { passive: true });
     sweepReveals();
     window.setTimeout(() => {
       revealEls.forEach((el) => el.classList.add('is-in'));
+      if (kotagedeMap) kotagedeMap.classList.add('is-drawn');
     }, 1800);
   } else {
     revealEls.forEach((el) => el.classList.add('is-in'));
+    if (kotagedeMap) kotagedeMap.classList.add('is-drawn');
   }
 
   /* ---------- 3. INTERACTIVE 8-PETAL ASTA BRATA EXPLORER ---------- */
@@ -136,58 +222,58 @@
     {
       id: 'bumi',
       nama: 'Bumi',
-      jawa: 'Bantala · Watak murah hati dan menopang kehidupan',
+      jawa: 'Bantala · Murah hati dan gemar berbagi',
       makna:
-        'Kaya hati, jujur, dan gemar berbagi hasil kepada sesama. Sebagaimana tanah yang menumbuhkan apa saja yang ditanam, sepotong roti di meja tamu selalu menjadi pembuka silaturahmi.'
+        'Seperti tanah yang menumbuhkan apa saja yang ditanam, kelopak Bumi mengingatkan kita untuk jujur dan suka berbagi. Sepotong roti hangat di meja tamu selalu jadi pembuka obrolan yang akrab.'
     },
     {
       id: 'air',
       nama: 'Air',
-      jawa: 'Tirta · Watak tenang, jernih, dan merendah',
+      jawa: 'Tirta · Tenang, jernih, dan rendah hati',
       makna:
-        'Menjaga ketenangan batin dalam menghadapi persoalan pelik. Air selalu mencari celah dengan sabar dan menyejukkan siapa saja di sekitarnya tanpa gaduh.'
+        'Tetap tenang dan berpikiran jernih saat menghadapi masalah. Air selalu mengalir pelan mencari jalan keluar sambil menyejukkan sekelilingnya tanpa perlu gaduh.'
     },
     {
       id: 'angin',
       nama: 'Angin',
-      jawa: 'Maruta · Watak teliti, hadir merata, dan pemaaf',
+      jawa: 'Maruta · Hadir merata dan mudah memaafkan',
       makna:
-        'Menyapa setiap ruang tanpa membeda-bedakan derajat manusia. Pak Bas menuturkan bahwa pemimpin sejati hadir menyelami keadaan warga kecil hingga ke lorong kampung.'
+        'Menyapa setiap sudut tanpa membeda-bedakan siapa pun. Buat Pak Bas, sikap yang baik itu peka terhadap sekitar dan mau turun langsung menyapa tetangga.'
     },
     {
       id: 'api',
       nama: 'Api',
-      jawa: 'Agni · Watak tegas dan mematangkan keadaan',
+      jawa: 'Agni · Tegas dan tahan menghadapi ujian',
       makna:
-        'Kemampuan menghadapi kesulitan hidup sebagai bara yang mematangkan diri. Seperti arang di atas dan bawah oven besi yang mengubah adonan mentah menjadi roti harum.'
+        'Melihat kesulitan sebagai bara yang mematangkan diri. Persis seperti arang di atas dan bawah oven besi yang mengubah adonan sederhana menjadi roti harum.'
     },
     {
       id: 'matahari',
       nama: 'Matahari',
-      jawa: 'Surya · Watak memberi terang dan daya hidup',
+      jawa: 'Surya · Memberi terang dan semangat baru',
       makna:
-        'Menjadi sumber harapan dan semangat bagi orang yang sedang kesusahan, menyinari dengan sabar dan teratur tanpa tergesa-gesa.'
+        'Jadi sumber harapan bagi orang yang sedang butuh dukungan, memberi energi dengan sabar dan konsisten tanpa terburu-buru.'
     },
     {
       id: 'bulan',
       nama: 'Bulan',
-      jawa: 'Candra · Watak teduh, lembut, dan menentramkan',
+      jawa: 'Candra · Teduh, lembut, dan menenangkan',
       makna:
-        'Hadir membawa keteduhan di tengah gelapnya malam. Mengingatkan manusia agar bertutur kata santun, sabar, dan membawa rasa damai dalam keluarga.'
+        'Hadir membawa rasa teduh di tengah malam. Mengingatkan kita untuk bertutur kata hangat, sabar, dan menjaga suasana damai bersama keluarga.'
     },
     {
       id: 'bintang',
       nama: 'Bintang',
-      jawa: 'Kartika · Watak teguh pendirian dan menjadi kompas',
+      jawa: 'Kartika · Teguh pendirian dan jadi penunjuk arah',
       makna:
-        'Ketangguhan hati yang tidak mudah goyah diterpa zaman. Sebagaimana dapur Kampung Bumen yang tetap setia pada satu resep asli sejak tahun 1983.'
+        'Punya prinsip kuat yang tidak gampang goyah oleh tren sesaat. Sama seperti dapur Kampung Bumen yang tetap setia pada satu resep asli sejak 1983.'
     },
     {
       id: 'langit',
       nama: 'Langit',
-      jawa: 'Akasa · Watak lapang dada dan mengayomi semua',
+      jawa: 'Akasa · Lapang dada dan mengayomi semua',
       makna:
-        'Keluasan hati yang sanggup menampung perbedaan serta melindungi sesama tanpa pilih kasih, menutup lingkaran delapan kelopak Kembang Waru.'
+        'Keluasan hati untuk menerima perbedaan serta merangkul sesama tanpa pilih kasih, menutup lingkaran delapan kelopak Roti Kembang Waru.'
     }
   ];
 
@@ -365,15 +451,16 @@
     }
 
     if (filosofiKonten && !reducedMotion.matches && nextIndex !== prevIndex) {
-      filosofiKonten.classList.remove('is-entering');
+      const enterClass = opts.backward ? 'is-entering-prev' : 'is-entering-next';
+      filosofiKonten.classList.remove('is-entering', 'is-entering-next', 'is-entering-prev');
       filosofiKonten.classList.add('is-leaving');
       swapTimer = window.setTimeout(() => {
         applyFilosofiText(data);
         filosofiKonten.classList.remove('is-leaving');
-        filosofiKonten.classList.add('is-entering');
+        filosofiKonten.classList.add(enterClass);
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            filosofiKonten.classList.remove('is-entering');
+            filosofiKonten.classList.remove(enterClass);
           });
         });
       }, 175);
@@ -460,11 +547,11 @@
   renderOctofoil();
   startAutoTour();
 
-  /* ---------- 3B. MOBILE CHARCOAL KITCHEN TABS (ADON / BAKAR / KEMAS) ---------- */
+  /* ---------- 3B. CHARCOAL KITCHEN STAGE TABS & DESKTOP SCROLL SYNC ---------- */
   const craftTabBtns = [...document.querySelectorAll('[data-craft-tab]')];
   const craftPanels = [...document.querySelectorAll('[data-craft-panel]')];
 
-  function selectCraftStage(stageKey, scrollToTop = false) {
+  function selectCraftStage(stageKey, opts = {}) {
     craftTabBtns.forEach((btn) => {
       const active = btn.dataset.craftTab === stageKey;
       btn.classList.toggle('is-active', active);
@@ -475,29 +562,67 @@
       const active = panel.dataset.craftPanel === stageKey;
       panel.classList.toggle('is-active', active);
       if (active) {
-        panel.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+        panel.querySelectorAll('[data-reveal], [data-craft-copy]').forEach((el) => el.classList.add('is-in'));
+        if (opts.animate && !reducedMotion.matches && window.innerWidth <= 720) {
+          panel.classList.remove('is-entering-tab');
+          void panel.offsetWidth;
+          panel.classList.add('is-entering-tab');
+        }
       }
     });
 
-    if (scrollToTop) {
-      const dapurSec = document.getElementById('dapur');
-      if (dapurSec && window.innerWidth <= 720) {
-        dapurSec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    if (opts.scrollTarget) {
+      if (window.innerWidth <= 720) {
+        const dapurSec = document.getElementById('dapur');
+        if (dapurSec) {
+          dapurSec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      } else {
+        const targetPanel = craftPanels.find((p) => p.dataset.craftPanel === stageKey);
+        if (targetPanel) {
+          targetPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        }
       }
     }
   }
 
   craftTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      selectCraftStage(btn.dataset.craftTab || 'adon');
+      const key = btn.dataset.craftTab || 'adon';
+      selectCraftStage(key, {
+        animate: true,
+        scrollTarget: window.innerWidth > 720
+      });
     });
   });
 
   document.querySelectorAll('[data-craft-goto]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      selectCraftStage(btn.dataset.craftGoto || 'adon', true);
+      selectCraftStage(btn.dataset.craftGoto || 'adon', { animate: true, scrollTarget: true });
     });
   });
+
+  if ('IntersectionObserver' in window && craftPanels.length) {
+    const craftStageIo = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth <= 720) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const key = entry.target.dataset.craftPanel;
+            if (key) {
+              craftTabBtns.forEach((btn) => {
+                const active = btn.dataset.craftTab === key;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+              });
+            }
+          }
+        }
+      },
+      { rootMargin: '-38% 0px -38% 0px', threshold: 0.05 }
+    );
+    craftPanels.forEach((panel) => craftStageIo.observe(panel));
+  }
 
   /* ---------- 4. INTERACTIVE PRE-ORDER CALCULATOR & SELLER CONTACT ---------- */
   const PACKAGES = [
@@ -667,6 +792,7 @@
     const totals = computeTotals();
     if (sumBijiEl) sumBijiEl.textContent = `${totals.totalBiji} buah`;
     if (floatOrder && floatOrderLabel && floatOrderBadge) {
+      const prevBadge = floatOrderBadge.textContent;
       if (totals.totalBiji > 0) {
         floatOrderLabel.textContent = 'Pesan';
         floatOrderBadge.textContent = `${totals.totalBiji}`;
@@ -675,6 +801,10 @@
         floatOrderLabel.textContent = 'Pesan roti';
         floatOrderBadge.textContent = '';
         floatOrder.setAttribute('aria-label', 'Lompat ke meja pesan roti');
+      }
+      if (prevBadge !== floatOrderBadge.textContent && !reducedMotion.matches) {
+        floatOrder.classList.add('is-popping');
+        window.setTimeout(() => floatOrder.classList.remove('is-popping'), 280);
       }
     }
     if (sumHargaEl) {
@@ -724,14 +854,23 @@
     feedbackEl.textContent = msg;
   }
 
+  const presetBtns = [...document.querySelectorAll('[data-preset]')];
+
   document.querySelectorAll('[data-add-item]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.addItem;
       if (id && Object.prototype.hasOwnProperty.call(qtyState, id)) {
         qtyState[id] += 1;
+        presetBtns.forEach((b) => b.classList.remove('is-selected'));
         updateOrderUI();
         const pkg = PACKAGES.find((p) => p.id === id);
-        showFeedback(`${pkg ? pkg.nama : 'Paket'} ditambahkan ke meja pesan.`);
+        showFeedback(`${pkg ? pkg.nama : 'Paket'} masuk ke daftar pesanan.`);
+        btn.classList.add('is-added');
+        btn.textContent = 'Masuk +1';
+        window.setTimeout(() => {
+          btn.classList.remove('is-added');
+          btn.textContent = 'Tambah';
+        }, 850);
         const orderBox = document.querySelector('.order-box');
         if (orderBox && window.innerWidth < 1024) {
           orderBox.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -740,17 +879,18 @@
     });
   });
 
-  document.querySelectorAll('[data-preset]').forEach((btn) => {
+  presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       Object.keys(qtyState).forEach((k) => {
         qtyState[k] = 0;
       });
+      presetBtns.forEach((b) => b.classList.toggle('is-selected', b === btn));
       const preset = btn.dataset.preset;
       if (preset === 'oleholeh') qtyState.kotak10 = 2;
       if (preset === 'hantaran') qtyState.besek16 = 2;
       if (preset === 'hajatan') qtyState.kenduri50 = 1;
       updateOrderUI();
-      showFeedback('Skenario pesanan diterapkan. Silakan lengkapi nama dan tanggal ambil.');
+      showFeedback('Paket cepat diterapkan. Tinggal isi nama dan tanggal ambil.');
     });
   });
 
@@ -759,8 +899,9 @@
       Object.keys(qtyState).forEach((k) => {
         qtyState[k] = 0;
       });
+      presetBtns.forEach((b) => b.classList.remove('is-selected'));
       updateOrderUI();
-      showFeedback('Daftar jumlah paket diatur ulang ke nol.');
+      showFeedback('Jumlah paket sudah direset ke nol.');
     });
   }
 
@@ -864,11 +1005,11 @@
   /* ---------- 6. INTERACTIVE ALLEYWAY ROUTE SWITCHER ---------- */
   const ROUTES = {
     mobil:
-      'Mobil tidak dapat masuk ke lorong Kampung Bumen. Parkirkan kendaraan di kantong parkir Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu berjalan kaki sekitar 4 menit (280 meter) ke timur laut menuju rumah KG III/452 RT 23 / RW 06.',
+      'Gang Kampung Bumen cukup sempit untuk mobil. Kamu bisa parkir di area Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu jalan kaki santai sekitar 4 menit (280 meter) ke arah timur laut menuju rumah KG III/452.',
     motor:
-      'Sepeda motor dapat masuk langsung ke gang Kampung Bumen dari arah Pasar Legi / Jalan Mentaok Raya. Berkendaralah pelan melewati lorong warga Purbayan hingga tiba di rumah produksi Pak Bas nomor KG III/452.',
+      'Motor bisa masuk langsung ke gang Kampung Bumen lewat arah Pasar Legi atau Jalan Mentaok Raya. Cukup pelankan laju di lorong warga Purbayan sampai ketemu rumah produksi Pak Bas nomor KG III/452.',
     jalan:
-      'Dari pintu depan Pasar Legi Kotagede, susuri gang kampung ke arah timur laut memasuki Kelurahan Purbayan. Aroma mentega dan kayu arang hangat biasanya sudah tercium beberapa rumah sebelum sampai di RT 23.'
+      'Dari pintu depan Pasar Legi Kotagede, susuri gang kecil ke timur laut masuk Kelurahan Purbayan. Biasanya wangi mentega dan bara arang sudah mulai tercium beberapa rumah sebelum sampai di RT 23.'
   };
 
   const routeBtns = [...document.querySelectorAll('.route-tabs__btn')];
