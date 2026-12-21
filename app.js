@@ -776,7 +776,10 @@
       path.setAttribute('aria-label', currentLang === 'en' ? `Petal ${item.nama}` : `Kelopak ${item.nama}`);
       path.dataset.petal = String(idx);
 
-      path.addEventListener('click', () => handleManualPetal(idx));
+      path.addEventListener('click', (e) => {
+        if (e.detail > 0 && typeof path.blur === 'function') path.blur();
+        handleManualPetal(idx);
+      });
       path.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

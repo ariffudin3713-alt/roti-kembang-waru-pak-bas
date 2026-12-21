@@ -73,7 +73,7 @@ html {
 
 body {
   margin: 0;
-  padding-top: var(--top-box-h);
+  padding-top: calc(var(--top-box-h) + 4px);
   background: var(--bg);
   color: var(--body-ink);
   font-family: var(--font-text);
@@ -139,6 +139,18 @@ a {
 ::selection {
   background: var(--primary);
   color: var(--accent-ink);
+}
+
+button,
+a,
+summary,
+[role="button"],
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 :focus-visible {
@@ -565,7 +577,7 @@ p {
 
 /* ---------- HERO: Compact First Screen ---------- */
 .hero {
-  min-height: calc(92svh - var(--top-box-h));
+  min-height: calc(92svh - var(--top-box-h) - 4px);
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -574,7 +586,7 @@ p {
 
 .hero__media {
   position: relative;
-  height: 48svh;
+  height: clamp(340px, 38vw, 64svh);
   min-height: 270px;
   overflow: clip;
   background: var(--surface);
@@ -584,7 +596,8 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 52%;
+  object-position: 50% 47%;
+  transform-origin: 50% 47%;
   filter: brightness(0.96) contrast(1.03);
 }
 
@@ -593,9 +606,9 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 1.25rem;
-  padding-bottom: 1.15rem;
-  gap: 1.15rem;
+  padding-top: 1.05rem;
+  padding-bottom: 1rem;
+  gap: 0.95rem;
 }
 
 .hero__bar {
@@ -833,6 +846,8 @@ p {
   width: 100%;
   height: 100%;
   overflow: visible;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .octofoil__wedge {
@@ -840,8 +855,20 @@ p {
   stroke: var(--line);
   stroke-width: 1.5;
   cursor: pointer;
-  transition: fill 480ms var(--ease-fluid), stroke 480ms ease, transform 620ms var(--ease-expo);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: fill 480ms var(--ease-fluid), stroke 480ms ease, stroke-width 220ms ease, transform 620ms var(--ease-expo);
   transform-origin: 250px 250px;
+}
+
+.octofoil__wedge:focus,
+.octofoil__wedge:focus-visible {
+  outline: none;
+}
+
+.octofoil__wedge:focus-visible {
+  stroke: var(--gold);
+  stroke-width: 3.5;
 }
 
 .octofoil__wedge.is-active {
@@ -893,6 +920,7 @@ p {
   position: absolute;
   inset: 22%;
   border-radius: 50%;
+  border: 2px solid var(--gold);
   overflow: clip;
   pointer-events: none;
 }
@@ -901,7 +929,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.18) rotate(var(--bread-rot, 0deg));
+  transform: scale(1.52) rotate(calc(-22.5deg + var(--bread-rot, 0deg)));
   transition: transform 980ms var(--ease-expo);
 }
 
@@ -2040,7 +2068,7 @@ p {
     transform: scale(1) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.05) translate3d(-0.7%, -0.4%, 0);
+    transform: scale(1.028) translate3d(-0.4%, 0.2%, 0);
   }
 }
 
@@ -2160,6 +2188,10 @@ p {
 
   .top-box__toggle {
     display: inline-flex;
+  }
+
+  .hero__media {
+    height: 42svh;
   }
 
   .showcase__stage {
