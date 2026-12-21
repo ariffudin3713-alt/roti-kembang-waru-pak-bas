@@ -48,12 +48,6 @@
   --stagger-line: 90ms;
 }
 
-@supports (interpolate-size: allow-keywords) {
-  :root {
-    interpolate-size: allow-keywords;
-  }
-}
-
 /* ---------- reset ---------- */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -82,6 +76,11 @@ body {
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+.hero,
+main,
+.footer {
   overflow-x: clip;
 }
 
@@ -938,6 +937,7 @@ p {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: clip;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1794,6 +1794,10 @@ p {
 }
 
 @supports (interpolate-size: allow-keywords) {
+  .faq__item {
+    interpolate-size: allow-keywords;
+  }
+
   .faq__item::details-content {
     block-size: 0;
     opacity: 0;
@@ -1804,6 +1808,7 @@ p {
   .faq__item[open]::details-content {
     block-size: auto;
     opacity: 1;
+    overflow: visible;
   }
 }
 
@@ -1862,7 +1867,8 @@ p {
 
 .footer__inner {
   width: 100%;
-  padding-block: 2.5rem 2.25rem;
+  padding-top: 2.5rem;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
