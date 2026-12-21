@@ -1,6 +1,9 @@
 # Roti Kembang Waru Pak Bas — Landing Page UMKM Pusaka Kotagede
 
 > Karya Kompetisi **VibeIT 2026: Vibe Coding Landing Page UMKM** — Informatics Expo Universitas Islam Indonesia (UII) Yogyakarta.
+>
+> **Live Website**: [https://roti-kembang-waru-pak-bas.vercel.app](https://roti-kembang-waru-pak-bas.vercel.app)
+> **Repositori GitHub**: [https://github.com/ariffudin3713-alt/roti-kembang-waru-pak-bas](https://github.com/ariffudin3713-alt/roti-kembang-waru-pak-bas)
 
 Landing page interaktif untuk **Roti Kembang Waru Pak Bas** (dikelola oleh **Pak Basiran Basis Hargito** dan **Bu Gidah** sejak **1983**), salah satu UMKM kuliner tradisional legendaris warisan Kerajaan Mataram Islam di **Kampung Bumen KG III/452, RT 23 / RW 06, Kelurahan Purbayan, Kotagede, Yogyakarta**.
 
@@ -68,8 +71,8 @@ Proyek dibangun menggunakan **HTML5, CSS3, dan Vanilla JavaScript** murni tanpa 
 
 1. Clone repositori ini:
    ```bash
-   git clone <url-repositori-github-tim>
-   cd "web lomba umkm"
+   git clone https://github.com/ariffudin3713-alt/roti-kembang-waru-pak-bas.git
+   cd roti-kembang-waru-pak-bas
    ```
 2. Buka langsung file `index.html` di peramban modern, atau jalankan peladen statis lokal:
    ```bash

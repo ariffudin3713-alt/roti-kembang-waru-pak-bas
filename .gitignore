@@ -1,3 +1,7 @@
 .taste-skill/
+.vercel/
+.vercelignore
 .DS_Store
 Thumbs.db
+
+.vercel
