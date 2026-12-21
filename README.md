@@ -34,7 +34,7 @@ Website ini dirancang bukan sekadar brosur profil statis, melainkan **jembatan t
 - **Daftar Paket Nyata**: Mulai dari *Satuan Hangat Tungku* (`Rp2.500`), *Kotak Oleh-Oleh Isi 10* (`Rp25.000`), *Besek Bambu Tradisi Isi 16* (`Rp45.000`), hingga *Paket Kenduri 50 Buah* dan *Paket Hajatan Adat 100 Buah*.
 - **Kalkulator Pre-Order Otomatis**: Menghitung total jumlah buah roti, estimasi biaya dalam Rupiah, **rekomendasi waktu pemesanan** berdasarkan kapasitas tungku arang (pesan hari ini, H-1, atau H-2), serta **estimasi tanggal batas ketahanan alami di suhu ruang** (5–7 hari tanpa pengawet sejak tanggal ambil).
 - **Integrasi Langsung ke Penjual**:
-  - **Hubungi via WhatsApp**: Menghasilkan format pesan pemesanan berbahasa santun secara otomatis dan membuka tautan `wa.me` siap kirim. Tersedia pula panel penyesuaian nomor tujuan agar tim dapat mendemokan pengiriman pesan nyata pada saat presentasi atau rekaman video demo.
+  - **Hubungi via WhatsApp**: Menghasilkan format pesan pemesanan berbahasa santun secara otomatis dan membuka tautan `wa.me` langsung ke nomor WhatsApp resmi penjual (`+62 896-3740-0650`).
   - **Salin & DM Instagram Resmi**: Menyalin rincian pesanan ke *clipboard* dalam satu klik lalu mengarahkan pembeli langsung ke akun resmi [`@rotikembangwaru_pakbas`](https://www.instagram.com/rotikembangwaru_pakbas/).
 
 ### C. Panduan Rute "Blusukan Gang Bumen" & Status Dapur WIB (`#cerita` & `#rute`)
@@ -81,8 +81,8 @@ Proyek dibangun menggunakan **HTML5, CSS3, dan Vanilla JavaScript** murni tanpa 
    npx serve .
    ```
 3. **Mengubah Nomor WhatsApp Tujuan**:
-   - Untuk uji coba langsung di halaman web, buka menu **Pengaturan nomor tujuan WhatsApp (simulasi demo)** di bawah tombol kirim pada bagian `#pesan`.
-   - Untuk mengganti nomor bawaan di kode sumber, ubah atribut `value="6281234567890"` pada elemen `#input-wa-tujuan` di `index.html`.
+   - Ubah konstanta `WA_NUMBER` pada `app.js` (format internasional tanpa `+`, saat ini `6289637400650`).
+   - Perbarui pula tautan `wa.me/6289637400650` dan label nomor yang tampil di `index.html` serta `ftLinkWa` di `app.js`.
 
 ---
 

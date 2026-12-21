@@ -114,8 +114,8 @@
       optStock: 'Tanya Stok Hari Ini',
       lblCatatan: 'Catatan singkat',
       phCatatan: 'Misal: ambil jam 15.00',
-      previewSummary: 'Lihat pratinjau pesan otomatis & pengaturan nomor uji coba',
-      lblWaDemo: 'Nomor tujuan WhatsApp (format 628... untuk demo)',
+      previewSummary: 'Lihat pratinjau pesan otomatis',
+      lblWaOfficial: 'WhatsApp resmi',
       btnWa: 'Kirim via WhatsApp',
       btnIg: 'Salin & DM Instagram',
       aboutTitle: 'Tungku Kampung Bumen',
@@ -155,7 +155,7 @@
       ftLink3: 'Tungku Bara Arang',
       ftLink4: 'Meja Pesan Langsung',
       ftCol3: 'Kontak & Lokasi',
-      ftLinkWa: 'Pre-Order WhatsApp',
+      ftLinkWa: 'WhatsApp +62 896-3740-0650',
       ftLinkMap: 'Titik Google Maps',
       ftCol4: 'Jam Dapur',
       ftOpenDaily: 'Buka setiap hari',
@@ -274,8 +274,8 @@
       optStock: 'Ask Today’s Bake Stock',
       lblCatatan: 'Short note',
       phCatatan: 'e.g. pick up at 15:00 WIB',
-      previewSummary: 'Preview auto-generated message & demo phone number',
-      lblWaDemo: 'WhatsApp recipient number (628... format for demo)',
+      previewSummary: 'Preview auto-generated message',
+      lblWaOfficial: 'Official WhatsApp',
       btnWa: 'Send via WhatsApp',
       btnIg: 'Copy & DM Instagram',
       aboutTitle: 'Kampung Bumen hearth',
@@ -315,7 +315,7 @@
       ftLink3: 'Charcoal Hearth',
       ftLink4: 'Direct Order Desk',
       ftCol3: 'Contact & Map',
-      ftLinkWa: 'WhatsApp Pre-Order',
+      ftLinkWa: 'WhatsApp +62 896-3740-0650',
       ftLinkMap: 'Google Maps Pin',
       ftCol4: 'Kitchen Hours',
       ftOpenDaily: 'Open every day',
@@ -1001,7 +1001,7 @@
   const inputMetode = document.getElementById('input-metode');
   const inputCatatan = document.getElementById('input-catatan');
   const previewPesan = document.getElementById('preview-pesan');
-  const inputWaTujuan = document.getElementById('input-wa-tujuan');
+  const WA_NUMBER = '6289637400650';
   const orderForm = document.getElementById('form-preorder');
   const btnSalinIg = document.getElementById('btn-salin-ig');
   const resetPesananBtn = document.getElementById('reset-pesanan');
@@ -1305,9 +1305,7 @@
       e.preventDefault();
       const totals = computeTotals();
       const text = buildOrderMessage(totals);
-      const rawPhone = (inputWaTujuan && inputWaTujuan.value) || '6281234567890';
-      const cleanPhone = rawPhone.replace(/\D/g, '') || '6281234567890';
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
       showFeedback(
         currentLang === 'en'
           ? 'Opening WhatsApp with your formatted order...'
