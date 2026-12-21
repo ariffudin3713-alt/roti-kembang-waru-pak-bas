@@ -1,46 +1,533 @@
 (() => {
   'use strict';
 
-  /* ---------- 1. FLOATING NAVIGATION, SCROLLSPY & FLOATING ORDER SHORTCUT ---------- */
-  const topNav = document.getElementById('top-nav');
-  const scrollProgress = document.getElementById('scroll-progress');
-  const navToggle = document.querySelector('.top-nav__toggle');
-  const navList = document.getElementById('nav-daftar');
-  const navLinks = [...document.querySelectorAll('.top-nav__link')];
-  const floatOrder = document.getElementById('float-order');
-  const floatOrderLabel = document.getElementById('float-order-label');
-  const floatOrderBadge = document.getElementById('float-order-badge');
-  const footerEl = document.querySelector('.footer');
-  const orderBoxEl = document.querySelector('.order-box');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function closeMobileNav() {
-    if (!navList || !navToggle) return;
-    navList.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.textContent = 'Menu';
+  /* ---------- 0. BILINGUAL DICTIONARY (ID & EN) ---------- */
+  const I18N = {
+    id: {
+      pageTitle: 'Roti Kembang Waru Pak Bas — Warisan Panggang Arang Kotagede Sejak 1983',
+      pageDesc:
+        'Roti manis delapan kelopak warisan Mataram Islam yang dipanggang bara arang oleh Pak Basiran Basis Hargito dan Bu Gidah di Kampung Bumen, Kotagede, Yogyakarta sejak 1983.',
+      skipLink: 'Lewati ke isi utama',
+      navFilosofi: '8 Kelopak',
+      navDapur: 'Tungku Arang',
+      navPesan: 'Kalkulator Roti',
+      navRute: 'Rute Gang',
+      navTanya: 'Tanya',
+      topOrderBtn: 'Pesan',
+      menuBtn: 'Fitur',
+      menuCloseBtn: 'Tutup',
+      drawFiloTitle: '8 Kelopak Waru',
+      drawFiloSub: 'Putar makna Asta Brata',
+      drawDapurTitle: 'Tungku Arang',
+      drawDapurSub: 'Tahap Adon · Bakar · Kemas',
+      drawPesanTitle: 'Hitung & Pesan',
+      drawPesanSub: 'WhatsApp & DM otomatis',
+      drawRuteTitle: 'Rute Gang Bumen',
+      drawRuteSub: 'Panduan mobil, motor, jalan',
+      drawCeritaTitle: 'Cerita Pak Bas',
+      drawCeritaSub: 'Dapur Kotagede sejak 1983',
+      drawTanyaTitle: 'Tanya Jawab',
+      drawTanyaSub: 'Daya tahan & jam panggang',
+      heroLead:
+        'Roti manis delapan kelopak panggang bara arang khas Kotagede. Diracik hangat setiap hari oleh Pak Bas dan Bu Gidah di Kampung Bumen sejak 1983.',
+      heroCta: 'Pesan roti hangat',
+      heroSubCta: 'Lihat rute ke dapur',
+      mq1: 'Panggang Bara Arang Sejak 1983',
+      mq2: 'Delapan Kelopak Filosofi Asta Brata',
+      mq3: 'Tanpa Pengawet · Awet 5–7 Hari Suhu Ruang',
+      mq4: 'Kampung Bumen KG III/452 Kotagede Yogyakarta',
+      mq5: 'Mulai Rp2.500 Hangat Langsung dari Tungku',
+      introTitle: 'Sejak tungku 1983',
+      introStmt:
+        'Dahulu sajian bangsawan Mataram Islam di Kotagede. Kini tetap dipanggang setiap hari memakai bara arang kayu tanpa pengawet.',
+      introBody:
+        'Terinspirasi mekarnya bunga pohon waru di Pasar Legi Kotagede. Telur ayam kampung, terigu, gula, dan mentega berpadu menjadi roti empuk harum yang tahan hingga tujuh hari di suhu ruang.',
+      stat1Label: 'Resep asli Kotagede',
+      stat2Label: 'Makna Asta Brata',
+      stat3Label: 'Tahan suhu ruang',
+      stat4Label: 'Mulai per buah',
+      statPetalsSuffix: ' Kelopak',
+      statDaysSuffix: ' Hari',
+      introCap1: 'Gerbang pusaka Mataram di Kotagede, awal kisah Roti Kembang Waru.',
+      introCap2: 'Gang bata merah Purbayan menuju dapur Kampung Bumen KG III/452.',
+      filoTitle: 'Delapan kelopak waru',
+      filoIntro:
+        'Tiap sisi roti melambangkan Asta Brata: delapan unsur alam pedoman hidup bijak. Ketuk kelopak mana saja untuk membaca maknanya.',
+      craftTitle: 'Dapur bara arang',
+      craftLead:
+        'Tanpa oven listrik atau pengukur digital. Pak Bas dan Bu Gidah menjaga kematangan roti lewat desis cetakan besi dan wangi mentega dari bara arang kayu.',
+      tabAdon: 'Adon',
+      tabBakar: 'Bakar',
+      tabKemas: 'Kemas',
+      verbAdon: 'Adon',
+      verbBakar: 'Bakar',
+      verbKemas: 'Kemas',
+      adonLead:
+        'Telur ayam kampung, gula, tepung terigu, dan mentega dikocok sampai lembut beraroma tanpa pengawet buatan.',
+      adonBody:
+        'Takarannya dijaga persis seperti panggangan pertama tahun 1983 sehingga teksturnya padat, lembut, dan cocok ditemani teh hangat.',
+      gotoBakar: 'Lanjut ke tahap Bakar →',
+      bakarLead:
+        'Adonan dituang ke cetakan besi delapan kelopak, lalu masuk oven plat dengan bara arang menyala di bawah dan di atas tutupnya.',
+      bakarBody:
+        'Panas dua arah dari arang kayu membuat tiap kelopak matang merata dengan wangi panggangan klasik yang khas.',
+      gotoKemas: 'Lanjut ke tahap Kemas →',
+      kemasLead:
+        'Roti didinginkan alami di rak kayu agar uapnya tuntas, lalu ditata ke kotak oleh-oleh atau besek bambu daun pisang.',
+      kemasBody:
+        'Tanpa perlu masuk kulkas, roti aman dibawa perjalanan luar kota hingga tujuh hari untuk keluarga maupun hantaran kenduri.',
+      gotoPesan: 'Pesan panggangan hangat →',
+      menuTitle: 'Menu & pesan cepat',
+      menuSub:
+        'Setia pada satu rasa klasik orisinal sejak 1983. Klik paket untuk menambah ke kalkulator pesanan.',
+      pkgSatuan: 'Satuan Hangat Tungku',
+      pkgSatuanDesc: 'Cicip langsung selagi hangat dari tungku.',
+      pkgKotak10: 'Kotak Oleh-Oleh Isi 10',
+      pkgKotak10Desc: 'Kotak rapi praktis dibawa keluar kota.',
+      pkgKotak20: 'Kotak Keluarga Isi 20',
+      pkgKotak20Desc: 'Teman teh sore dan suguhan tamu rumah.',
+      pkgBesek16: 'Besek Bambu Isi 16',
+      pkgBesek16Desc: 'Anyaman besek daun pisang untuk hantaran.',
+      pkgKenduri50: 'Paket Kenduri 50 Buah',
+      pkgKenduri50Desc: 'Arisan, syukuran, pengajian (pesan H-1).',
+      pkgHajatan100: 'Paket Hajatan 100 Buah',
+      pkgHajatan100Desc: 'Pernikahan & acara adat besar (pesan H-2).',
+      addBtn: 'Tambah +1',
+      addedBtn: 'Masuk +1',
+      orderTitle: 'Meja pesan langsung',
+      resetBtn: 'Reset',
+      preset1: 'Oleh-oleh (2 kotak)',
+      preset2: 'Hantaran (2 besek)',
+      preset3: 'Syukuran (50 buah)',
+      sumCountLabel: 'Total roti',
+      sumTipLabel: 'Saran pesan',
+      sumFreshLabel: 'Awet suhu ruang',
+      sumTotalLabel: 'Estimasi total',
+      lblNama: 'Nama pemesan',
+      phNama: 'Contoh: Rina Suryani',
+      lblTanggal: 'Tanggal ambil',
+      lblMetode: 'Cara terima',
+      optPickup: 'Ambil di Gang Bumen',
+      optCourier: 'Kurir Instan Jogja',
+      optStock: 'Tanya Stok Hari Ini',
+      lblCatatan: 'Catatan singkat',
+      phCatatan: 'Misal: ambil jam 15.00',
+      previewSummary: 'Lihat pratinjau pesan otomatis & pengaturan nomor uji coba',
+      lblWaDemo: 'Nomor tujuan WhatsApp (format 628... untuk demo)',
+      btnWa: 'Kirim via WhatsApp',
+      btnIg: 'Salin & DM Instagram',
+      aboutTitle: 'Tungku Kampung Bumen',
+      aboutLead:
+        'Sebelum meracik roti pada 1983, Pak Basiran Basis Hargito dikenal sebagai seniman gamelan dan teater rakyat Kotagede. Bersama Bu Gidah, dapurnya selalu hangat menyambut tamu yang mampir mencicipi roti sambil berbincang sejarah lokal.',
+      aboutCaption:
+        'Pengunjung kerap duduk santai di teras dapur Pak Bas mendengar kisah pohon waru dan lorong tua Kotagede.',
+      mapKitchen: 'Dapur Pak Bas (KG III/452)',
+      fact1Label: 'Mulai memanggang',
+      fact1Val: 'Tahun 1983',
+      fact2Label: 'Akses masuk gang',
+      fact2Val: 'Motor & jalan kaki',
+      fact3Label: 'Daya tahan',
+      fact3Val: '5–7 hari suhu ruang',
+      fact4Label: 'Status dapur (WIB)',
+      visitTitle: 'Rute ke Gang Bumen',
+      routeCar: 'Bawa mobil',
+      routeBike: 'Naik motor',
+      routeWalk: 'Jalan kaki',
+      hoursOpenLbl: 'Jam buka harian',
+      hoursBakeLbl: 'Panggang hangat',
+      mapsBtn: 'Buka Google Maps',
+      visitOrderLink: 'Pesan dulu sebelum mampir',
+      faqTitle: 'Tanya jawab dapur',
+      q1: 'Tahan berapa lama kalau dibawa ke luar kota?',
+      a1: 'Tahan 5 sampai 7 hari di suhu ruang sejuk tanpa perlu masuk kulkas. Panggangan arang atas-bawah membuat roti matang merata dan awet alami.',
+      q2: 'Apakah ada varian rasa atau topping modern?',
+      a2: 'Pak Bas dan Bu Gidah setia menjaga satu rasa klasik orisinal sejak 1983 dengan wangi telur kampung dan mentega panggang yang khas.',
+      q3: 'Harus pesan dulu sebelum datang ke dapur?',
+      a3: 'Beli eceran atau 1–2 kotak bisa langsung mampir di jam buka. Untuk pesanan di atas 25 buah, kabari H-1 atau H-2 agar disiapkan panggangan baru.',
+      q4: 'Jam berapa waktu terbaik melihat proses panggang?',
+      a4: 'Sekitar pukul 11.00 hingga 17.00 WIB saat tungku arang aktif mengepul dan roti baru diangkat hangat dari cetakan.',
+      ftCol1: 'Rumah Produksi',
+      ftCol2: 'Fitur Halaman',
+      ftLink1: 'Sejarah 1983',
+      ftLink2: 'Kompas 8 Kelopak',
+      ftLink3: 'Tungku Bara Arang',
+      ftLink4: 'Meja Pesan Langsung',
+      ftCol3: 'Kontak & Lokasi',
+      ftLinkWa: 'Pre-Order WhatsApp',
+      ftLinkMap: 'Titik Google Maps',
+      ftCol4: 'Jam Dapur',
+      ftOpenDaily: 'Buka setiap hari',
+      ftBakeHours: 'Panggang hangat 11.00 – 17.00',
+      ftLegal:
+        'Roti Kembang Waru Pak Bas · Basiran Basis Hargito & Bu Gidah · Kampung Bumen Kotagede Yogyakarta · Karya Kompetisi VibeIT 2026 UII.',
+      creditsHtml:
+        'Foto kawasan Kotagede: <a href="https://commons.wikimedia.org/w/index.php?curid=165316270">“Pintu depan Pasar Legi Kotagede”</a> oleh Meniirtjakarintan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/110488559">“Masjid Gedhe Mataram Kotagede”</a> oleh Arry gunawan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/w/index.php?curid=103508592">“Poort van de begraafplaats te Kotagede, KITLV 54354”</a> oleh Foto Zindler (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Kawasan_Roemah_Indisch_Kotagede_Yogyakarta.jpg">“Kawasan Roemah Indisch Kotagede Yogyakarta”</a> oleh Aqilla Rahmi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), dan <a href="https://commons.wikimedia.org/w/index.php?curid=81357497">“Gapura Masjid Agung Kotagede”</a> oleh Fandy Aprianto Rohman (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) via Wikimedia Commons. Visual ilustrasi roti dan tungku dibuat khusus untuk karya kompetisi VibeIT 2026.'
+    },
+    en: {
+      pageTitle: 'Roti Kembang Waru Pak Bas — Charcoal-Baked Heritage Bread in Kotagede Since 1983',
+      pageDesc:
+        'Eight-petaled Javanese heritage sweet bread baked over wood charcoal by Pak Basiran Basis Hargito and Bu Gidah in Kampung Bumen, Kotagede, Yogyakarta since 1983.',
+      skipLink: 'Skip to main content',
+      navFilosofi: '8 Petals',
+      navDapur: 'Charcoal Oven',
+      navPesan: 'Order Calculator',
+      navRute: 'Alley Route',
+      navTanya: 'FAQ',
+      topOrderBtn: 'Order',
+      menuBtn: 'Tools',
+      menuCloseBtn: 'Close',
+      drawFiloTitle: '8 Waru Petals',
+      drawFiloSub: 'Explore Asta Brata philosophy',
+      drawDapurTitle: 'Charcoal Hearth',
+      drawDapurSub: 'Mix · Bake · Pack stages',
+      drawPesanTitle: 'Order Calculator',
+      drawPesanSub: 'Instant WhatsApp & DM',
+      drawRuteTitle: 'Alleyway Route',
+      drawRuteSub: 'Car, motorbike & walk guide',
+      drawCeritaTitle: 'Pak Bas Story',
+      drawCeritaSub: 'Kotagede hearth since 1983',
+      drawTanyaTitle: 'Kitchen FAQ',
+      drawTanyaSub: 'Shelf life & baking hours',
+      heroLead:
+        'Eight-petaled sweet heritage bread baked over wood charcoal in Kotagede. Handcrafted daily by Pak Bas and Bu Gidah in Kampung Bumen since 1983.',
+      heroCta: 'Order fresh bread',
+      heroSubCta: 'See kitchen route',
+      mq1: 'Wood-Charcoal Baked Since 1983',
+      mq2: 'Eight Petals of Asta Brata Philosophy',
+      mq3: 'Zero Preservatives · Fresh 5–7 Days at Room Temp',
+      mq4: 'Kampung Bumen KG III/452 Kotagede Yogyakarta',
+      mq5: 'From Rp2,500 Warm From the Iron Mold',
+      introTitle: 'Baked since 1983',
+      introStmt:
+        'Once served to Mataram Islam nobility in Kotagede. Still baked daily over glowing wood charcoal with zero preservatives.',
+      introBody:
+        'Shaped after blooming waru tree flowers around Pasar Legi Kotagede. Free-range eggs, flour, sugar, and butter create a fragrant loaf keeping five to seven days at room temperature.',
+      stat1Label: 'Original Kotagede recipe',
+      stat2Label: 'Asta Brata virtues',
+      stat3Label: 'Room-temp shelf life',
+      stat4Label: 'Starting per piece',
+      statPetalsSuffix: ' Petals',
+      statDaysSuffix: ' Days',
+      introCap1: 'Carved stone heritage gate in Kotagede, birthplace of Roti Kembang Waru.',
+      introCap2: 'Historic red-brick Purbayan lane leading to Kampung Bumen KG III/452.',
+      filoTitle: 'Eight waru petals',
+      filoIntro:
+        'Each petal embodies Asta Brata: eight natural elements guiding wise living. Tap any petal to read its meaning.',
+      craftTitle: 'Charcoal hearth',
+      craftLead:
+        'No electric ovens or digital gauges. Pak Bas and Bu Gidah judge every bake by the sizzle of iron molds and roasted butter aroma.',
+      tabAdon: 'Mix',
+      tabBakar: 'Bake',
+      tabKemas: 'Pack',
+      verbAdon: 'Mix',
+      verbBakar: 'Bake',
+      verbKemas: 'Pack',
+      adonLead:
+        'Free-range chicken eggs, sugar, wheat flour, and butter are whisked until airy and fragrant without artificial preservatives.',
+      adonBody:
+        'Every proportion matches Pak Bas’s first 1983 batch, producing a tender crumb best enjoyed alongside hot tea.',
+      gotoBakar: 'Continue to Bake stage →',
+      bakarLead:
+        'Batter fills eight-petaled iron molds inside a handmade sheet-iron oven heated by glowing charcoal underneath and on top.',
+      bakarBody:
+        'Two-way wood-charcoal heat bakes every petal evenly with a smoky golden crust gas ovens cannot replicate.',
+      gotoKemas: 'Continue to Pack stage →',
+      kemasLead:
+        'Fresh loaves cool naturally on wooden racks before packing into gift boxes or woven bamboo besek lined with banana leaves.',
+      kemasBody:
+        'No refrigeration needed. Loaves travel safely out of town for up to seven days as family gifts or traditional feast hampers.',
+      gotoPesan: 'Order a fresh batch →',
+      menuTitle: 'Menu & quick order',
+      menuSub:
+        'Faithful to one classic original flavour since 1983. Add any package below straight into the order calculator.',
+      pkgSatuan: 'Single Warm Loaf',
+      pkgSatuanDesc: 'Taste fresh and warm right from the hearth.',
+      pkgKotak10: 'Souvenir Box of 10',
+      pkgKotak10Desc: 'Neat travel box ideal for out-of-town trips.',
+      pkgKotak20: 'Family Box of 20',
+      pkgKotak20Desc: 'Made for afternoon tea and welcoming guests.',
+      pkgBesek16: 'Bamboo Besek of 16',
+      pkgBesek16Desc: 'Woven bamboo basket with banana leaf lining.',
+      pkgKenduri50: 'Gathering Pack of 50',
+      pkgKenduri50Desc: 'Community feasts & gatherings (order D-1).',
+      pkgHajatan100: 'Ceremony Pack of 100',
+      pkgHajatan100Desc: 'Weddings & cultural celebrations (order D-2).',
+      addBtn: 'Add +1',
+      addedBtn: 'Added +1',
+      orderTitle: 'Direct order desk',
+      resetBtn: 'Reset',
+      preset1: 'Jogja Gift (2 boxes)',
+      preset2: 'Family Hamper (2 besek)',
+      preset3: 'Gathering (50 pcs)',
+      sumCountLabel: 'Total loaves',
+      sumTipLabel: 'Booking tip',
+      sumFreshLabel: 'Fresh until',
+      sumTotalLabel: 'Estimated total',
+      lblNama: 'Your name',
+      phNama: 'e.g. Rina Suryani',
+      lblTanggal: 'Pickup date',
+      lblMetode: 'Delivery method',
+      optPickup: 'Pick up at Gang Bumen',
+      optCourier: 'Instant Courier (Jogja)',
+      optStock: 'Ask Today’s Bake Stock',
+      lblCatatan: 'Short note',
+      phCatatan: 'e.g. pick up at 15:00 WIB',
+      previewSummary: 'Preview auto-generated message & demo phone number',
+      lblWaDemo: 'WhatsApp recipient number (628... format for demo)',
+      btnWa: 'Send via WhatsApp',
+      btnIg: 'Copy & DM Instagram',
+      aboutTitle: 'Kampung Bumen hearth',
+      aboutLead:
+        'Before baking full-time in 1983, Pak Basiran Basis Hargito performed traditional gamelan and folk theatre in Kotagede. Alongside Bu Gidah, their home kitchen welcomes guests for warm bread and heritage stories.',
+      aboutCaption:
+        'Visitors often linger on Pak Bas’s porch to hear stories of waru blossoms and old Kotagede alleyways.',
+      mapKitchen: 'Pak Bas Kitchen (KG III/452)',
+      fact1Label: 'Baking since',
+      fact1Val: 'Year 1983',
+      fact2Label: 'Alleyway access',
+      fact2Val: 'Motorbike & walk',
+      fact3Label: 'Shelf life',
+      fact3Val: '5–7 days room temp',
+      fact4Label: 'Kitchen status (WIB)',
+      visitTitle: 'Alley route & hours',
+      routeCar: 'By car',
+      routeBike: 'By motorbike',
+      routeWalk: 'On foot',
+      hoursOpenLbl: 'Open daily',
+      hoursBakeLbl: 'Hot baking hours',
+      mapsBtn: 'Open Google Maps',
+      visitOrderLink: 'Reserve ahead before visiting',
+      faqTitle: 'Common questions',
+      q1: 'How long does the bread stay fresh for travel?',
+      a1: 'It stays fresh 5 to 7 days at cool room temperature with no fridge required. Top-and-bottom charcoal baking keeps moisture balanced naturally.',
+      q2: 'Are there modern flavours or toppings?',
+      a2: 'Pak Bas and Bu Gidah preserve the single 1983 classic recipe, prized for its gentle sweetness, free-range eggs, and smoky butter aroma.',
+      q3: 'Should I pre-order before visiting the kitchen?',
+      a3: 'For single pieces or 1–2 boxes, feel free to stop by during opening hours. For orders above 25 pieces, message 1–2 days ahead for a dedicated bake.',
+      q4: 'When is the best time to watch the charcoal baking?',
+      a4: 'Visit between 11:00 and 17:00 WIB when the charcoal iron ovens are actively firing and fresh loaves come warm off the molds.',
+      ftCol1: 'Home Bakery',
+      ftCol2: 'Page Tools',
+      ftLink1: '1983 Heritage',
+      ftLink2: '8-Petal Compass',
+      ftLink3: 'Charcoal Hearth',
+      ftLink4: 'Direct Order Desk',
+      ftCol3: 'Contact & Map',
+      ftLinkWa: 'WhatsApp Pre-Order',
+      ftLinkMap: 'Google Maps Pin',
+      ftCol4: 'Kitchen Hours',
+      ftOpenDaily: 'Open every day',
+      ftBakeHours: 'Hot baking 11:00 – 17:00',
+      ftLegal:
+        'Roti Kembang Waru Pak Bas · Basiran Basis Hargito & Bu Gidah · Kampung Bumen Kotagede Yogyakarta · VibeIT 2026 UII Competition Entry.',
+      creditsHtml:
+        'Kotagede heritage photographs: <a href="https://commons.wikimedia.org/w/index.php?curid=165316270">“Pintu depan Pasar Legi Kotagede”</a> by Meniirtjakarintan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/110488559">“Masjid Gedhe Mataram Kotagede”</a> by Arry gunawan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/w/index.php?curid=103508592">“Poort van de begraafplaats te Kotagede, KITLV 54354”</a> by Foto Zindler (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Kawasan_Roemah_Indisch_Kotagede_Yogyakarta.jpg">“Kawasan Roemah Indisch Kotagede Yogyakarta”</a> by Aqilla Rahmi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), and <a href="https://commons.wikimedia.org/w/index.php?curid=81357497">“Gapura Masjid Agung Kotagede”</a> by Fandy Aprianto Rohman (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) via Wikimedia Commons. Bread and charcoal hearth visuals created specifically for VibeIT 2026.'
+    }
+  };
+
+  const ASTA_BRATA_DATA = {
+    id: [
+      {
+        id: 'bumi',
+        nama: 'Bumi',
+        jawa: 'Bantala · Murah hati dan gemar berbagi',
+        makna:
+          'Seperti tanah yang menumbuhkan apa saja yang ditanam, kelopak Bumi mengingatkan kita untuk jujur dan suka berbagi. Sepotong roti hangat di meja tamu selalu jadi pembuka obrolan akrab.'
+      },
+      {
+        id: 'air',
+        nama: 'Air',
+        jawa: 'Tirta · Tenang, jernih, dan rendah hati',
+        makna:
+          'Tetap tenang dan berpikiran jernih saat menghadapi masalah. Air selalu mengalir pelan mencari jalan keluar sambil menyejukkan sekelilingnya tanpa gaduh.'
+      },
+      {
+        id: 'angin',
+        nama: 'Angin',
+        jawa: 'Maruta · Hadir merata dan mudah memaafkan',
+        makna:
+          'Menyapa setiap sudut tanpa membeda-bedakan siapa pun. Buat Pak Bas, sikap baik itu peka terhadap sekitar dan mau turun langsung menyapa tetangga.'
+      },
+      {
+        id: 'api',
+        nama: 'Api',
+        jawa: 'Agni · Tegas dan tahan menghadapi ujian',
+        makna:
+          'Melihat kesulitan sebagai bara yang mematangkan diri. Persis seperti arang di atas dan bawah oven besi yang mengubah adonan sederhana menjadi roti harum.'
+      },
+      {
+        id: 'matahari',
+        nama: 'Matahari',
+        jawa: 'Surya · Memberi terang dan semangat baru',
+        makna:
+          'Jadi sumber harapan bagi orang yang butuh dukungan, memberi energi dengan sabar dan konsisten setiap pagi tanpa tergesa-gesa.'
+      },
+      {
+        id: 'bulan',
+        nama: 'Bulan',
+        jawa: 'Candra · Teduh, lembut, dan menenangkan',
+        makna:
+          'Hadir membawa rasa teduh di tengah malam. Mengingatkan kita untuk bertutur kata hangat, sabar, dan menjaga suasana damai bersama keluarga.'
+      },
+      {
+        id: 'bintang',
+        nama: 'Bintang',
+        jawa: 'Kartika · Teguh pendirian dan penunjuk arah',
+        makna:
+          'Punya prinsip kuat yang tidak gampang goyah oleh tren sesaat. Sama seperti dapur Kampung Bumen yang setia menjaga resep asli sejak 1983.'
+      },
+      {
+        id: 'langit',
+        nama: 'Langit',
+        jawa: 'Akasa · Lapang dada dan mengayomi semua',
+        makna:
+          'Keluasan hati menerima perbedaan serta merangkul sesama tanpa pilih kasih, menutup lingkaran delapan kelopak Roti Kembang Waru.'
+      }
+    ],
+    en: [
+      {
+        id: 'bumi',
+        nama: 'Earth',
+        jawa: 'Bantala · Generous and open-handed',
+        makna:
+          'Like fertile ground nurturing every seed, the Earth petal reminds us to stay honest and generous. Warm bread on a guest table opens friendly conversation.'
+      },
+      {
+        id: 'air',
+        nama: 'Water',
+        jawa: 'Tirta · Calm, clear, and humble',
+        makna:
+          'Keep a clear head in difficult moments. Water flows patiently around obstacles while cooling everything nearby without noise.'
+      },
+      {
+        id: 'angin',
+        nama: 'Wind',
+        jawa: 'Maruta · Fair to all and quick to forgive',
+        makna:
+          'Reaching every corner equally without favouritism. For Pak Bas, good character means staying attentive and greeting neighbours warmly.'
+      },
+      {
+        id: 'api',
+        nama: 'Fire',
+        jawa: 'Agni · Steadfast through every trial',
+        makna:
+          'Treat hardship as glowing embers that mature character, just as top-and-bottom wood charcoal turns humble batter into golden bread.'
+      },
+      {
+        id: 'matahari',
+        nama: 'Sun',
+        jawa: 'Surya · Bringing warmth and steady energy',
+        makna:
+          'Offer steady encouragement to those around you, giving warmth patiently day after day without rushing.'
+      },
+      {
+        id: 'bulan',
+        nama: 'Moon',
+        jawa: 'Candra · Gentle, soothing, and peaceful',
+        makna:
+          'Bringing quiet comfort into dark nights, reminding us to speak kindly and nurture peace at home.'
+      },
+      {
+        id: 'bintang',
+        nama: 'Stars',
+        jawa: 'Kartika · True to principle, a steady compass',
+        makna:
+          'Stand firm on honest craft rather than fleeting trends, like Pak Bas’s Kampung Bumen hearth keeping one recipe since 1983.'
+      },
+      {
+        id: 'langit',
+        nama: 'Sky',
+        jawa: 'Akasa · Broad-hearted and welcoming',
+        makna:
+          'Wide-hearted acceptance embracing neighbours from every walk of life, completing the eight petals of Roti Kembang Waru.'
+      }
+    ]
+  };
+
+  const ROUTES_DATA = {
+    id: {
+      mobil:
+        'Gang Kampung Bumen sempit untuk mobil. Parkirkan kendaraan di Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu jalan kaki santai 4 menit (280 m) ke timur laut menuju rumah KG III/452.',
+      motor:
+        'Motor bisa masuk langsung ke gang Kampung Bumen lewat Pasar Legi atau Jl. Mentaok Raya. Pelankan laju di lorong warga Purbayan sampai rumah produksi Pak Bas KG III/452.',
+      jalan:
+        'Dari pintu depan Pasar Legi Kotagede, susuri gang kecil ke timur laut masuk Purbayan. Wangi mentega dan bara arang biasanya sudah tercium beberapa rumah sebelum RT 23.'
+    },
+    en: {
+      mobil:
+        'Kampung Bumen’s historic lane is too narrow for cars. Park safely at Pasar Legi Kotagede or Masjid Gedhe Mataram, then enjoy a 4-minute walk (280 m) northeast to house KG III/452.',
+      motor:
+        'Motorbikes can ride directly into Kampung Bumen alley via Pasar Legi or Jl. Mentaok Raya. Ride slowly through the residential lane to Pak Bas’s home bakery at KG III/452.',
+      jalan:
+        'From the main gate of Pasar Legi Kotagede, walk northeast along the brick lane into Purbayan. You will smell warm butter and wood charcoal several houses before RT 23.'
+    }
+  };
+
+  const PACKAGES_DATA = [
+    { id: 'satuan', namaId: 'Satuan Hangat Tungku', namaEn: 'Single Warm Loaf', biji: 1, harga: 2500 },
+    { id: 'kotak10', namaId: 'Kotak Oleh-Oleh Isi 10', namaEn: 'Souvenir Box of 10', biji: 10, harga: 25000 },
+    { id: 'kotak20', namaId: 'Kotak Keluarga Isi 20', namaEn: 'Family Box of 20', biji: 20, harga: 50000 },
+    { id: 'besek16', namaId: 'Besek Bambu Isi 16', namaEn: 'Bamboo Besek of 16', biji: 16, harga: 45000 },
+    { id: 'kenduri50', namaId: 'Paket Kenduri 50 Buah', namaEn: 'Gathering Pack of 50', biji: 50, harga: 120000 },
+    { id: 'hajatan100', namaId: 'Paket Hajatan 100 Buah', namaEn: 'Ceremony Pack of 100', biji: 100, harga: 235000 }
+  ];
+
+  function detectInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'id') return qLang;
+      const saved = localStorage.getItem('pakbas_lang');
+      if (saved === 'en' || saved === 'id') return saved;
+    } catch {
+      /* ignore storage errors */
+    }
+    return 'id';
   }
 
-  if (navToggle && navList) {
-    navToggle.addEventListener('click', () => {
-      const open = navList.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.textContent = open ? 'Tutup' : 'Menu';
+  let currentLang = detectInitialLang();
+
+  /* ---------- 1. STICKY TOP FEATURE BOX, DRAWER & SCROLLSPY ---------- */
+  const topBox = document.getElementById('top-box');
+  const scrollProgress = document.getElementById('scroll-progress');
+  const topBoxToggle = document.getElementById('top-box-toggle');
+  const topBoxDrawer = document.getElementById('top-box-drawer');
+  const navLinks = [...document.querySelectorAll('.top-nav__link')];
+  const topOrderBtn = document.getElementById('top-order-btn');
+  const topOrderLabel = document.getElementById('top-order-label');
+  const topOrderBadge = document.getElementById('top-order-badge');
+
+  function closeDrawer() {
+    if (!topBoxDrawer || !topBoxToggle) return;
+    topBoxDrawer.hidden = true;
+    topBoxToggle.setAttribute('aria-expanded', 'false');
+    topBoxToggle.textContent = I18N[currentLang].menuBtn;
+  }
+
+  if (topBoxToggle && topBoxDrawer) {
+    topBoxToggle.addEventListener('click', () => {
+      const willOpen = topBoxDrawer.hidden;
+      topBoxDrawer.hidden = !willOpen;
+      topBoxToggle.setAttribute('aria-expanded', String(willOpen));
+      topBoxToggle.textContent = willOpen ? I18N[currentLang].menuCloseBtn : I18N[currentLang].menuBtn;
     });
 
-    navList.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMobileNav);
+    topBoxDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
     });
 
     document.addEventListener('click', (e) => {
-      if (navList.classList.contains('is-open') && topNav && !topNav.contains(e.target)) {
-        closeMobileNav();
+      if (!topBoxDrawer.hidden && topBox && !topBox.contains(e.target)) {
+        closeDrawer();
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navList.classList.contains('is-open')) {
-        closeMobileNav();
-        navToggle.focus();
+      if (e.key === 'Escape' && !topBoxDrawer.hidden) {
+        closeDrawer();
+        topBoxToggle.focus();
       }
     });
   }
@@ -53,7 +540,7 @@
     })
     .filter(Boolean);
 
-  function syncFloatingChrome() {
+  function syncTopBoxChrome() {
     const vh = window.innerHeight;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -62,31 +549,11 @@
       scrollProgress.style.setProperty('--scroll-p', progress.toFixed(4));
     }
 
-    if (footerEl) {
-      const fRect = footerEl.getBoundingClientRect();
-      const topOnGold = fRect.top <= 44 && fRect.bottom > 20;
-      if (topNav) {
-        topNav.classList.toggle('is-on-gold', topOnGold);
-      }
-      if (scrollProgress) {
-        scrollProgress.classList.toggle('is-on-gold', fRect.top <= 6 && fRect.bottom > 0);
-      }
-      if (floatOrder) {
-        floatOrder.classList.toggle('is-on-gold', fRect.top <= vh - 20);
-      }
-    }
-
-    if (floatOrder && orderBoxEl) {
-      const oRect = orderBoxEl.getBoundingClientRect();
-      const insideOrder = oRect.top < vh * 0.68 && oRect.bottom > vh * 0.32;
-      floatOrder.classList.toggle('is-at-target', insideOrder);
-    }
-
-    const probeY = vh * 0.32;
+    const probeY = vh * 0.36;
     let activeLink = null;
     for (const item of trackedSections) {
       const rect = item.el.getBoundingClientRect();
-      if (rect.top <= probeY && rect.bottom > 80) {
+      if (rect.top <= probeY && rect.bottom > 90) {
         activeLink = item.link;
       }
     }
@@ -95,33 +562,42 @@
     });
   }
 
-  window.addEventListener('scroll', syncFloatingChrome, { passive: true });
-  window.addEventListener('resize', syncFloatingChrome, { passive: true });
-  syncFloatingChrome();
+  window.addEventListener('scroll', syncTopBoxChrome, { passive: true });
+  window.addEventListener('resize', syncTopBoxChrome, { passive: true });
+  syncTopBoxChrome();
 
-  /* ---------- 2. SCROLL REVEAL, INK-FILL, STAT COUNT-UP & MAP DRAW ---------- */
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const revealEls = [...document.querySelectorAll('[data-reveal], [data-craft-copy]')];
+  /* ---------- 2. GENUINE SCROLL-TRIGGERED REVEALS, STATS & MAP DRAW ---------- */
+  const revealEls = [...document.querySelectorAll('[data-reveal]')];
 
   document.querySelectorAll('section').forEach((sec) => {
     const items = [...sec.querySelectorAll('[data-reveal]')];
     items.forEach((el, i) => {
-      const delay = Math.min(i, 4) * 75;
+      const delay = Math.min(i, 4) * 80;
       el.style.setProperty('--reveal-delay', `${delay}ms`);
     });
   });
 
-  if (CSS.supports('animation-timeline: view()') && !reducedMotion.matches) {
-    document.querySelectorAll('[data-fill]').forEach((el) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.textContent = '';
-      words.forEach((word, i) => {
-        const span = document.createElement('span');
-        span.textContent = word;
-        el.append(span, i < words.length - 1 ? ' ' : '');
-      });
-      el.classList.add('is-filling');
-    });
+  function formatStatNumber(n, useLocale) {
+    if (!useLocale) return String(n);
+    return new Intl.NumberFormat(currentLang === 'en' ? 'en-US' : 'id-ID').format(n);
+  }
+
+  function renderStaticStats() {
+    const dict = I18N[currentLang];
+    const elPetals = document.getElementById('stat-petals');
+    const elDays = document.getElementById('stat-days');
+    const elPrice = document.getElementById('stat-price');
+    if (elPetals) {
+      elPetals.dataset.countSuffix = dict.statPetalsSuffix;
+      elPetals.textContent = `8${dict.statPetalsSuffix}`;
+    }
+    if (elDays) {
+      elDays.dataset.countSuffix = dict.statDaysSuffix;
+      elDays.textContent = `5–7${dict.statDaysSuffix}`;
+    }
+    if (elPrice) {
+      elPrice.textContent = `Rp${formatStatNumber(2500, true)}`;
+    }
   }
 
   function animateStatValue(el) {
@@ -130,21 +606,20 @@
     const to = Number(el.dataset.countTo || 0);
     const from = Number(el.dataset.countFrom || 0);
     const prefix = el.dataset.countPrefix || '';
-    const suffix = el.dataset.countSuffix || '';
-    const useIdFmt = el.dataset.countFormat === 'id';
-    const fmt = (n) => (useIdFmt ? new Intl.NumberFormat('id-ID').format(n) : String(n));
+    const useFmt = Boolean(el.dataset.countFormat);
     const start = performance.now();
-    const duration = 950;
+    const duration = 880;
 
     function tick(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(from + (to - from) * eased);
-      el.textContent = `${prefix}${fmt(val)}${suffix}`;
+      const suffix = el.dataset.countSuffix || '';
+      el.textContent = `${prefix}${formatStatNumber(val, useFmt)}${suffix}`;
       if (t < 1) {
         requestAnimationFrame(tick);
       } else {
-        el.textContent = `${prefix}${fmt(to)}${suffix}`;
+        el.textContent = `${prefix}${formatStatNumber(to, useFmt)}${suffix}`;
       }
     }
     requestAnimationFrame(tick);
@@ -154,7 +629,7 @@
   const kotagedeMap = document.getElementById('kotagede-map');
 
   function sweepReveals() {
-    const cutoff = window.innerHeight + 120;
+    const cutoff = window.innerHeight * 0.93;
     for (const el of revealEls) {
       if (!el.classList.contains('is-in') && el.getBoundingClientRect().top <= cutoff) {
         el.classList.add('is-in');
@@ -172,7 +647,7 @@
           }
         }
       },
-      { rootMargin: '0px 0px 200px 0px', threshold: 0.01 }
+      { rootMargin: '0px 0px -7% 0px', threshold: 0.06 }
     );
     revealEls.forEach((el) => io.observe(el));
 
@@ -186,7 +661,7 @@
             }
           }
         },
-        { threshold: 0.35 }
+        { threshold: 0.3 }
       );
       statVals.forEach((el) => statIo.observe(el));
     }
@@ -201,82 +676,19 @@
             }
           }
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
       mapIo.observe(kotagedeMap);
     }
 
     window.addEventListener('scroll', sweepReveals, { passive: true });
     sweepReveals();
-    window.setTimeout(() => {
-      revealEls.forEach((el) => el.classList.add('is-in'));
-      if (kotagedeMap) kotagedeMap.classList.add('is-drawn');
-    }, 1800);
   } else {
     revealEls.forEach((el) => el.classList.add('is-in'));
     if (kotagedeMap) kotagedeMap.classList.add('is-drawn');
   }
 
   /* ---------- 3. INTERACTIVE 8-PETAL ASTA BRATA EXPLORER ---------- */
-  const ASTA_BRATA = [
-    {
-      id: 'bumi',
-      nama: 'Bumi',
-      jawa: 'Bantala · Murah hati dan gemar berbagi',
-      makna:
-        'Seperti tanah yang menumbuhkan apa saja yang ditanam, kelopak Bumi mengingatkan kita untuk jujur dan suka berbagi. Sepotong roti hangat di meja tamu selalu jadi pembuka obrolan yang akrab.'
-    },
-    {
-      id: 'air',
-      nama: 'Air',
-      jawa: 'Tirta · Tenang, jernih, dan rendah hati',
-      makna:
-        'Tetap tenang dan berpikiran jernih saat menghadapi masalah. Air selalu mengalir pelan mencari jalan keluar sambil menyejukkan sekelilingnya tanpa perlu gaduh.'
-    },
-    {
-      id: 'angin',
-      nama: 'Angin',
-      jawa: 'Maruta · Hadir merata dan mudah memaafkan',
-      makna:
-        'Menyapa setiap sudut tanpa membeda-bedakan siapa pun. Buat Pak Bas, sikap yang baik itu peka terhadap sekitar dan mau turun langsung menyapa tetangga.'
-    },
-    {
-      id: 'api',
-      nama: 'Api',
-      jawa: 'Agni · Tegas dan tahan menghadapi ujian',
-      makna:
-        'Melihat kesulitan sebagai bara yang mematangkan diri. Persis seperti arang di atas dan bawah oven besi yang mengubah adonan sederhana menjadi roti harum.'
-    },
-    {
-      id: 'matahari',
-      nama: 'Matahari',
-      jawa: 'Surya · Memberi terang dan semangat baru',
-      makna:
-        'Jadi sumber harapan bagi orang yang sedang butuh dukungan, memberi energi dengan sabar dan konsisten tanpa terburu-buru.'
-    },
-    {
-      id: 'bulan',
-      nama: 'Bulan',
-      jawa: 'Candra · Teduh, lembut, dan menenangkan',
-      makna:
-        'Hadir membawa rasa teduh di tengah malam. Mengingatkan kita untuk bertutur kata hangat, sabar, dan menjaga suasana damai bersama keluarga.'
-    },
-    {
-      id: 'bintang',
-      nama: 'Bintang',
-      jawa: 'Kartika · Teguh pendirian dan jadi penunjuk arah',
-      makna:
-        'Punya prinsip kuat yang tidak gampang goyah oleh tren sesaat. Sama seperti dapur Kampung Bumen yang tetap setia pada satu resep asli sejak 1983.'
-    },
-    {
-      id: 'langit',
-      nama: 'Langit',
-      jawa: 'Akasa · Lapang dada dan mengayomi semua',
-      makna:
-        'Keluasan hati untuk menerima perbedaan serta merangkul sesama tanpa pilih kasih, menutup lingkaran delapan kelopak Roti Kembang Waru.'
-    }
-  ];
-
   const petalsGroup = document.getElementById('octofoil-petals');
   const octofoilPointer = document.getElementById('octofoil-pointer');
   const rotiOctofoilImg = document.getElementById('roti-octofoil-img');
@@ -300,6 +712,10 @@
   let resumeTimer = null;
   let swapTimer = null;
   let isPointerInside = false;
+
+  function getPetalsList() {
+    return ASTA_BRATA_DATA[currentLang];
+  }
 
   function buildPetalPath(index) {
     const cx = 250;
@@ -348,21 +764,19 @@
   function renderOctofoil() {
     if (!petalsGroup) return;
     petalsGroup.innerHTML = '';
+    const list = getPetalsList();
 
-    ASTA_BRATA.forEach((item, idx) => {
+    list.forEach((item, idx) => {
       const { d, lx, ly } = buildPetalPath(idx);
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', d);
       path.setAttribute('class', `octofoil__wedge${idx === activePetal ? ' is-active' : ''}`);
       path.setAttribute('role', 'button');
       path.setAttribute('tabindex', '0');
-      path.setAttribute('aria-label', `Kelopak ${item.nama}`);
+      path.setAttribute('aria-label', currentLang === 'en' ? `Petal ${item.nama}` : `Kelopak ${item.nama}`);
       path.dataset.petal = String(idx);
 
-      path.addEventListener('click', () => {
-        handleManualPetal(idx);
-      });
-
+      path.addEventListener('click', () => handleManualPetal(idx));
       path.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -378,6 +792,10 @@
 
       petalsGroup.append(path, label);
     });
+
+    petalBtns.forEach((btn, idx) => {
+      if (list[idx]) btn.textContent = list[idx].nama;
+    });
   }
 
   function restartProgressBar() {
@@ -386,17 +804,19 @@
     if (tourTimer && !reducedMotion.matches) {
       void filosofiProgress.offsetWidth;
       filosofiProgress.classList.add('is-running');
-      if (isPointerInside) {
-        filosofiProgress.classList.add('is-paused');
-      }
+      if (isPointerInside) filosofiProgress.classList.add('is-paused');
     }
   }
 
   function applyFilosofiText(data) {
     if (!filosofiPanel || !filosofiNama || !filosofiJawa || !filosofiMakna) return;
+    const total = getPetalsList().length;
     filosofiPanel.setAttribute('aria-labelledby', `tab-${data.id}`);
     if (filosofiUrutan) {
-      filosofiUrutan.textContent = `Kelopak ${activePetal + 1} dari ${ASTA_BRATA.length}`;
+      filosofiUrutan.textContent =
+        currentLang === 'en'
+          ? `Petal ${activePetal + 1} of ${total}`
+          : `Kelopak ${activePetal + 1} dari ${total}`;
     }
     filosofiNama.textContent = data.nama;
     filosofiJawa.textContent = data.jawa;
@@ -404,7 +824,8 @@
   }
 
   function selectPetal(index, opts = {}) {
-    const total = ASTA_BRATA.length;
+    const list = getPetalsList();
+    const total = list.length;
     const nextIndex = ((index % total) + total) % total;
     const prevIndex = activePetal;
 
@@ -420,15 +841,11 @@
     }
 
     activePetal = nextIndex;
-    const data = ASTA_BRATA[activePetal];
+    const data = list[activePetal];
     const deg = cumulativeStep * 45;
 
-    if (octofoilPointer) {
-      octofoilPointer.style.setProperty('--pointer-deg', `${deg}deg`);
-    }
-    if (rotiOctofoilImg) {
-      rotiOctofoilImg.style.setProperty('--bread-rot', `${deg}deg`);
-    }
+    if (octofoilPointer) octofoilPointer.style.setProperty('--pointer-deg', `${deg}deg`);
+    if (rotiOctofoilImg) rotiOctofoilImg.style.setProperty('--bread-rot', `${deg}deg`);
 
     petalBtns.forEach((btn, idx) => {
       const selected = idx === activePetal;
@@ -450,9 +867,9 @@
       swapTimer = null;
     }
 
-    if (filosofiKonten && !reducedMotion.matches && nextIndex !== prevIndex) {
+    if (filosofiKonten && !reducedMotion.matches && nextIndex !== prevIndex && !opts.instant) {
       const enterClass = opts.backward ? 'is-entering-prev' : 'is-entering-next';
-      filosofiKonten.classList.remove('is-entering', 'is-entering-next', 'is-entering-prev');
+      filosofiKonten.classList.remove('is-entering-next', 'is-entering-prev');
       filosofiKonten.classList.add('is-leaving');
       swapTimer = window.setTimeout(() => {
         applyFilosofiText(data);
@@ -463,14 +880,12 @@
             filosofiKonten.classList.remove(enterClass);
           });
         });
-      }, 175);
+      }, 155);
     } else {
       applyFilosofiText(data);
     }
 
-    if (tourTimer) {
-      restartProgressBar();
-    }
+    if (tourTimer) restartProgressBar();
   }
 
   function clearAutoTimers() {
@@ -497,33 +912,22 @@
 
   function handleManualPetal(targetIndex, opts = {}) {
     clearAutoTimers();
-    if (filosofiProgress) {
-      filosofiProgress.classList.remove('is-running', 'is-paused');
-    }
+    if (filosofiProgress) filosofiProgress.classList.remove('is-running', 'is-paused');
     selectPetal(targetIndex, opts);
     if (!reducedMotion.matches) {
-      resumeTimer = window.setTimeout(() => {
-        startAutoTour();
-      }, MANUAL_PAUSE_MS);
+      resumeTimer = window.setTimeout(startAutoTour, MANUAL_PAUSE_MS);
     }
   }
 
   petalBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      handleManualPetal(Number(btn.dataset.petal || 0));
-    });
+    btn.addEventListener('click', () => handleManualPetal(Number(btn.dataset.petal || 0)));
   });
 
   if (btnPrevPetal) {
-    btnPrevPetal.addEventListener('click', () => {
-      handleManualPetal(activePetal - 1, { backward: true });
-    });
+    btnPrevPetal.addEventListener('click', () => handleManualPetal(activePetal - 1, { backward: true }));
   }
-
   if (btnNextPetal) {
-    btnNextPetal.addEventListener('click', () => {
-      handleManualPetal(activePetal + 1, { forward: true });
-    });
+    btnNextPetal.addEventListener('click', () => handleManualPetal(activePetal + 1, { forward: true }));
   }
 
   if (filosofiSection) {
@@ -544,14 +948,11 @@
     });
   }
 
-  renderOctofoil();
-  startAutoTour();
-
-  /* ---------- 3B. CHARCOAL KITCHEN STAGE TABS & DESKTOP SCROLL SYNC ---------- */
+  /* ---------- 3B. INTERACTIVE CHARCOAL OVEN STAGE TABS (DESKTOP & MOBILE) ---------- */
   const craftTabBtns = [...document.querySelectorAll('[data-craft-tab]')];
   const craftPanels = [...document.querySelectorAll('[data-craft-panel]')];
 
-  function selectCraftStage(stageKey, opts = {}) {
+  function selectCraftStage(stageKey, animate = true) {
     craftTabBtns.forEach((btn) => {
       const active = btn.dataset.craftTab === stageKey;
       btn.classList.toggle('is-active', active);
@@ -561,79 +962,23 @@
     craftPanels.forEach((panel) => {
       const active = panel.dataset.craftPanel === stageKey;
       panel.classList.toggle('is-active', active);
-      if (active) {
-        panel.querySelectorAll('[data-reveal], [data-craft-copy]').forEach((el) => el.classList.add('is-in'));
-        if (opts.animate && !reducedMotion.matches && window.innerWidth <= 720) {
-          panel.classList.remove('is-entering-tab');
-          void panel.offsetWidth;
-          panel.classList.add('is-entering-tab');
-        }
+      if (active && animate && !reducedMotion.matches) {
+        panel.classList.remove('is-entering-tab');
+        void panel.offsetWidth;
+        panel.classList.add('is-entering-tab');
       }
     });
-
-    if (opts.scrollTarget) {
-      if (window.innerWidth <= 720) {
-        const dapurSec = document.getElementById('dapur');
-        if (dapurSec) {
-          dapurSec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-        }
-      } else {
-        const targetPanel = craftPanels.find((p) => p.dataset.craftPanel === stageKey);
-        if (targetPanel) {
-          targetPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
-        }
-      }
-    }
   }
 
   craftTabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.craftTab || 'adon';
-      selectCraftStage(key, {
-        animate: true,
-        scrollTarget: window.innerWidth > 720
-      });
-    });
+    btn.addEventListener('click', () => selectCraftStage(btn.dataset.craftTab || 'adon', true));
   });
 
   document.querySelectorAll('[data-craft-goto]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectCraftStage(btn.dataset.craftGoto || 'adon', { animate: true, scrollTarget: true });
-    });
+    btn.addEventListener('click', () => selectCraftStage(btn.dataset.craftGoto || 'adon', true));
   });
 
-  if ('IntersectionObserver' in window && craftPanels.length) {
-    const craftStageIo = new IntersectionObserver(
-      (entries) => {
-        if (window.innerWidth <= 720) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.craftPanel;
-            if (key) {
-              craftTabBtns.forEach((btn) => {
-                const active = btn.dataset.craftTab === key;
-                btn.classList.toggle('is-active', active);
-                btn.setAttribute('aria-selected', String(active));
-              });
-            }
-          }
-        }
-      },
-      { rootMargin: '-38% 0px -38% 0px', threshold: 0.05 }
-    );
-    craftPanels.forEach((panel) => craftStageIo.observe(panel));
-  }
-
-  /* ---------- 4. INTERACTIVE PRE-ORDER CALCULATOR & SELLER CONTACT ---------- */
-  const PACKAGES = [
-    { id: 'satuan', nama: 'Satuan Hangat Tungku', biji: 1, harga: 2500 },
-    { id: 'kotak10', nama: 'Kotak Oleh-Oleh Isi 10', biji: 10, harga: 25000 },
-    { id: 'kotak20', nama: 'Kotak Keluarga Isi 20', biji: 20, harga: 50000 },
-    { id: 'besek16', nama: 'Besek Bambu Tradisi Isi 16', biji: 16, harga: 45000 },
-    { id: 'kenduri50', nama: 'Paket Kenduri 50 Buah', biji: 50, harga: 120000 },
-    { id: 'hajatan100', nama: 'Paket Hajatan Adat 100 Buah', biji: 100, harga: 235000 }
-  ];
-
+  /* ---------- 4. INTERACTIVE PRE-ORDER CALCULATOR & BILINGUAL WHATSAPP BUILDER ---------- */
   const qtyState = {
     satuan: 0,
     kotak10: 1,
@@ -658,16 +1003,24 @@
   const btnSalinIg = document.getElementById('btn-salin-ig');
   const resetPesananBtn = document.getElementById('reset-pesanan');
   const feedbackEl = document.getElementById('order-feedback');
+  const presetBtns = [...document.querySelectorAll('[data-preset]')];
 
-  const rupiahFmt = new Intl.NumberFormat('id-ID');
-  const tanggalFmt = new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
+  function pkgName(pkg) {
+    return currentLang === 'en' ? pkg.namaEn : pkg.namaId;
+  }
 
   function formatRupiah(num) {
-    return `Rp${rupiahFmt.format(num)}`;
+    const locale = currentLang === 'en' ? 'en-US' : 'id-ID';
+    return `Rp${new Intl.NumberFormat(locale).format(num)}`;
+  }
+
+  function formatDateLocalized(dateObj) {
+    const locale = currentLang === 'en' ? 'en-GB' : 'id-ID';
+    return new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(dateObj);
   }
 
   function setDefaultDate() {
@@ -683,8 +1036,9 @@
   function renderOrderRows() {
     if (!orderRowsEl) return;
     orderRowsEl.innerHTML = '';
+    const unitWord = currentLang === 'en' ? 'pcs' : 'buah';
 
-    PACKAGES.forEach((pkg) => {
+    PACKAGES_DATA.forEach((pkg) => {
       const row = document.createElement('div');
       row.className = 'qty-row';
 
@@ -692,10 +1046,10 @@
       info.className = 'qty-row__info';
       const title = document.createElement('span');
       title.className = 'qty-row__name';
-      title.textContent = pkg.nama;
+      title.textContent = pkgName(pkg);
       const sub = document.createElement('span');
       sub.className = 'qty-row__sub nums';
-      sub.textContent = `${formatRupiah(pkg.harga)} · ${pkg.biji} buah`;
+      sub.textContent = `${formatRupiah(pkg.harga)} · ${pkg.biji} ${unitWord}`;
       info.append(title, sub);
 
       const ctrl = document.createElement('div');
@@ -704,7 +1058,7 @@
       const minus = document.createElement('button');
       minus.type = 'button';
       minus.className = 'qty-btn';
-      minus.setAttribute('aria-label', `Kurangi ${pkg.nama}`);
+      minus.setAttribute('aria-label', `${currentLang === 'en' ? 'Decrease' : 'Kurangi'} ${pkgName(pkg)}`);
       minus.textContent = '−';
       minus.addEventListener('click', () => {
         qtyState[pkg.id] = Math.max(0, (qtyState[pkg.id] || 0) - 1);
@@ -719,7 +1073,7 @@
       const plus = document.createElement('button');
       plus.type = 'button';
       plus.className = 'qty-btn';
-      plus.setAttribute('aria-label', `Tambah ${pkg.nama}`);
+      plus.setAttribute('aria-label', `${currentLang === 'en' ? 'Increase' : 'Tambah'} ${pkgName(pkg)}`);
       plus.textContent = '+';
       plus.addEventListener('click', () => {
         qtyState[pkg.id] = (qtyState[pkg.id] || 0) + 1;
@@ -732,22 +1086,67 @@
     });
   }
 
+  function computeTotals() {
+    let totalBiji = 0;
+    let totalHarga = 0;
+    PACKAGES_DATA.forEach((pkg) => {
+      const count = qtyState[pkg.id] || 0;
+      totalBiji += count * pkg.biji;
+      totalHarga += count * pkg.harga;
+    });
+    return { totalBiji, totalHarga };
+  }
+
+  function getSelectedMethodLabel() {
+    const val = (inputMetode && inputMetode.value) || 'pickup';
+    if (currentLang === 'en') {
+      if (val === 'courier') return 'Instant Courier (Yogyakarta Area)';
+      if (val === 'stock') return 'Check Today’s Fresh Bake Stock';
+      return 'Pick up at Kampung Bumen Kitchen';
+    }
+    if (val === 'courier') return 'Kurir Instan Area Yogyakarta';
+    if (val === 'stock') return 'Tanya Stok Panggang Hari Ini';
+    return 'Ambil di Dapur Gang Bumen';
+  }
+
   function buildOrderMessage(totals) {
-    const nama = (inputNama && inputNama.value.trim()) || 'Pelanggan';
-    const metode = (inputMetode && inputMetode.value) || 'Ambil di Dapur Gang Bumen';
+    const isEn = currentLang === 'en';
+    const nama = (inputNama && inputNama.value.trim()) || (isEn ? 'Customer' : 'Pelanggan');
+    const metode = getSelectedMethodLabel();
     const catatan = (inputCatatan && inputCatatan.value.trim()) || '-';
 
-    let tglTeks = 'Menyesuaikan jadwal dapur';
+    let tglTeks = isEn ? 'Flexible with kitchen schedule' : 'Menyesuaikan jadwal dapur';
     if (inputTanggal && inputTanggal.value) {
       const parsed = new Date(`${inputTanggal.value}T08:00:00`);
       if (!Number.isNaN(parsed.getTime())) {
-        tglTeks = tanggalFmt.format(parsed);
+        tglTeks = formatDateLocalized(parsed);
       }
     }
 
-    const chosenLines = PACKAGES.filter((p) => (qtyState[p.id] || 0) > 0).map(
-      (p) => `- ${p.nama} x${qtyState[p.id]} (${formatRupiah(p.harga * qtyState[p.id])})`
+    const chosenLines = PACKAGES_DATA.filter((p) => (qtyState[p.id] || 0) > 0).map(
+      (p) => `- ${pkgName(p)} x${qtyState[p.id]} (${formatRupiah(p.harga * qtyState[p.id])})`
     );
+
+    if (isEn) {
+      const listStr =
+        chosenLines.length > 0
+          ? chosenLines.join('\n')
+          : '- Please share today’s Roti Kembang Waru availability';
+      return [
+        'Hello Pak Bas & Roti Kembang Waru Kitchen,',
+        `I am ${nama} and would like to order Roti Kembang Waru:`,
+        '',
+        listStr,
+        '',
+        `Total loaves: ${totals.totalBiji} pcs`,
+        `Estimated total: ${formatRupiah(totals.totalHarga)}`,
+        `Planned date: ${tglTeks}`,
+        `Delivery method: ${metode}`,
+        `Note: ${catatan}`,
+        '',
+        'Thank you!'
+      ].join('\n');
+    }
 
     const daftarPesanan =
       chosenLines.length > 0
@@ -756,7 +1155,7 @@
 
     return [
       'Sugeng siang Pak Bas & Admin Roti Kembang Waru,',
-      `Saya ${nama} ingin memesan / menanyakan Roti Kembang Waru:`,
+      `Saya ${nama} ingin memesan Roti Kembang Waru:`,
       '',
       daftarPesanan,
       '',
@@ -770,63 +1169,48 @@
     ].join('\n');
   }
 
-  function computeTotals() {
-    let totalBiji = 0;
-    let totalHarga = 0;
-
-    PACKAGES.forEach((pkg) => {
-      const count = qtyState[pkg.id] || 0;
-      totalBiji += count * pkg.biji;
-      totalHarga += count * pkg.harga;
-    });
-
-    return { totalBiji, totalHarga };
-  }
-
   function updateOrderUI() {
-    PACKAGES.forEach((pkg) => {
+    const isEn = currentLang === 'en';
+    const unitWord = isEn ? 'pcs' : 'buah';
+
+    PACKAGES_DATA.forEach((pkg) => {
       const badge = orderRowsEl && orderRowsEl.querySelector(`[data-qty-for="${pkg.id}"]`);
       if (badge) badge.textContent = String(qtyState[pkg.id] || 0);
     });
 
     const totals = computeTotals();
-    if (sumBijiEl) sumBijiEl.textContent = `${totals.totalBiji} buah`;
-    if (floatOrder && floatOrderLabel && floatOrderBadge) {
-      const prevBadge = floatOrderBadge.textContent;
-      if (totals.totalBiji > 0) {
-        floatOrderLabel.textContent = 'Pesan';
-        floatOrderBadge.textContent = `${totals.totalBiji}`;
-        floatOrder.setAttribute('aria-label', `Lompat ke meja pesan roti (${totals.totalBiji} buah dipilih)`);
-      } else {
-        floatOrderLabel.textContent = 'Pesan roti';
-        floatOrderBadge.textContent = '';
-        floatOrder.setAttribute('aria-label', 'Lompat ke meja pesan roti');
-      }
-      if (prevBadge !== floatOrderBadge.textContent && !reducedMotion.matches) {
-        floatOrder.classList.add('is-popping');
-        window.setTimeout(() => floatOrder.classList.remove('is-popping'), 280);
+    if (sumBijiEl) sumBijiEl.textContent = `${totals.totalBiji} ${unitWord}`;
+
+    if (topOrderBtn && topOrderLabel && topOrderBadge) {
+      const prevBadge = topOrderBadge.textContent;
+      topOrderLabel.textContent = I18N[currentLang].topOrderBtn;
+      topOrderBadge.textContent = totals.totalBiji > 0 ? String(totals.totalBiji) : '';
+      if (prevBadge !== topOrderBadge.textContent && !reducedMotion.matches) {
+        topOrderBtn.classList.add('is-popping');
+        window.setTimeout(() => topOrderBtn.classList.remove('is-popping'), 240);
       }
     }
+
     if (sumHargaEl) {
       const nextText = formatRupiah(totals.totalHarga);
       if (sumHargaEl.textContent !== nextText) {
         sumHargaEl.textContent = nextText;
         if (!reducedMotion.matches) {
           sumHargaEl.classList.add('is-bumped');
-          window.setTimeout(() => sumHargaEl.classList.remove('is-bumped'), 260);
+          window.setTimeout(() => sumHargaEl.classList.remove('is-bumped'), 240);
         }
       }
     }
 
     if (sumSaranEl) {
       if (totals.totalBiji === 0) {
-        sumSaranEl.textContent = 'Tanya stok harian';
+        sumSaranEl.textContent = isEn ? 'Ask daily stock' : 'Tanya stok harian';
       } else if (totals.totalBiji <= 25) {
-        sumSaranEl.textContent = 'Bisa datang / pesan hari ini';
+        sumSaranEl.textContent = isEn ? 'Available today' : 'Bisa pesan hari ini';
       } else if (totals.totalBiji <= 60) {
-        sumSaranEl.textContent = 'Disarankan pesan H-1';
+        sumSaranEl.textContent = isEn ? 'Order 1 day ahead' : 'Sebaiknya pesan H-1';
       } else {
-        sumSaranEl.textContent = 'Wajib pre-order minimal H-2';
+        sumSaranEl.textContent = isEn ? 'Pre-order 2 days ahead' : 'Pre-order minimal H-2';
       }
     }
 
@@ -835,12 +1219,12 @@
         const base = new Date(`${inputTanggal.value}T08:00:00`);
         if (!Number.isNaN(base.getTime())) {
           base.setDate(base.getDate() + 6);
-          sumAwetEl.textContent = tanggalFmt.format(base);
+          sumAwetEl.textContent = formatDateLocalized(base);
         } else {
-          sumAwetEl.textContent = '5–7 hari sejak dipanggang';
+          sumAwetEl.textContent = isEn ? '5–7 days' : '5–7 hari';
         }
       } else {
-        sumAwetEl.textContent = '5–7 hari sejak dipanggang';
+        sumAwetEl.textContent = isEn ? '5–7 days' : '5–7 hari';
       }
     }
 
@@ -850,11 +1234,8 @@
   }
 
   function showFeedback(msg) {
-    if (!feedbackEl) return;
-    feedbackEl.textContent = msg;
+    if (feedbackEl) feedbackEl.textContent = msg;
   }
-
-  const presetBtns = [...document.querySelectorAll('[data-preset]')];
 
   document.querySelectorAll('[data-add-item]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -863,18 +1244,18 @@
         qtyState[id] += 1;
         presetBtns.forEach((b) => b.classList.remove('is-selected'));
         updateOrderUI();
-        const pkg = PACKAGES.find((p) => p.id === id);
-        showFeedback(`${pkg ? pkg.nama : 'Paket'} masuk ke daftar pesanan.`);
+        const pkg = PACKAGES_DATA.find((p) => p.id === id);
+        showFeedback(
+          currentLang === 'en'
+            ? `${pkg ? pkgName(pkg) : 'Package'} added to calculator.`
+            : `${pkg ? pkgName(pkg) : 'Paket'} ditambahkan ke kalkulator.`
+        );
         btn.classList.add('is-added');
-        btn.textContent = 'Masuk +1';
+        btn.textContent = I18N[currentLang].addedBtn;
         window.setTimeout(() => {
           btn.classList.remove('is-added');
-          btn.textContent = 'Tambah';
-        }, 850);
-        const orderBox = document.querySelector('.order-box');
-        if (orderBox && window.innerWidth < 1024) {
-          orderBox.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
-        }
+          btn.textContent = I18N[currentLang].addBtn;
+        }, 800);
       }
     });
   });
@@ -890,7 +1271,11 @@
       if (preset === 'hantaran') qtyState.besek16 = 2;
       if (preset === 'hajatan') qtyState.kenduri50 = 1;
       updateOrderUI();
-      showFeedback('Paket cepat diterapkan. Tinggal isi nama dan tanggal ambil.');
+      showFeedback(
+        currentLang === 'en'
+          ? 'Quick preset applied. Enter your name and pickup date below.'
+          : 'Paket cepat diterapkan. Tinggal isi nama dan tanggal ambil.'
+      );
     });
   });
 
@@ -901,7 +1286,7 @@
       });
       presetBtns.forEach((b) => b.classList.remove('is-selected'));
       updateOrderUI();
-      showFeedback('Jumlah paket sudah direset ke nol.');
+      showFeedback(currentLang === 'en' ? 'Quantities reset to zero.' : 'Jumlah paket direset ke nol.');
     });
   }
 
@@ -920,7 +1305,11 @@
       const rawPhone = (inputWaTujuan && inputWaTujuan.value) || '6281234567890';
       const cleanPhone = rawPhone.replace(/\D/g, '') || '6281234567890';
       const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
-      showFeedback('Membuka WhatsApp dengan rincian pesanan Anda...');
+      showFeedback(
+        currentLang === 'en'
+          ? 'Opening WhatsApp with your formatted order...'
+          : 'Membuka WhatsApp dengan rincian pesanan Anda...'
+      );
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
@@ -950,30 +1339,30 @@
         }
       }
 
-      showFeedback(
-        copied
-          ? 'Format pesanan berhasil disalin. Membuka profil Instagram @rotikembangwaru_pakbas...'
-          : 'Membuka Instagram @rotikembangwaru_pakbas. Salin teks dari kotak pratinjau di atas.'
-      );
+      if (currentLang === 'en') {
+        showFeedback(
+          copied
+            ? 'Order copied! Opening @rotikembangwaru_pakbas on Instagram...'
+            : 'Opening @rotikembangwaru_pakbas. Copy your message from the preview box.'
+        );
+      } else {
+        showFeedback(
+          copied
+            ? 'Format pesanan disalin! Membuka Instagram @rotikembangwaru_pakbas...'
+            : 'Membuka Instagram @rotikembangwaru_pakbas. Salin teks dari pratinjau.'
+        );
+      }
 
       window.open('https://www.instagram.com/rotikembangwaru_pakbas/', '_blank', 'noopener,noreferrer');
     });
   }
 
-  const previewDrawer = document.getElementById('preview-drawer');
-  if (previewDrawer && window.innerWidth <= 720) {
-    previewDrawer.open = false;
-  }
-
-  setDefaultDate();
-  renderOrderRows();
-  updateOrderUI();
-
-  /* ---------- 5. LIVE WIB KITCHEN STATUS ---------- */
+  /* ---------- 5. LIVE WIB KITCHEN STATUS (STICKY TOP BOX + STORY CARD) ---------- */
   const statusDapurEl = document.getElementById('status-dapur-wib');
+  const topStatusTextEl = document.getElementById('top-status-text');
 
   function updateKitchenStatus() {
-    if (!statusDapurEl) return;
+    const isEn = currentLang === 'en';
     try {
       const parts = new Intl.DateTimeFormat('id-ID', {
         timeZone: 'Asia/Jakarta',
@@ -986,56 +1375,57 @@
       const mPart = parts.find((p) => p.type === 'minute');
       const hour = hPart ? Number(hPart.value) : 9;
       const minute = mPart ? mPart.value : '00';
-      const jamStr = `${String(hour).padStart(2, '0')}.${minute} WIB`;
+      const sep = isEn ? ':' : '.';
+      const jamStr = `${String(hour).padStart(2, '0')}${sep}${minute} WIB`;
 
+      let label;
       if (hour >= 11 && hour < 17) {
-        statusDapurEl.textContent = `Panggang hangat (${jamStr})`;
+        label = isEn ? `Hot baking · ${jamStr}` : `Panggang hangat · ${jamStr}`;
       } else if (hour >= 8 && hour < 20) {
-        statusDapurEl.textContent = `Buka hari ini (${jamStr})`;
+        label = isEn ? `Open now · ${jamStr}` : `Buka · ${jamStr}`;
       } else {
-        statusDapurEl.textContent = `Tutup · Buka 08.00 (${jamStr})`;
+        label = isEn ? `Opens 08:00 · ${jamStr}` : `Tutup · Buka 08.00`;
       }
+
+      if (statusDapurEl) statusDapurEl.textContent = label;
+      if (topStatusTextEl) topStatusTextEl.textContent = label;
     } catch {
-      statusDapurEl.textContent = 'Buka setiap hari 08.00–20.00';
+      const fallback = isEn ? 'Open daily 08:00–20:00' : 'Buka 08.00–20.00 WIB';
+      if (statusDapurEl) statusDapurEl.textContent = fallback;
+      if (topStatusTextEl) topStatusTextEl.textContent = fallback;
     }
   }
 
-  updateKitchenStatus();
-
   /* ---------- 6. INTERACTIVE ALLEYWAY ROUTE SWITCHER ---------- */
-  const ROUTES = {
-    mobil:
-      'Gang Kampung Bumen cukup sempit untuk mobil. Kamu bisa parkir di area Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu jalan kaki santai sekitar 4 menit (280 meter) ke arah timur laut menuju rumah KG III/452.',
-    motor:
-      'Motor bisa masuk langsung ke gang Kampung Bumen lewat arah Pasar Legi atau Jalan Mentaok Raya. Cukup pelankan laju di lorong warga Purbayan sampai ketemu rumah produksi Pak Bas nomor KG III/452.',
-    jalan:
-      'Dari pintu depan Pasar Legi Kotagede, susuri gang kecil ke timur laut masuk Kelurahan Purbayan. Biasanya wangi mentega dan bara arang sudah mulai tercium beberapa rumah sebelum sampai di RT 23.'
-  };
-
   const routeBtns = [...document.querySelectorAll('.route-tabs__btn')];
   const routeTextEl = document.getElementById('rute-teks');
+  let activeRoute = 'mobil';
   let routeTimer = null;
+
+  function renderRouteText(animate = false) {
+    const text = ROUTES_DATA[currentLang][activeRoute];
+    if (!routeTextEl || !text) return;
+    if (routeTimer) clearTimeout(routeTimer);
+    if (animate && !reducedMotion.matches) {
+      routeTextEl.classList.add('is-swapping');
+      routeTimer = window.setTimeout(() => {
+        routeTextEl.textContent = text;
+        routeTextEl.classList.remove('is-swapping');
+      }, 135);
+    } else {
+      routeTextEl.textContent = text;
+    }
+  }
 
   routeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.route || 'mobil';
+      activeRoute = btn.dataset.route || 'mobil';
       routeBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      if (routeTextEl && ROUTES[key]) {
-        if (routeTimer) clearTimeout(routeTimer);
-        if (!reducedMotion.matches) {
-          routeTextEl.classList.add('is-swapping');
-          routeTimer = window.setTimeout(() => {
-            routeTextEl.textContent = ROUTES[key];
-            routeTextEl.classList.remove('is-swapping');
-          }, 150);
-        } else {
-          routeTextEl.textContent = ROUTES[key];
-        }
-      }
+      renderRouteText(true);
     });
   });
 
@@ -1060,6 +1450,75 @@
     }
   }
 
+  /* ---------- 8. APPLY LANGUAGE (ID / EN) INSTANTLY ---------- */
+  const langBtns = [...document.querySelectorAll('[data-lang-btn]')];
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'id';
+    const dict = I18N[currentLang];
+
+    document.documentElement.lang = currentLang;
+    document.title = dict.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', dict.pageDesc);
+
+    langBtns.forEach((btn) => {
+      const active = btn.dataset.langBtn === currentLang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key && dict[key] != null) {
+        if (el === topBoxToggle && topBoxDrawer && !topBoxDrawer.hidden) {
+          el.textContent = dict.menuCloseBtn;
+        } else {
+          el.textContent = dict[key];
+        }
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (key && dict[key] != null) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    const mapKitchenLbl = document.getElementById('map-kitchen-label');
+    if (mapKitchenLbl) mapKitchenLbl.textContent = dict.mapKitchen;
+
+    const creditsEl = document.getElementById('footer-credits');
+    if (creditsEl) creditsEl.innerHTML = dict.creditsHtml;
+
+    renderStaticStats();
+    renderOctofoil();
+    selectPetal(activePetal, { instant: true });
+    renderOrderRows();
+    updateOrderUI();
+    updateKitchenStatus();
+    renderRouteText(false);
+    if (feedbackEl) feedbackEl.textContent = '';
+
+    try {
+      localStorage.setItem('pakbas_lang', currentLang);
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.langBtn || 'id';
+      if (next !== currentLang) applyLanguage(next);
+    });
+  });
+
+  /* ---------- INITIALIZE ---------- */
+  setDefaultDate();
+  applyLanguage(currentLang);
+  startAutoTour();
   fitFooterWordmark();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(fitFooterWordmark);

@@ -8,31 +8,93 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#konten-utama">Lewati ke isi utama</a>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#konten-utama" data-i18n="skipLink">Lewati ke isi utama</a>
 
+  <!-- STICKY TOP FEATURE BOX: Always stays at the top of the screen while scrolling -->
+  <div class="top-box" id="top-box" role="region" aria-label="Fitur cepat dan navigasi">
+    <div class="top-box__inner wrap">
+      <div class="top-box__brand-group">
+        <a class="top-box__home" href="#beranda">Pak Bas · 1983</a>
+        <a class="top-box__status nums" id="top-kitchen-status" href="#rute" aria-label="Status jam dapur saat ini">
+          <span class="top-box__dot" aria-hidden="true"></span>
+          <span id="top-status-text">Buka · 08.00–20.00</span>
+        </a>
+      </div>
+
+      <nav class="top-box__nav" id="top-nav" aria-label="Fitur penting">
+        <ul class="top-box__list" id="nav-daftar">
+          <li><a class="top-box__feat top-nav__link" href="#filosofi" data-i18n="navFilosofi">8 Kelopak</a></li>
+          <li><a class="top-box__feat top-nav__link" href="#dapur" data-i18n="navDapur">Tungku Arang</a></li>
+          <li><a class="top-box__feat top-nav__link" href="#pesan" data-i18n="navPesan">Kalkulator Roti</a></li>
+          <li><a class="top-box__feat top-nav__link" href="#rute" data-i18n="navRute">Rute Gang</a></li>
+          <li><a class="top-box__feat top-nav__link" href="#tanya" data-i18n="navTanya">Tanya</a></li>
+        </ul>
+      </nav>
+
+      <div class="top-box__tools">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa / Select language">
+          <button class="lang-switch__btn is-active" type="button" data-lang-btn="id" aria-pressed="true">ID</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="top-box__order nums" id="top-order-btn" href="#pesan" aria-label="Lompat ke meja pesan roti">
+          <svg class="top-box__icon" width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 7V5.5a5 5 0 0 1 10 0V7h2.5l-1.2 10.5H3.7L2.5 7H5Zm2 0h6V5.5a3 3 0 0 0-6 0V7Z" fill="currentColor"/>
+          </svg>
+          <span id="top-order-label" data-i18n="topOrderBtn">Pesan</span>
+          <span class="top-box__badge" id="top-order-badge">10</span>
+        </a>
+
+        <button class="top-box__toggle" type="button" id="top-box-toggle" aria-expanded="false" aria-controls="top-box-drawer" data-i18n="menuBtn">
+          Fitur
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick-Feature Drawer attached to Sticky Top Box -->
+    <div class="top-box__drawer wrap" id="top-box-drawer" hidden>
+      <div class="top-box__drawer-grid">
+        <a class="drawer-tile" href="#filosofi">
+          <strong data-i18n="drawFiloTitle">8 Kelopak Waru</strong>
+          <span class="small muted" data-i18n="drawFiloSub">Putar makna Asta Brata</span>
+        </a>
+        <a class="drawer-tile" href="#dapur">
+          <strong data-i18n="drawDapurTitle">Tungku Arang</strong>
+          <span class="small muted" data-i18n="drawDapurSub">Tahap Adon · Bakar · Kemas</span>
+        </a>
+        <a class="drawer-tile" href="#pesan">
+          <strong data-i18n="drawPesanTitle">Hitung &amp; Pesan</strong>
+          <span class="small muted" data-i18n="drawPesanSub">WhatsApp &amp; DM otomatis</span>
+        </a>
+        <a class="drawer-tile" href="#rute">
+          <strong data-i18n="drawRuteTitle">Rute Gang Bumen</strong>
+          <span class="small muted" data-i18n="drawRuteSub">Panduan mobil, motor, jalan</span>
+        </a>
+        <a class="drawer-tile" href="#cerita">
+          <strong data-i18n="drawCeritaTitle">Cerita Pak Bas</strong>
+          <span class="small muted" data-i18n="drawCeritaSub">Dapur Kotagede sejak 1983</span>
+        </a>
+        <a class="drawer-tile" href="#tanya">
+          <strong data-i18n="drawTanyaTitle">Tanya Jawab</strong>
+          <span class="small muted" data-i18n="drawTanyaSub">Daya tahan &amp; jam panggang</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
+  </div>
+
+  <!-- HERO -->
   <header class="hero" id="beranda">
-    <nav class="top-nav" id="top-nav" aria-label="Navigasi utama">
-      <a class="top-nav__home" href="#beranda">Pak Bas · Kotagede</a>
-      <button class="top-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-daftar">
-        Menu
-      </button>
-      <ul class="top-nav__list" id="nav-daftar">
-        <li><a class="link top-nav__link" href="#filosofi">Filosofi</a></li>
-        <li><a class="link top-nav__link" href="#dapur">Dapur</a></li>
-        <li><a class="link top-nav__link" href="#cerita">Cerita</a></li>
-        <li><a class="link top-nav__link" href="#rute">Rute</a></li>
-        <li><a class="link top-nav__link" href="#tanya">Tanya</a></li>
-      </ul>
-    </nav>
-
     <div class="hero__media">
       <img
+        id="hero-img"
         src="assets/roti-hero.jpg"
         width="1344"
         height="756"
@@ -44,12 +106,12 @@
 
     <div class="hero__band wrap">
       <div class="hero__bar">
-        <p class="hero__lead" data-load style="--d: 260ms">
-          Roti manis delapan kelopak panggang bara arang khas Kotagede. Masih diracik hangat setiap hari oleh Pak Bas dan Bu Gidah di Kampung Bumen sejak&nbsp;1983.
+        <p class="hero__lead" data-load style="--d: 220ms" data-i18n="heroLead">
+          Roti manis delapan kelopak panggang bara arang khas Kotagede. Diracik hangat setiap hari oleh Pak Bas dan Bu Gidah di Kampung Bumen sejak 1983.
         </p>
-        <div class="hero__actions" data-load style="--d: 360ms">
-          <a class="button" href="#pesan">Pesan roti</a>
-          <a class="link-plain" href="#rute">Lihat rute ke dapur</a>
+        <div class="hero__actions" data-load style="--d: 320ms">
+          <a class="button" href="#pesan" data-i18n="heroCta">Pesan roti hangat</a>
+          <a class="link-plain" href="#rute" data-i18n="heroSubCta">Lihat rute ke dapur</a>
         </div>
       </div>
       <h1 class="hero__title lines">
@@ -58,42 +120,71 @@
     </div>
   </header>
 
+  <!-- EDGE-TO-EDGE MARQUEE RIBBON -->
+  <div class="marquee" aria-label="Sorotan Roti Kembang Waru Pak Bas">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span class="marquee__item" data-i18n="mq1">Panggang Bara Arang Sejak 1983</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq2">Delapan Kelopak Filosofi Asta Brata</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq3">Tanpa Pengawet · Awet 5–7 Hari Suhu Ruang</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq4">Kampung Bumen KG III/452 Kotagede Yogyakarta</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq5">Mulai Rp2.500 Hangat Langsung dari Tungku</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+      </div>
+      <div class="marquee__group" aria-hidden="true">
+        <span class="marquee__item" data-i18n="mq1">Panggang Bara Arang Sejak 1983</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq2">Delapan Kelopak Filosofi Asta Brata</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq3">Tanpa Pengawet · Awet 5–7 Hari Suhu Ruang</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq4">Kampung Bumen KG III/452 Kotagede Yogyakarta</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+        <span class="marquee__item" data-i18n="mq5">Mulai Rp2.500 Hangat Langsung dari Tungku</span>
+        <svg class="marquee__flower" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 0 2.4 1.3 2.1 2.7 1-1 2.6-.9 3.5.1.9 1 .8 2.5-.2 3.5 1.4-.3 2.6.7 2.6 2.1 0 1.4-1.2 2.4-2.6 2.1 1 1 1.1 2.5.2 3.5-.9 1-2.5 1.1-3.5.1.3 1.4-.7 2.7-2.1 2.7s-2.4-1.3-2.1-2.7c-1 1-2.6.9-3.5-.1-.9-1-.8-2.5.2-3.5-1.4.3-2.6-.7-2.6-2.1 0-1.4 1.2-2.4 2.6-2.1-1-1-1.1-2.5-.2-3.5.9-1 2.5-1.1 3.5-.1C9.6 3.3 10.6 2 12 2Zm0 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+      </div>
+    </div>
+  </div>
+
   <main id="konten-utama">
-    <!-- 1. INTRO: Pinned heritage claim + Kotagede archival photographs -->
+    <!-- 1. INTRO: Compact Heritage + Side-by-Side 2-Up Kotagede Archival Duo -->
     <section class="intro section wrap" id="warisan" aria-labelledby="judul-warisan">
       <div class="intro__grid grid">
-        <div class="intro__pin">
-          <h2 class="head" id="judul-warisan" data-reveal>Sejak tungku 1983</h2>
-          <p class="statement" data-fill>
-            Dulu jadi sajian favorit bangsawan Mataram Islam di Kotagede. Sekarang, roti delapan kelopak ini tetap dipanggang setiap hari pakai bara arang kayu tanpa pengawet.
+        <div class="intro__copy">
+          <h2 class="head" id="judul-warisan" data-reveal="up" data-i18n="introTitle">Sejak tungku 1983</h2>
+          <p class="statement" data-reveal="up" data-i18n="introStmt">
+            Dahulu sajian bangsawan Mataram Islam di Kotagede. Kini tetap dipanggang setiap hari memakai bara arang kayu tanpa pengawet.
           </p>
-          <p data-reveal>
-            Bentuknya terinspirasi dari mekarnya bunga pohon waru di sekitar Pasar Legi Kotagede. Dibuat dari telur ayam kampung, terigu, gula, dan mentega, rotinya empuk wangi dan tahan lima hingga tujuh hari di suhu ruang.
+          <p data-reveal="up" data-i18n="introBody">
+            Terinspirasi mekarnya bunga pohon waru di Pasar Legi Kotagede. Telur ayam kampung, terigu, gula, dan mentega berpadu menjadi roti empuk harum yang tahan hingga tujuh hari di suhu ruang.
           </p>
-          <dl class="intro__highlights nums" data-reveal>
-            <div class="intro__stat" data-stat>
-              <dd class="intro__stat-val" data-count-to="1983" data-count-from="1945">1983</dd>
-              <dt class="small muted">Resep asli Kotagede</dt>
+          <dl class="intro__highlights nums" data-reveal="scale">
+            <div class="intro__stat">
+              <dd class="intro__stat-val" id="stat-year" data-count-to="1983" data-count-from="1950">1983</dd>
+              <dt class="small muted" data-i18n="stat1Label">Resep asli Kotagede</dt>
             </div>
-            <div class="intro__stat" data-stat>
-              <dd class="intro__stat-val" data-count-to="8" data-count-from="1" data-count-suffix=" Kelopak">8 Kelopak</dd>
-              <dt class="small muted">Makna Asta Brata</dt>
+            <div class="intro__stat">
+              <dd class="intro__stat-val" id="stat-petals" data-count-to="8" data-count-from="1" data-count-suffix=" Kelopak">8 Kelopak</dd>
+              <dt class="small muted" data-i18n="stat2Label">Makna Asta Brata</dt>
             </div>
-            <div class="intro__stat" data-stat>
-              <dd class="intro__stat-val" data-count-to="7" data-count-from="1" data-count-prefix="5–" data-count-suffix=" Hari">5–7 Hari</dd>
-              <dt class="small muted">Tahan suhu ruang</dt>
+            <div class="intro__stat">
+              <dd class="intro__stat-val" id="stat-days" data-count-to="7" data-count-from="1" data-count-prefix="5–" data-count-suffix=" Hari">5–7 Hari</dd>
+              <dt class="small muted" data-i18n="stat3Label">Tahan suhu ruang</dt>
             </div>
-            <div class="intro__stat" data-stat>
-              <dd class="intro__stat-val" data-count-to="2500" data-count-from="500" data-count-prefix="Rp" data-count-format="id">Rp2.500</dd>
-              <dt class="small muted">Mulai per buah</dt>
+            <div class="intro__stat">
+              <dd class="intro__stat-val" id="stat-price" data-count-to="2500" data-count-from="500" data-count-prefix="Rp" data-count-format="id">Rp2.500</dd>
+              <dt class="small muted" data-i18n="stat4Label">Mulai per buah</dt>
             </div>
           </dl>
         </div>
 
-        <div class="intro__stream">
-          <figure class="intro__shot intro__shot--archival shutter" data-reveal>
+        <div class="intro__duo">
+          <figure class="intro__shot shutter" data-reveal="shutter">
             <img
-              class="drift-media"
               src="assets/kitlv-a642-poort-van-de-begraafplaats-te.jpg"
               width="1848"
               height="1844"
@@ -101,14 +192,13 @@
               decoding="async"
               alt="Foto arsip bersejarah gerbang batu berukir kompleks pusaka Mataram di Kotagede Yogyakarta"
             >
-            <figcaption class="small muted">
-              Gerbang kawasan pusaka Mataram di Kotagede, tempat kisah Roti Kembang Waru bermula.
+            <figcaption class="small muted" data-i18n="introCap1">
+              Gerbang pusaka Mataram di Kotagede, awal kisah Roti Kembang Waru.
             </figcaption>
           </figure>
 
-          <figure class="intro__shot intro__shot--brick shutter" data-reveal>
+          <figure class="intro__shot intro__shot--offset shutter" data-reveal="shutter">
             <img
-              class="drift-media"
               src="assets/gapura-masjid-agung-kotagede.jpg"
               width="1920"
               height="1440"
@@ -116,24 +206,24 @@
               decoding="async"
               alt="Dinding bata merah tua dan gapura batu tradisional di kawasan cagar budaya Purbayan Kotagede"
             >
-            <figcaption class="small muted">
-              Gang bata merah Purbayan, hanya beberapa menit jalan kaki menuju dapur Kampung Bumen&nbsp;KG&nbsp;III/452.
+            <figcaption class="small muted" data-i18n="introCap2">
+              Gang bata merah Purbayan menuju dapur Kampung Bumen KG III/452.
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 2. SHOWCASE: Interactive 8-Petal Asta Brata Explorer (Object on an octofoil disc) -->
+    <!-- 2. SHOWCASE: Compact 1-Screen Interactive 8-Petal Asta Brata Explorer -->
     <section class="showcase section" id="filosofi" aria-labelledby="judul-filosofi">
       <div class="wrap grid showcase__grid">
         <div class="showcase__left">
-          <h2 class="head" id="judul-filosofi" data-reveal>Delapan kelopak waru</h2>
-          <p class="showcase__intro" data-reveal>
-            Buat Pak Bas, delapan sisi roti bukan sekadar hiasan. Tiap kelopak membawa pesan Asta Brata: delapan sifat alam tentang cara hidup yang bijak. Ceritanya berputar otomatis, atau ketuk kelopak mana saja untuk baca langsung.
+          <h2 class="head" id="judul-filosofi" data-reveal="up" data-i18n="filoTitle">Delapan kelopak waru</h2>
+          <p class="showcase__intro" data-reveal="up" data-i18n="filoIntro">
+            Tiap sisi roti melambangkan Asta Brata: delapan unsur alam pedoman hidup bijak. Ketuk kelopak mana saja untuk membaca maknanya.
           </p>
 
-          <div class="petal-nav" role="tablist" aria-label="Delapan unsur Asta Brata">
+          <div class="petal-nav" role="tablist" aria-label="Delapan unsur Asta Brata" data-reveal="scale">
             <button class="petal-nav__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-filosofi" id="tab-bumi" data-petal="0">Bumi</button>
             <button class="petal-nav__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-filosofi" id="tab-air" data-petal="1">Air</button>
             <button class="petal-nav__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-filosofi" id="tab-angin" data-petal="2">Angin</button>
@@ -146,12 +236,12 @@
         </div>
 
         <div class="showcase__stage">
-          <div class="octofoil" data-reveal>
+          <div class="octofoil" data-reveal="scale">
             <svg class="octofoil__svg" viewBox="0 0 500 500" role="group" aria-label="Diagram delapan kelopak Roti Kembang Waru">
-              <circle class="octofoil__halo" cx="250" cy="250" r="139" fill="none" stroke="#f4d96c" stroke-width="2" aria-hidden="true"/>
+              <circle class="octofoil__halo" cx="250" cy="250" r="139" fill="none" stroke="#C8962E" stroke-width="2" aria-hidden="true"/>
               <g id="octofoil-petals"></g>
               <g id="octofoil-pointer" class="octofoil__pointer" aria-hidden="true">
-                <path d="M 218 119 A 135 135 0 0 1 282 119" fill="none" stroke="#f4d96c" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 218 119 A 135 135 0 0 1 282 119" fill="none" stroke="#C8962E" stroke-width="4" stroke-linecap="round"/>
               </g>
             </svg>
             <div class="octofoil__bread">
@@ -166,13 +256,13 @@
             </div>
           </div>
 
-          <article class="petal-card" id="panel-filosofi" role="tabpanel" aria-labelledby="tab-bumi" aria-live="polite">
+          <article class="petal-card" id="panel-filosofi" role="tabpanel" aria-labelledby="tab-bumi" aria-live="polite" data-reveal="up">
             <div class="petal-card__progress" id="filosofi-progress" aria-hidden="true"><span></span></div>
             <div class="petal-card__content" id="filosofi-konten">
               <h3 class="petal-card__title" id="filosofi-nama">Bumi</h3>
               <p class="small muted" id="filosofi-jawa">Bantala · Murah hati dan gemar berbagi</p>
               <p class="petal-card__body" id="filosofi-makna">
-                Seperti tanah yang menumbuhkan apa saja yang ditanam, kelopak Bumi mengingatkan kita untuk jujur dan suka berbagi. Sepotong roti hangat di meja tamu selalu jadi pembuka obrolan yang akrab.
+                Seperti tanah yang menumbuhkan apa saja yang ditanam, kelopak Bumi mengingatkan kita untuk jujur dan suka berbagi. Sepotong roti hangat di meja tamu selalu jadi pembuka obrolan akrab.
               </p>
             </div>
             <div class="petal-card__meta">
@@ -187,305 +277,275 @@
       </div>
     </section>
 
-    <!-- 3. HOW IT WORKS: Alternating 50/50 chapters (3 stages of charcoal oven baking) -->
-    <section class="craft" id="dapur" aria-labelledby="judul-dapur">
-      <div class="craft__intro wrap">
-        <h2 class="head" id="judul-dapur" data-reveal>Dapur bara arang</h2>
-        <p class="lead" data-reveal>
-          Di Kampung Bumen tidak ada oven listrik atau pengatur suhu digital. Pak Bas dan Bu Gidah membaca kematangan roti lewat desis cetakan besi dan aroma mentega yang keluar dari bara kayu.
-        </p>
-        <div class="craft-tabs" role="tablist" aria-label="Tahap pembuatan roti">
-          <button class="craft-tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tahap-adon" data-craft-tab="adon">Adon</button>
-          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-bakar" data-craft-tab="bakar">Bakar</button>
-          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-kemas" data-craft-tab="kemas">Kemas</button>
+    <!-- 3. HOW IT WORKS: Interactive Tabbed Charcoal Oven Stages (Compact on BOTH Desktop & Mobile!) -->
+    <section class="craft section wrap" id="dapur" aria-labelledby="judul-dapur">
+      <div class="craft__header">
+        <div class="craft__header-copy">
+          <h2 class="head" id="judul-dapur" data-reveal="up" data-i18n="craftTitle">Dapur bara arang</h2>
+          <p class="craft__sub" data-reveal="up" data-i18n="craftLead">
+            Tanpa oven listrik atau pengukur digital. Pak Bas dan Bu Gidah menjaga kematangan roti lewat desis cetakan besi dan wangi mentega dari bara arang kayu.
+          </p>
+        </div>
+
+        <div class="craft-tabs" role="tablist" aria-label="Tahap pembuatan roti" data-reveal="scale">
+          <button class="craft-tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tahap-adon" data-craft-tab="adon" data-i18n="tabAdon">Adon</button>
+          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-bakar" data-craft-tab="bakar" data-i18n="tabBakar">Bakar</button>
+          <button class="craft-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="tahap-kemas" data-craft-tab="kemas" data-i18n="tabKemas">Kemas</button>
         </div>
       </div>
 
-      <article class="craft__row is-active" id="tahap-adon" data-craft-panel="adon">
-        <figure class="craft__media craft-curtain" data-reveal>
-          <img
-            class="drift-media"
-            src="assets/roti-hero.jpg"
-            width="1344"
-            height="756"
-            loading="lazy"
-            decoding="async"
-            alt="Roti kembang waru matang berdampingan dengan cetakan besi delapan kelopak di meja kayu tua"
-          >
-        </figure>
-        <div class="craft__copy" data-craft-copy>
-          <h3 class="craft__verb lines">
-            <span class="line"><span class="craft__verb-inner">Adon</span></span>
-          </h3>
-          <span class="craft__accent" aria-hidden="true"></span>
-          <p class="lead craft__fade">
-            Telur ayam kampung, gula, tepung terigu, dan mentega dikocok sampai lembut beraroma, tanpa pengawet atau pemanis buatan.
-          </p>
-          <p class="craft__fade">
-            Takarannya dijaga persis seperti panggangan pertama tahun 1983. Hasilnya padat, lembut, dan paling nikmat ditemani teh hangat.
-          </p>
-          <div class="craft__mobile-foot">
-            <button class="link-plain small" type="button" data-craft-goto="bakar">Lanjut ke tahap Bakar →</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="craft__row craft__row--reverse craft__row--embers" id="tahap-bakar" data-craft-panel="bakar">
-        <figure class="craft__media craft-curtain" data-reveal>
-          <img
-            class="drift-media craft__embers-img"
-            src="assets/dapur-arang.jpg"
-            width="1248"
-            height="832"
-            loading="lazy"
-            decoding="async"
-            alt="Oven kotak plat besi tradisional dengan bara arang menyala di kolong bawah dan di atas tutup besi"
-          >
-        </figure>
-        <div class="craft__copy" data-craft-copy>
-          <h3 class="craft__verb lines">
-            <span class="line"><span class="craft__verb-inner">Bakar</span></span>
-          </h3>
-          <span class="craft__accent" aria-hidden="true"></span>
-          <p class="lead craft__fade">
-            Adonan dituang ke cetakan besi delapan kelopak, lalu masuk oven plat buatan tangan dengan bara arang menyala di bawah dan di atas tutupnya.
-          </p>
-          <p class="craft__fade">
-            Panas dua arah dari kayu arang bikin setiap kelopak matang merata dengan aroma panggangan klasik yang tak bisa ditiru oven gas.
-          </p>
-          <div class="craft__mobile-foot">
-            <button class="link-plain small" type="button" data-craft-goto="kemas">Lanjut ke tahap Kemas →</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="craft__row" id="tahap-kemas" data-craft-panel="kemas">
-        <figure class="craft__media craft-curtain" data-reveal>
-          <img
-            class="drift-media"
-            src="assets/besek-oleh-oleh.jpg"
-            width="864"
-            height="1152"
-            loading="lazy"
-            decoding="async"
-            alt="Empat buah roti kembang waru keemasan disusun di atas daun pisang dalam anyaman besek bambu"
-          >
-        </figure>
-        <div class="craft__copy" data-craft-copy>
-          <h3 class="craft__verb lines">
-            <span class="line"><span class="craft__verb-inner">Kemas</span></span>
-          </h3>
-          <span class="craft__accent" aria-hidden="true"></span>
-          <p class="lead craft__fade">
-            Begitu matang, roti didinginkan alami di rak kayu agar uapnya tuntas, lalu ditata ke kardus oleh-oleh atau besek bambu beralas daun pisang.
-          </p>
-          <p class="craft__fade">
-            Tak perlu masuk kulkas. Rotinya aman dibawa pulang ke luar kota hingga tujuh hari, sekaligus manis untuk hantaran keluarga dan acara kenduri.
-          </p>
-          <div class="craft__mobile-foot">
-            <a class="link-plain small" href="#pesan">Pesan panggangan hangat →</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 4. PRICING & INTERACTIVE PRE-ORDER: Menu list + WhatsApp/Instagram Order Builder -->
-    <section class="menu-order section wrap" id="pesan" aria-labelledby="judul-pesan">
-      <div class="grid menu-order__grid">
-        <div class="menu-list">
-          <h2 class="head" id="judul-pesan" data-reveal>Menu &amp; cara pesan</h2>
-          <p class="menu-list__sub" data-reveal>
-            Tetap setia pada satu rasa klasik orisinal sejak 1983. Pilih paketnya dan langsung kirim rincian pesanan ke penjual.
-          </p>
-
-          <div class="menu-group">
-            <h3 class="menu-group__title">Harian &amp; kotak oleh-oleh</h3>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Satuan Hangat Tungku</span>
-                  <span class="menu-item__price nums">Rp2.500</span>
-                </div>
-                <p class="small muted">Pas buat dicicipi langsung selagi hangat dari tungku.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="satuan" aria-label="Tambah Satuan Hangat Tungku ke pesanan">
-                Tambah
-              </button>
-            </div>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Kotak Oleh-Oleh Isi 10</span>
-                  <span class="menu-item__price nums">Rp25.000</span>
-                </div>
-                <p class="small muted">Kemasan kotak rapi, praktis dibawa pulang ke luar kota.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="kotak10" aria-label="Tambah Kotak Oleh-Oleh Isi 10 ke pesanan">
-                Tambah
-              </button>
-            </div>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Kotak Keluarga Isi 20</span>
-                  <span class="menu-item__price nums">Rp50.000</span>
-                </div>
-                <p class="small muted">Cocok untuk teman teh sore atau suguhan tamu di rumah.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="kotak20" aria-label="Tambah Kotak Keluarga Isi 20 ke pesanan">
-                Tambah
-              </button>
+      <div class="craft__deck" data-reveal="scale">
+        <article class="craft__row is-active" id="tahap-adon" role="tabpanel" data-craft-panel="adon">
+          <figure class="craft__media">
+            <img
+              src="assets/roti-hero.jpg"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+              alt="Roti kembang waru matang berdampingan dengan cetakan besi delapan kelopak di meja kayu tua"
+            >
+          </figure>
+          <div class="craft__copy">
+            <h3 class="craft__verb" data-i18n="verbAdon">Adon</h3>
+            <span class="craft__accent" aria-hidden="true"></span>
+            <p class="lead" data-i18n="adonLead">
+              Telur ayam kampung, gula, tepung terigu, dan mentega dikocok sampai lembut beraroma tanpa pengawet buatan.
+            </p>
+            <p data-i18n="adonBody">
+              Takarannya dijaga persis seperti panggangan pertama tahun 1983 sehingga teksturnya padat, lembut, dan cocok ditemani teh hangat.
+            </p>
+            <div class="craft__foot">
+              <button class="link-plain small" type="button" data-craft-goto="bakar" data-i18n="gotoBakar">Lanjut ke tahap Bakar →</button>
             </div>
           </div>
+        </article>
 
-          <div class="menu-group">
-            <h3 class="menu-group__title">Besek &amp; paket acara</h3>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Besek Bambu Tradisi Isi 16</span>
-                  <span class="menu-item__price nums">Rp45.000</span>
-                </div>
-                <p class="small muted">Anyaman besek beralas daun pisang, manis untuk hantaran keluarga.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="besek16" aria-label="Tambah Besek Bambu Tradisi Isi 16 ke pesanan">
-                Tambah
-              </button>
-            </div>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Paket Kenduri 50 Buah</span>
-                  <span class="menu-item__price nums">Rp120.000</span>
-                </div>
-                <p class="small muted">Untuk syukuran, arisan, atau pengajian. Sebaiknya pesan H-1.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="kenduri50" aria-label="Tambah Paket Kenduri 50 Buah ke pesanan">
-                Tambah
-              </button>
-            </div>
-
-            <div class="menu-item" data-reveal>
-              <div class="menu-item__main">
-                <div class="menu-item__head">
-                  <span class="menu-item__name">Paket Hajatan Adat 100 Buah</span>
-                  <span class="menu-item__price nums">Rp235.000</span>
-                </div>
-                <p class="small muted">Dipanggang khusus untuk pernikahan atau selamatan besar. Pesan H-2.</p>
-              </div>
-              <button class="menu-item__add" type="button" data-add-item="hajatan100" aria-label="Tambah Paket Hajatan Adat 100 Buah ke pesanan">
-                Tambah
-              </button>
+        <article class="craft__row" id="tahap-bakar" role="tabpanel" data-craft-panel="bakar">
+          <figure class="craft__media">
+            <img
+              class="craft__embers-img"
+              src="assets/dapur-arang.jpg"
+              width="1248"
+              height="832"
+              loading="lazy"
+              decoding="async"
+              alt="Oven kotak plat besi tradisional dengan bara arang menyala di kolong bawah dan di atas tutup besi"
+            >
+          </figure>
+          <div class="craft__copy">
+            <h3 class="craft__verb" data-i18n="verbBakar">Bakar</h3>
+            <span class="craft__accent" aria-hidden="true"></span>
+            <p class="lead" data-i18n="bakarLead">
+              Adonan dituang ke cetakan besi delapan kelopak, lalu masuk oven plat dengan bara arang menyala di bawah dan di atas tutupnya.
+            </p>
+            <p data-i18n="bakarBody">
+              Panas dua arah dari arang kayu membuat tiap kelopak matang merata dengan wangi panggangan klasik yang khas.
+            </p>
+            <div class="craft__foot">
+              <button class="link-plain small" type="button" data-craft-goto="kemas" data-i18n="gotoKemas">Lanjut ke tahap Kemas →</button>
             </div>
           </div>
+        </article>
 
-          <figure class="menu-list__photo shutter" data-reveal>
+        <article class="craft__row" id="tahap-kemas" role="tabpanel" data-craft-panel="kemas">
+          <figure class="craft__media">
             <img
               src="assets/besek-oleh-oleh.jpg"
               width="864"
               height="1152"
               loading="lazy"
               decoding="async"
-              alt="Kemasan besek bambu beralas daun pisang berisi roti kembang waru delapan kelopak"
+              alt="Empat buah roti kembang waru keemasan disusun di atas daun pisang dalam anyaman besek bambu"
             >
           </figure>
+          <div class="craft__copy">
+            <h3 class="craft__verb" data-i18n="verbKemas">Kemas</h3>
+            <span class="craft__accent" aria-hidden="true"></span>
+            <p class="lead" data-i18n="kemasLead">
+              Roti didinginkan alami di rak kayu agar uapnya tuntas, lalu ditata ke kotak oleh-oleh atau besek bambu daun pisang.
+            </p>
+            <p data-i18n="kemasBody">
+              Tanpa perlu masuk kulkas, roti aman dibawa perjalanan luar kota hingga tujuh hari untuk keluarga maupun hantaran kenduri.
+            </p>
+            <div class="craft__foot">
+              <a class="link-plain small" href="#pesan" data-i18n="gotoPesan">Pesan panggangan hangat →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PRICING & INTERACTIVE PRE-ORDER: Compact 2-Column Menu + Direct Order Desk -->
+    <section class="menu-order section" id="pesan" aria-labelledby="judul-pesan">
+      <div class="wrap grid menu-order__grid">
+        <div class="menu-list">
+          <h2 class="head" id="judul-pesan" data-reveal="up" data-i18n="menuTitle">Menu &amp; pesan cepat</h2>
+          <p class="menu-list__sub" data-reveal="up" data-i18n="menuSub">
+            Setia pada satu rasa klasik orisinal sejak 1983. Klik paket untuk menambah ke kalkulator pesanan.
+          </p>
+
+          <div class="menu-catalog" data-reveal="up">
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgSatuan">Satuan Hangat Tungku</span>
+                <span class="menu-card__price nums">Rp2.500</span>
+              </div>
+              <p class="small muted" data-i18n="pkgSatuanDesc">Cicip langsung selagi hangat dari tungku.</p>
+              <button class="menu-item__add" type="button" data-add-item="satuan" data-i18n="addBtn">Tambah +1</button>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgKotak10">Kotak Oleh-Oleh Isi 10</span>
+                <span class="menu-card__price nums">Rp25.000</span>
+              </div>
+              <p class="small muted" data-i18n="pkgKotak10Desc">Kotak rapi praktis dibawa keluar kota.</p>
+              <button class="menu-item__add" type="button" data-add-item="kotak10" data-i18n="addBtn">Tambah +1</button>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgKotak20">Kotak Keluarga Isi 20</span>
+                <span class="menu-card__price nums">Rp50.000</span>
+              </div>
+              <p class="small muted" data-i18n="pkgKotak20Desc">Teman teh sore dan suguhan tamu rumah.</p>
+              <button class="menu-item__add" type="button" data-add-item="kotak20" data-i18n="addBtn">Tambah +1</button>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgBesek16">Besek Bambu Isi 16</span>
+                <span class="menu-card__price nums">Rp45.000</span>
+              </div>
+              <p class="small muted" data-i18n="pkgBesek16Desc">Anyaman besek daun pisang untuk hantaran.</p>
+              <button class="menu-item__add" type="button" data-add-item="besek16" data-i18n="addBtn">Tambah +1</button>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgKenduri50">Paket Kenduri 50 Buah</span>
+                <span class="menu-card__price nums">Rp120.000</span>
+              </div>
+              <p class="small muted" data-i18n="pkgKenduri50Desc">Arisan, syukuran, pengajian (pesan H-1).</p>
+              <button class="menu-item__add" type="button" data-add-item="kenduri50" data-i18n="addBtn">Tambah +1</button>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card__top">
+                <span class="menu-card__name" data-i18n="pkgHajatan100">Paket Hajatan 100 Buah</span>
+                <span class="menu-card__price nums">Rp235.000</span>
+              </div>
+              <p class="small muted" data-i18n="pkgHajatan100Desc">Pernikahan &amp; acara adat besar (pesan H-2).</p>
+              <button class="menu-item__add" type="button" data-add-item="hajatan100" data-i18n="addBtn">Tambah +1</button>
+            </div>
+          </div>
+
+          <div class="menu-photos" data-reveal="shutter">
+            <figure class="menu-photos__item shutter">
+              <img
+                src="assets/besek-oleh-oleh.jpg"
+                width="864"
+                height="1152"
+                loading="lazy"
+                decoding="async"
+                alt="Kemasan besek bambu beralas daun pisang berisi roti kembang waru delapan kelopak"
+              >
+            </figure>
+            <figure class="menu-photos__item shutter">
+              <img
+                src="assets/dapur-arang.jpg"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+                alt="Tungku oven plat besi bara arang tempat memanggang Roti Kembang Waru Pak Bas"
+              >
+            </figure>
+          </div>
         </div>
 
         <!-- Interactive Pre-Order & Seller Contact -->
-        <div class="order-box">
-          <div class="order-box__header" data-reveal>
-            <h3 class="order-box__title">Pesan langsung</h3>
-            <button class="link-plain small" type="button" id="reset-pesanan">Reset</button>
+        <div class="order-box" data-reveal="scale">
+          <div class="order-box__header">
+            <h3 class="order-box__title" data-i18n="orderTitle">Meja pesan langsung</h3>
+            <button class="link-plain small" type="button" id="reset-pesanan" data-i18n="resetBtn">Reset</button>
           </div>
-          <p class="small muted">
-            Pilih paket cepat di bawah atau atur jumlahnya, lalu kirim rincian langsung ke WhatsApp atau DM Instagram.
-          </p>
 
           <div class="order-presets" role="group" aria-label="Pilihan cepat skenario pesanan">
-            <button class="preset-btn" type="button" data-preset="oleholeh">Oleh-oleh Jogja (2 kotak)</button>
-            <button class="preset-btn" type="button" data-preset="hantaran">Hantaran keluarga (2 besek)</button>
-            <button class="preset-btn" type="button" data-preset="hajatan">Syukuran / arisan (50 buah)</button>
+            <button class="preset-btn" type="button" data-preset="oleholeh" data-i18n="preset1">Oleh-oleh (2 kotak)</button>
+            <button class="preset-btn" type="button" data-preset="hantaran" data-i18n="preset2">Hantaran (2 besek)</button>
+            <button class="preset-btn" type="button" data-preset="hajatan" data-i18n="preset3">Syukuran (50 buah)</button>
           </div>
 
           <div class="order-rows" id="order-rows" aria-label="Pengatur jumlah paket"></div>
 
           <dl class="order-summary">
             <div class="order-summary__row">
-              <dt>Total roti</dt>
+              <dt data-i18n="sumCountLabel">Total roti</dt>
               <dd class="nums" id="sum-biji">10 buah</dd>
             </div>
             <div class="order-summary__row">
-              <dt>Saran pemesanan</dt>
+              <dt data-i18n="sumTipLabel">Saran pesan</dt>
               <dd id="sum-saran">Bisa pesan hari ini</dd>
             </div>
             <div class="order-summary__row">
-              <dt>Tahan suhu ruang hingga</dt>
+              <dt data-i18n="sumFreshLabel">Awet suhu ruang</dt>
               <dd class="nums" id="sum-awet">-</dd>
             </div>
             <div class="order-summary__row order-summary__row--total">
-              <dt>Estimasi total</dt>
+              <dt data-i18n="sumTotalLabel">Estimasi total</dt>
               <dd class="nums" id="sum-harga">Rp25.000</dd>
             </div>
           </dl>
 
           <form class="order-form" id="form-preorder" novalidate>
-            <div class="order-form__row">
-              <label class="small" for="input-nama">Nama kamu</label>
-              <input class="field" id="input-nama" name="nama" type="text" placeholder="Contoh: Rina Suryani" autocomplete="name">
+            <div class="order-form__two">
+              <div class="order-form__row">
+                <label class="small" for="input-nama" data-i18n="lblNama">Nama pemesan</label>
+                <input class="field" id="input-nama" name="nama" type="text" placeholder="Contoh: Rina Suryani" data-i18n-placeholder="phNama" autocomplete="name">
+              </div>
+              <div class="order-form__row">
+                <label class="small" for="input-tanggal" data-i18n="lblTanggal">Tanggal ambil</label>
+                <input class="field nums" id="input-tanggal" name="tanggal" type="date">
+              </div>
             </div>
 
             <div class="order-form__two">
               <div class="order-form__row">
-                <label class="small" for="input-tanggal">Tanggal ambil / acara</label>
-                <input class="field nums" id="input-tanggal" name="tanggal" type="date">
-              </div>
-              <div class="order-form__row">
-                <label class="small" for="input-metode">Cara terima</label>
+                <label class="small" for="input-metode" data-i18n="lblMetode">Cara terima</label>
                 <select class="field" id="input-metode" name="metode">
-                  <option value="Ambil di Dapur Gang Bumen">Ambil di Gang Bumen</option>
-                  <option value="Kurir Instan Area Yogyakarta">Kurir Instan Jogja</option>
-                  <option value="Tanya Stok Panggang Hari Ini">Tanya Stok Hari Ini</option>
+                  <option value="pickup" data-i18n="optPickup">Ambil di Gang Bumen</option>
+                  <option value="courier" data-i18n="optCourier">Kurir Instan Jogja</option>
+                  <option value="stock" data-i18n="optStock">Tanya Stok Hari Ini</option>
                 </select>
               </div>
+              <div class="order-form__row">
+                <label class="small" for="input-catatan" data-i18n="lblCatatan">Catatan singkat</label>
+                <input class="field" id="input-catatan" name="catatan" type="text" placeholder="Misal: ambil jam 15.00" data-i18n-placeholder="phCatatan">
+              </div>
             </div>
 
-            <div class="order-form__row">
-              <label class="small" for="input-catatan">Catatan tambahan (opsional)</label>
-              <input class="field" id="input-catatan" name="catatan" type="text" placeholder="Contoh: Ambil jam 15.00 WIB selagi hangat">
-            </div>
-
-            <details class="preview-drawer" id="preview-drawer" open>
-              <summary class="small muted">Lihat pratinjau pesan otomatis</summary>
-              <div class="order-form__row preview-drawer__body">
+            <details class="preview-drawer" id="preview-drawer">
+              <summary class="small muted" data-i18n="previewSummary">Lihat pratinjau pesan otomatis &amp; pengaturan nomor uji coba</summary>
+              <div class="preview-drawer__body">
                 <label class="small sr-only" for="preview-pesan">Pratinjau pesan otomatis ke penjual</label>
-                <textarea class="field order-form__preview" id="preview-pesan" rows="5" readonly></textarea>
+                <textarea class="field order-form__preview" id="preview-pesan" rows="4" readonly></textarea>
+                <div class="wa-tester__inner">
+                  <label class="small" for="input-wa-tujuan" data-i18n="lblWaDemo">Nomor tujuan WhatsApp (format 628... untuk demo)</label>
+                  <input class="field nums" id="input-wa-tujuan" type="tel" value="6281234567890">
+                </div>
               </div>
             </details>
 
             <div class="order-actions">
-              <button class="button order-actions__main" type="submit" id="btn-kirim-wa">
+              <button class="button order-actions__main" type="submit" id="btn-kirim-wa" data-i18n="btnWa">
                 Kirim via WhatsApp
               </button>
-              <button class="button button--secondary" type="button" id="btn-salin-ig">
+              <button class="button button--secondary" type="button" id="btn-salin-ig" data-i18n="btnIg">
                 Salin &amp; DM Instagram
               </button>
             </div>
-
-            <details class="wa-tester">
-              <summary class="small muted">Ubah nomor tujuan WhatsApp (simulasi demo)</summary>
-              <div class="wa-tester__inner">
-                <label class="small" for="input-wa-tujuan">Nomor WhatsApp penjual atau nomor uji coba (format 628...)</label>
-                <input class="field nums" id="input-wa-tujuan" type="tel" value="6281234567890" aria-describedby="wa-ket">
-                <p class="small muted" id="wa-ket">
-                  Karena dapur Pak Bas dikelola langsung di rumah Kampung Bumen, nomor ini bisa disesuaikan untuk uji coba saat presentasi.
-                </p>
-              </div>
-            </details>
 
             <p class="small order-feedback" id="order-feedback" role="status" aria-live="polite"></p>
           </form>
@@ -493,19 +553,18 @@
       </div>
     </section>
 
-    <!-- 5. ABOUT: Pak Bas, Bu Gidah & Kampung Bumen Mosaic + Live WIB Kitchen Status -->
+    <!-- 5. ABOUT: Compact Story Mosaic + Schematic Map + Live WIB Facts -->
     <section class="about section wrap" id="cerita" aria-labelledby="judul-cerita">
-      <div class="about__top" data-reveal>
-        <h2 class="head" id="judul-cerita">Tungku Kampung Bumen</h2>
-        <p class="lead">
-          Sebelum fokus meracik roti pada 1983, Pak Basiran Basis Hargito dikenal sebagai seniman gamelan dan teater rakyat di Kotagede. Bersama Bu Gidah, dapurnya selalu terbuka bagi siapa saja yang ingin mencicipi roti hangat sambil mendengar cerita lama Kotagede.
+      <div class="grid about__header">
+        <h2 class="head about__title" id="judul-cerita" data-reveal="up" data-i18n="aboutTitle">Tungku Kampung Bumen</h2>
+        <p class="about__lead" data-reveal="up" data-i18n="aboutLead">
+          Sebelum meracik roti pada 1983, Pak Basiran Basis Hargito dikenal sebagai seniman gamelan dan teater rakyat Kotagede. Bersama Bu Gidah, dapurnya selalu hangat menyambut tamu yang mampir mencicipi roti sambil berbincang sejarah lokal.
         </p>
       </div>
 
       <div class="grid about__mosaic">
-        <div class="about__photo-tile shutter" data-reveal>
+        <div class="about__photo-tile shutter" data-reveal="shutter">
           <img
-            class="drift-media"
             src="assets/masjid-gedhe-mataram-kotagede.jpg"
             width="1920"
             height="1280"
@@ -514,45 +573,45 @@
             alt="Pendopo kayu Masjid Gedhe Mataram Kotagede yang menyala hangat di waktu senja"
           >
           <div class="about__caption-box">
-            <p class="small">
-              Banyak pengunjung mampir bukan cuma membeli roti hangat, tapi juga duduk santai mengobrol dengan Pak Bas soal sejarah pohon waru dan Kotagede.
+            <p class="small" data-i18n="aboutCaption">
+              Pengunjung kerap duduk santai di teras dapur Pak Bas mendengar kisah pohon waru dan lorong tua Kotagede.
             </p>
           </div>
         </div>
 
-        <div class="about__side" data-reveal>
+        <div class="about__side" data-reveal="scale">
           <div class="about__map-tile" id="kotagede-map" aria-label="Peta skematik lorong Pasar Legi menuju Kampung Bumen">
-            <svg viewBox="0 0 360 220" role="img" aria-labelledby="map-title">
+            <svg viewBox="0 0 360 200" role="img" aria-labelledby="map-title">
               <title id="map-title">Skema lorong dari Pasar Legi Kotagede ke Dapur Pak Bas di Kampung Bumen KG III/452</title>
-              <rect width="360" height="220" fill="#f4d96c"/>
-              <rect x="0" y="152" width="360" height="24" fill="#133621"/>
-              <rect x="106" y="0" width="22" height="220" fill="#133621"/>
-              <path class="map-route-path" d="M128 152 L226 94 L282 94 L282 58" fill="none" stroke="#133621" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
-              <rect x="18" y="108" width="70" height="32" fill="#1a4429"/>
-              <circle class="map-pin-ring" cx="282" cy="54" r="20" fill="none" stroke="#133621" stroke-width="2.5"/>
-              <circle cx="282" cy="54" r="14" fill="#133621"/>
-              <circle cx="282" cy="54" r="6" fill="#f4d96c"/>
-              <text x="18" y="98" fill="#133621" font-family="Clash Grotesk, sans-serif" font-size="14" font-weight="600">Pasar Legi</text>
-              <text x="142" y="198" fill="#133621" font-family="Clash Grotesk, sans-serif" font-size="14" font-weight="500">Jl. Mentaok Raya</text>
-              <text x="184" y="32" fill="#133621" font-family="Clash Grotesk, sans-serif" font-size="14" font-weight="600">Dapur Pak Bas (KG III/452)</text>
+              <rect width="360" height="200" fill="#F7F3EA"/>
+              <rect x="0" y="140" width="360" height="22" fill="#D9CFC1"/>
+              <rect x="106" y="0" width="20" height="200" fill="#D9CFC1"/>
+              <path class="map-route-path" d="M126 140 L224 86 L282 86 L282 52" fill="none" stroke="#8F1D18" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+              <rect x="18" y="100" width="72" height="28" fill="#C8962E"/>
+              <circle class="map-pin-ring" cx="282" cy="48" r="19" fill="none" stroke="#C8962E" stroke-width="2.5"/>
+              <circle cx="282" cy="48" r="13" fill="#8F1D18"/>
+              <circle cx="282" cy="48" r="5.5" fill="#FFFFFF"/>
+              <text x="18" y="90" fill="#241B18" font-family="General Sans, sans-serif" font-size="13" font-weight="600">Pasar Legi</text>
+              <text x="140" y="182" fill="#241B18" font-family="General Sans, sans-serif" font-size="13" font-weight="500">Jl. Mentaok Raya</text>
+              <text x="172" y="26" fill="#8F1D18" font-family="General Sans, sans-serif" font-size="13" font-weight="600" id="map-kitchen-label">Dapur Pak Bas (KG III/452)</text>
             </svg>
           </div>
 
           <dl class="about__facts">
             <div>
-              <dt class="small muted">Mulai memanggang</dt>
-              <dd class="nums">Tahun 1983</dd>
+              <dt class="small muted" data-i18n="fact1Label">Mulai memanggang</dt>
+              <dd class="nums" data-i18n="fact1Val">Tahun 1983</dd>
             </div>
             <div>
-              <dt class="small muted">Akses masuk gang</dt>
-              <dd>Motor &amp; jalan kaki</dd>
+              <dt class="small muted" data-i18n="fact2Label">Akses masuk gang</dt>
+              <dd data-i18n="fact2Val">Motor &amp; jalan kaki</dd>
             </div>
             <div>
-              <dt class="small muted">Daya tahan</dt>
-              <dd class="nums">5–7 hari suhu ruang</dd>
+              <dt class="small muted" data-i18n="fact3Label">Daya tahan</dt>
+              <dd class="nums" data-i18n="fact3Val">5–7 hari suhu ruang</dd>
             </div>
             <div>
-              <dt class="small muted">Status dapur (WIB)</dt>
+              <dt class="small muted" data-i18n="fact4Label">Status dapur (WIB)</dt>
               <dd class="nums" id="status-dapur-wib">Buka · 08.00–20.00</dd>
             </div>
           </dl>
@@ -560,11 +619,10 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT & INTERACTIVE ALLEY ROUTE GUIDE: Visit card on Pasar Legi Kotagede photograph -->
+    <!-- 6. VISIT & ALLEY ROUTE GUIDE: Compact Split Banner on Pasar Legi Kotagede -->
     <section class="visit" id="rute" aria-labelledby="judul-rute">
       <div class="visit__media">
         <img
-          class="drift-media"
           src="assets/pintu-depan-pasar-legi-kotagede.jpg"
           width="1920"
           height="1440"
@@ -575,42 +633,41 @@
       </div>
 
       <div class="visit__wrap wrap">
-        <div class="visit__card" data-reveal>
-          <h2 class="visit__title" id="judul-rute">Rute ke Gang Bumen</h2>
-          <p class="visit__addr">
-            Kampung Bumen KG III/452, RT 23 / RW 06,<br>
-            Kelurahan Purbayan, Kotagede, Yogyakarta&nbsp;55173
+        <div class="visit__card" data-reveal="up">
+          <h2 class="visit__title" id="judul-rute" data-i18n="visitTitle">Rute ke Gang Bumen</h2>
+          <p class="visit__addr small">
+            Kampung Bumen KG III/452, RT 23 / RW 06, Purbayan, Kotagede, Yogyakarta 55173
           </p>
 
           <div class="route-tabs" role="tablist" aria-label="Pilih kendaraan menuju lokasi">
-            <button class="route-tabs__btn is-active" type="button" role="tab" aria-selected="true" data-route="mobil">
+            <button class="route-tabs__btn is-active" type="button" role="tab" aria-selected="true" data-route="mobil" data-i18n="routeCar">
               Bawa mobil
             </button>
-            <button class="route-tabs__btn" type="button" role="tab" aria-selected="false" data-route="motor">
+            <button class="route-tabs__btn" type="button" role="tab" aria-selected="false" data-route="motor" data-i18n="routeBike">
               Naik motor
             </button>
-            <button class="route-tabs__btn" type="button" role="tab" aria-selected="false" data-route="jalan">
+            <button class="route-tabs__btn" type="button" role="tab" aria-selected="false" data-route="jalan" data-i18n="routeWalk">
               Jalan kaki
             </button>
           </div>
 
           <div class="route-panel" id="panel-rute" aria-live="polite">
-            <p class="small" id="rute-teks">
-              Gang Kampung Bumen cukup sempit untuk mobil. Kamu bisa parkir di area Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu jalan kaki santai sekitar 4 menit (280 meter) ke arah timur laut menuju rumah KG III/452.
+            <p id="rute-teks">
+              Gang Kampung Bumen sempit untuk mobil. Parkirkan kendaraan di Pasar Legi Kotagede atau Masjid Gedhe Mataram, lalu jalan kaki santai 4 menit (280 m) ke timur laut menuju rumah KG III/452.
             </p>
           </div>
 
           <dl class="visit__hours nums">
             <div class="visit__row">
-              <dt>Buka tiap hari</dt>
+              <dt data-i18n="hoursOpenLbl">Jam buka harian</dt>
               <dd>08.00 – 20.00 WIB</dd>
             </div>
             <div class="visit__row">
-              <dt>Jam panggang hangat</dt>
+              <dt data-i18n="hoursBakeLbl">Panggang hangat</dt>
               <dd>11.00 – 17.00 WIB</dd>
             </div>
             <div class="visit__row">
-              <dt>Instagram resmi</dt>
+              <dt>Instagram</dt>
               <dd><a class="link-plain" href="https://www.instagram.com/rotikembangwaru_pakbas/" target="_blank" rel="noopener noreferrer">@rotikembangwaru_pakbas</a></dd>
             </div>
           </dl>
@@ -621,99 +678,77 @@
               href="https://www.google.com/maps/search/?api=1&query=Roti+Kembang+Waru+Pak+Bas+Kampung+Bumen+Kotagede+Yogyakarta"
               target="_blank"
               rel="noopener noreferrer"
+              data-i18n="mapsBtn"
             >
               Buka Google Maps
             </a>
-            <a class="link-plain visit__sublink" href="#pesan">
-              Pesan dulu biar kebagian
+            <a class="link-plain small" href="#pesan" data-i18n="visitOrderLink">
+              Pesan dulu sebelum mampir
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. FAQ: Questions beside a tall Kotagede heritage lane photograph -->
+    <!-- 7. FAQ: Compact Accordion + Kotagede Heritage Photo -->
     <section class="faq section wrap" id="tanya" aria-labelledby="judul-tanya">
       <div class="grid faq__grid">
         <div class="faq__left">
-          <h2 class="head" id="judul-tanya" data-reveal>Sering ditanyakan</h2>
-
-          <ul class="faq__facts" data-reveal>
-            <li>Mulai Rp2.500 per buah langsung dari dapur produksi.</li>
-            <li>Tanpa pengawet, aman dibawa perjalanan luar kota 5–7 hari.</li>
-            <li>Melayani eceran, besek hantaran, sampai pesanan acara besar.</li>
-          </ul>
+          <h2 class="head" id="judul-tanya" data-reveal="up" data-i18n="faqTitle">Tanya jawab dapur</h2>
 
           <div class="faq__list">
-            <details class="faq__item" data-reveal open>
+            <details class="faq__item" data-reveal="up" open>
               <summary class="faq__q">
-                <span>Tahan berapa lama kalau dibawa ke luar kota?</span>
+                <span data-i18n="q1">Tahan berapa lama kalau dibawa ke luar kota?</span>
                 <svg class="faq__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                 </svg>
               </summary>
-              <p class="faq__a">
-                Rotinya tahan 5 sampai 7 hari di suhu ruang yang sejuk tanpa perlu masuk kulkas. Pemanggangan bara arang atas-bawah bikin teksturnya matang merata dan awet alami.
+              <p class="faq__a" data-i18n="a1">
+                Tahan 5 sampai 7 hari di suhu ruang sejuk tanpa perlu masuk kulkas. Panggangan arang atas-bawah membuat roti matang merata dan awet alami.
               </p>
             </details>
 
-            <details class="faq__item" data-reveal>
+            <details class="faq__item" data-reveal="up">
               <summary class="faq__q">
-                <span>Ada varian rasa atau topping modern?</span>
+                <span data-i18n="q2">Apakah ada varian rasa atau topping modern?</span>
                 <svg class="faq__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                 </svg>
               </summary>
-              <p class="faq__a">
-                Pak Bas dan Bu Gidah sengaja menjaga satu rasa klasik orisinal sejak 1983. Justru rasa manis lembut, aroma telur kampung, dan wangi mentega klasiknya yang bikin kangen.
+              <p class="faq__a" data-i18n="a2">
+                Pak Bas dan Bu Gidah setia menjaga satu rasa klasik orisinal sejak 1983 dengan wangi telur kampung dan mentega panggang yang khas.
               </p>
             </details>
 
-            <details class="faq__item" data-reveal>
+            <details class="faq__item" data-reveal="up">
               <summary class="faq__q">
-                <span>Harus pesan dulu sebelum datang ke dapur?</span>
+                <span data-i18n="q3">Harus pesan dulu sebelum datang ke dapur?</span>
                 <svg class="faq__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                 </svg>
               </summary>
-              <p class="faq__a">
-                Kalau mau beli eceran atau 1–2 kotak, langsung mampir saja di jam buka. Tapi untuk pesanan di atas 25 buah, sebaiknya kabari H-1 atau H-2 biar kami siapkan panggangan baru.
+              <p class="faq__a" data-i18n="a3">
+                Beli eceran atau 1–2 kotak bisa langsung mampir di jam buka. Untuk pesanan di atas 25 buah, kabari H-1 atau H-2 agar disiapkan panggangan baru.
               </p>
             </details>
 
-            <details class="faq__item" data-reveal>
+            <details class="faq__item" data-reveal="up">
               <summary class="faq__q">
-                <span>Cara paling cepat hubungi penjual lewat mana?</span>
+                <span data-i18n="q4">Jam berapa waktu terbaik melihat proses panggang?</span>
                 <svg class="faq__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                 </svg>
               </summary>
-              <p class="faq__a">
-                Cukup atur jumlah paket di bagian Pesan Langsung di atas, lalu klik Kirim via WhatsApp atau Salin &amp; DM Instagram resmi @rotikembangwaru_pakbas. Format pesannya sudah siap kirim.
+              <p class="faq__a" data-i18n="a4">
+                Sekitar pukul 11.00 hingga 17.00 WIB saat tungku arang aktif mengepul dan roti baru diangkat hangat dari cetakan.
               </p>
             </details>
-
-            <details class="faq__item" data-reveal>
-              <summary class="faq__q">
-                <span>Jam berapa waktu terbaik melihat proses panggang?</span>
-                <svg class="faq__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-                </svg>
-              </summary>
-              <p class="faq__a">
-                Paling seru mampir sekitar jam 11.00 sampai 17.00 WIB. Di jam itu tungku arang lagi aktif memanggang, rotinya masih hangat, dan kamu bisa ngobrol langsung dengan Pak Bas.
-              </p>
-            </details>
-          </div>
-
-          <div class="faq__cta" data-reveal>
-            <a class="button" href="#pesan">Mulai pesan</a>
-            <a class="link-plain" href="https://www.instagram.com/rotikembangwaru_pakbas/" target="_blank" rel="noopener noreferrer">Kunjungi Instagram</a>
           </div>
         </div>
 
-        <div class="faq__right">
-          <figure class="faq__tall">
+        <div class="faq__right" data-reveal="shutter">
+          <figure class="faq__tall shutter">
             <img
               src="assets/kawasan-roemah-indisch-kotagede-yogyakarta.jpg"
               width="1920"
@@ -722,87 +757,70 @@
               alt="Sudut tembok putih klasik dan tanaman berbunga di gang kawasan pusaka Kotagede Yogyakarta"
             >
           </figure>
-          <figure class="faq__inset">
-            <img
-              src="assets/dapur-arang.jpg"
-              width="1248"
-              height="832"
-              decoding="async"
-              alt="Bara kayu arang menyala di atas tutup oven plat besi tradisional dapur Kampung Bumen"
-            >
-          </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 8. FOOTER: Inverted golden close with 4 columns, credits, and full-width wordmark -->
+  <!-- 8. FOOTER: Compact Golden Close -->
   <footer class="footer">
     <div class="wrap footer__inner">
       <div class="grid footer__cols">
         <div class="footer__col">
-          <p class="footer__head">Rumah Produksi</p>
+          <p class="footer__head" data-i18n="ftCol1">Rumah Produksi</p>
           <p class="footer__muted">Kampung Bumen KG III/452</p>
           <p class="footer__muted">RT 23 / RW 06, Purbayan</p>
           <p class="footer__muted">Kotagede, Yogyakarta 55173</p>
         </div>
 
         <div class="footer__col">
-          <p class="footer__head">Jelajahi</p>
+          <p class="footer__head" data-i18n="ftCol2">Fitur Halaman</p>
           <ul class="footer__links">
-            <li><a class="link" href="#warisan">Sejarah 1983</a></li>
-            <li><a class="link" href="#filosofi">Filosofi Asta Brata</a></li>
-            <li><a class="link" href="#dapur">Dapur Bara Arang</a></li>
-            <li><a class="link" href="#pesan">Kalkulator Pesanan</a></li>
+            <li><a class="link" href="#warisan" data-i18n="ftLink1">Sejarah 1983</a></li>
+            <li><a class="link" href="#filosofi" data-i18n="ftLink2">Kompas 8 Kelopak</a></li>
+            <li><a class="link" href="#dapur" data-i18n="ftLink3">Tungku Bara Arang</a></li>
+            <li><a class="link" href="#pesan" data-i18n="ftLink4">Meja Pesan Langsung</a></li>
           </ul>
         </div>
 
         <div class="footer__col">
-          <p class="footer__head">Hubungi Penjual</p>
+          <p class="footer__head" data-i18n="ftCol3">Kontak &amp; Lokasi</p>
           <ul class="footer__links">
             <li><a class="link" href="https://www.instagram.com/rotikembangwaru_pakbas/" target="_blank" rel="noopener noreferrer">Instagram @rotikembangwaru_pakbas</a></li>
-            <li><a class="link" href="#pesan">Formulir Pre-Order WhatsApp</a></li>
-            <li><a class="link" href="https://www.google.com/maps/search/?api=1&query=Roti+Kembang+Waru+Pak+Bas+Kampung+Bumen+Kotagede+Yogyakarta" target="_blank" rel="noopener noreferrer">Titik Peta Kampung Bumen</a></li>
+            <li><a class="link" href="#pesan" data-i18n="ftLinkWa">Pre-Order WhatsApp</a></li>
+            <li><a class="link" href="https://www.google.com/maps/search/?api=1&query=Roti+Kembang+Waru+Pak+Bas+Kampung+Bumen+Kotagede+Yogyakarta" target="_blank" rel="noopener noreferrer" data-i18n="ftLinkMap">Titik Google Maps</a></li>
           </ul>
         </div>
 
         <div class="footer__col nums">
-          <p class="footer__head">Jam Dapur</p>
-          <p class="footer__muted">Buka setiap hari</p>
+          <p class="footer__head" data-i18n="ftCol4">Jam Dapur</p>
+          <p class="footer__muted" data-i18n="ftOpenDaily">Buka setiap hari</p>
           <p class="footer__muted">08.00 – 20.00 WIB</p>
-          <p class="footer__muted">Panggang hangat 11.00 – 17.00</p>
+          <p class="footer__muted" data-i18n="ftBakeHours">Panggang hangat 11.00 – 17.00</p>
         </div>
       </div>
 
       <div class="footer__credits-block">
-        <p class="credits small">
+        <p class="credits small" id="footer-credits">
           Foto kawasan Kotagede:
           <a href="https://commons.wikimedia.org/w/index.php?curid=165316270">“Pintu depan Pasar Legi Kotagede”</a> oleh Meniirtjakarintan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>),
           <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/110488559">“Masjid Gedhe Mataram Kotagede”</a> oleh Arry gunawan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>),
           <a href="https://commons.wikimedia.org/w/index.php?curid=103508592">“Poort van de begraafplaats te Kotagede, KITLV 54354”</a> oleh Foto Zindler (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
           <a href="https://commons.wikimedia.org/wiki/File:Kawasan_Roemah_Indisch_Kotagede_Yogyakarta.jpg">“Kawasan Roemah Indisch Kotagede Yogyakarta”</a> oleh Aqilla Rahmi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), dan
-          <a href="https://commons.wikimedia.org/w/index.php?curid=81357497">“Gapura Masjid Agung Kotagede”</a> oleh Fandy Aprianto Rohman (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) melalui Wikimedia Commons. Visual ilustrasi fotografi roti dan tungku dibuat khusus sebagai representasi karya kompetisi VibeIT 2026.
+          <a href="https://commons.wikimedia.org/w/index.php?curid=81357497">“Gapura Masjid Agung Kotagede”</a> oleh Fandy Aprianto Rohman (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) via Wikimedia Commons. Visual ilustrasi roti dan tungku dibuat khusus untuk karya kompetisi VibeIT 2026.
         </p>
       </div>
 
       <div class="footer__bottom">
         <svg class="footer__wordmark" id="footer-wordmark" viewBox="0 0 1440 112" role="img" aria-label="Roti Kembang Waru Pak Bas">
-          <text id="footer-wordmark-text" x="0" y="88" fill="currentColor" font-family="Clash Grotesk, sans-serif" font-size="88" font-weight="500" letter-spacing="-2">KEMBANG WARU PAK BAS</text>
+          <text id="footer-wordmark-text" x="0" y="88" fill="currentColor" font-family="Gambarino, Georgia, serif" font-size="88" font-weight="400" letter-spacing="-1">KEMBANG WARU PAK BAS</text>
         </svg>
-        <p class="small footer__legal">
+        <p class="small footer__legal" data-i18n="ftLegal">
           Roti Kembang Waru Pak Bas · Basiran Basis Hargito &amp; Bu Gidah · Kampung Bumen Kotagede Yogyakarta · Karya Kompetisi VibeIT 2026 UII.
         </p>
       </div>
     </div>
   </footer>
-
-  <a class="float-order nums" id="float-order" href="#pesan" aria-label="Lompat ke meja pesan roti">
-    <svg class="float-order__icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M5 7V5.5a5 5 0 0 1 10 0V7h2.5l-1.2 10.5H3.7L2.5 7H5Zm2 0h6V5.5a3 3 0 0 0-6 0V7Z" fill="currentColor"/>
-    </svg>
-    <span class="float-order__label" id="float-order-label">Pesan</span>
-    <span class="float-order__badge" id="float-order-badge">10</span>
-  </a>
 
   <script src="app.js" defer></script>
 </body>
