@@ -68,17 +68,23 @@
         'Telur ayam kampung, gula, tepung terigu, dan mentega dikocok sampai lembut beraroma tanpa pengawet buatan.',
       adonBody:
         'Takarannya dijaga persis seperti panggangan pertama tahun 1983 sehingga teksturnya padat, lembut, dan cocok ditemani teh hangat.',
-      gotoBakar: 'Lanjut ke tahap Bakar →',
+      gotoBakar: 'Lanjut ke tahap Bakar',
       bakarLead:
         'Adonan dituang ke cetakan besi delapan kelopak, lalu masuk oven plat dengan bara arang menyala di bawah dan di atas tutupnya.',
       bakarBody:
         'Panas dua arah dari arang kayu membuat tiap kelopak matang merata dengan wangi panggangan klasik yang khas.',
-      gotoKemas: 'Lanjut ke tahap Kemas →',
+      gotoKemas: 'Lanjut ke tahap Kemas',
       kemasLead:
         'Roti didinginkan alami di rak kayu agar uapnya tuntas, lalu ditata ke kotak oleh-oleh atau besek bambu daun pisang.',
       kemasBody:
         'Tanpa perlu masuk kulkas, roti aman dibawa perjalanan luar kota hingga tujuh hari untuk keluarga maupun hantaran kenduri.',
-      gotoPesan: 'Pesan panggangan hangat →',
+      gotoPesan: 'Pesan panggangan hangat',
+      voicesTitle: 'Kata yang sudah mencicipi',
+      voicesMaps: 'Cari ulasan di Google Maps',
+      voice1: '“Rasanya otentik, legendaris, tidak ada di tempat lain, dan hanya ada di Yogya.”',
+      voice1By: 'Maria, pembeli dari Jakarta, kepada',
+      voice2: '“Perpaduan yang cocok untuk teman minum teh di sore hari.”',
+      voice2By: 'Brigitta Adelia Dewandari, reporter',
       menuTitle: 'Menu & pesan cepat',
       menuSub:
         'Setia pada satu rasa klasik orisinal sejak 1983. Klik paket untuk menambah ke kalkulator pesanan.',
@@ -228,17 +234,23 @@
         'Free-range chicken eggs, sugar, wheat flour, and butter are whisked until airy and fragrant without artificial preservatives.',
       adonBody:
         'Every proportion matches Pak Bas’s first 1983 batch, producing a tender crumb best enjoyed alongside hot tea.',
-      gotoBakar: 'Continue to Bake stage →',
+      gotoBakar: 'Continue to Bake stage',
       bakarLead:
         'Batter fills eight-petaled iron molds inside a handmade sheet-iron oven heated by glowing charcoal underneath and on top.',
       bakarBody:
         'Two-way wood-charcoal heat bakes every petal evenly with a smoky golden crust gas ovens cannot replicate.',
-      gotoKemas: 'Continue to Pack stage →',
+      gotoKemas: 'Continue to Pack stage',
       kemasLead:
         'Fresh loaves cool naturally on wooden racks before packing into gift boxes or woven bamboo besek lined with banana leaves.',
       kemasBody:
         'No refrigeration needed. Loaves travel safely out of town for up to seven days as family gifts or traditional feast hampers.',
-      gotoPesan: 'Order a fresh batch →',
+      gotoPesan: 'Order a fresh batch',
+      voicesTitle: 'From those who have tasted it',
+      voicesMaps: 'Find reviews on Google Maps',
+      voice1: '“The taste is authentic, legendary, found nowhere else, and only in Yogya.”',
+      voice1By: 'Maria, a customer from Jakarta (translated), to',
+      voice2: '“A combination that goes well with afternoon tea.”',
+      voice2By: 'Brigitta Adelia Dewandari, reporter (translated),',
       menuTitle: 'Menu & quick order',
       menuSub:
         'Faithful to one classic original flavour since 1983. Add any package below straight into the order calculator.',
