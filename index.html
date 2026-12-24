@@ -113,13 +113,18 @@
         alt="Tiga roti kembang waru berkelopak delapan berwarna cokelat keemasan di samping cetakan besi tempa dan tungku bara arang"
       >
       <span class="hero__steam" aria-hidden="true">
-        <i style="--x: 48%; --b: 50%; --d: 0s; --sway: -14px"></i>
-        <i style="--x: 73%; --b: 64%; --d: 2.1s; --sway: 12px"></i>
-        <i style="--x: 70%; --b: 22%; --d: 4.2s; --sway: -10px"></i>
+        <i style="--x: 48%; --b: 46%; --d: 0s; --sway: -14px"></i>
+        <i style="--x: 73%; --b: 58%; --d: 2.1s; --sway: 12px"></i>
+        <i style="--x: 70%; --b: 28%; --d: 4.2s; --sway: -10px"></i>
       </span>
+      <span class="embers" data-embers="16" aria-hidden="true"></span>
     </div>
 
     <div class="hero__band wrap">
+      <h1 class="hero__title lines">
+        <span class="line"><span data-line style="--i: 0">Kembang</span></span>
+        <span class="line"><span data-line style="--i: 1">Waru</span></span>
+      </h1>
       <div class="hero__bar">
         <p class="hero__lead" data-load style="--d: 220ms" data-i18n="heroLead">
           Roti manis delapan kelopak panggang bara arang khas Kotagede. Diracik hangat setiap hari oleh Pak Bas dan Bu Gidah di Kampung Bumen sejak 1983.
@@ -129,9 +134,6 @@
           <a class="link-plain" href="#rute" data-i18n="heroSubCta">Lihat rute ke dapur</a>
         </div>
       </div>
-      <h1 class="hero__title lines">
-        <span class="line"><span data-line style="--i: 0">Kembang Waru</span></span>
-      </h1>
     </div>
   </header>
 
@@ -171,8 +173,8 @@
       <div class="intro__grid grid">
         <div class="intro__copy">
           <h2 class="head" id="judul-warisan" data-reveal="up" data-i18n="introTitle">Sejak tungku 1983</h2>
-          <p class="statement" data-reveal="up" data-i18n="introStmt">
-            Dahulu sajian bangsawan Mataram Islam di Kotagede. Kini tetap dipanggang setiap hari memakai bara arang kayu tanpa pengawet.
+          <p class="statement" data-reveal="up">
+            <span class="ink-fill" data-i18n="introStmt">Dahulu sajian bangsawan Mataram Islam di Kotagede. Kini tetap dipanggang setiap hari memakai bara arang kayu tanpa pengawet.</span>
           </p>
           <p data-reveal="up" data-i18n="introBody">
             Terinspirasi mekarnya bunga pohon waru di Pasar Legi Kotagede. Telur ayam kampung, terigu, gula, dan mentega berpadu menjadi roti empuk harum yang tahan hingga tujuh hari di suhu ruang.
@@ -298,6 +300,7 @@
 
     <!-- 3. HOW IT WORKS: Interactive Tabbed Charcoal Oven Stages (Compact on BOTH Desktop & Mobile!) -->
     <section class="craft section wrap" id="dapur" aria-labelledby="judul-dapur">
+      <span class="embers" data-embers="22" aria-hidden="true"></span>
       <div class="craft__header">
         <div class="craft__header-copy">
           <h2 class="head" id="judul-dapur" data-reveal="up" data-i18n="craftTitle">Dapur bara arang</h2>
@@ -317,6 +320,7 @@
         <article class="craft__row is-active" id="tahap-adon" role="tabpanel" data-craft-panel="adon">
           <figure class="craft__media">
             <img
+              class="craft__mold-img"
               src="assets/roti-hero.webp"
               width="1344"
               height="756"

@@ -28,12 +28,13 @@
   --step-body: clamp(1rem, 0.96rem + 0.25vw, 1.15rem);
   --step-lead: clamp(1.2rem, 1.08rem + 0.55vw, 1.5rem);
   --step-head: clamp(2rem, 1.35rem + 2.4vw, 3.35rem);
-  --step-display: clamp(3.15rem, 11.2vw, 10.4rem);
+  --step-display: clamp(2.95rem, min(13vw, 22svh), 12.5rem);
 
   --top-box-h: 3.6rem;
   --margin: clamp(1.125rem, 2.5vw, 2.25rem);
+  --content-max: 92rem;
   --gutter: clamp(1rem, 1.8vw, 1.75rem);
-  --section: clamp(2.6rem, 4.4vw, 4.4rem);
+  --section: clamp(3rem, 6vw, 6rem);
   --radius: 10px;
   --radius-sm: 7px;
 
@@ -225,7 +226,7 @@ p {
 
 /* ---------- layout ---------- */
 .wrap {
-  padding-inline: var(--margin);
+  padding-inline: max(var(--margin), (100% - var(--content-max)) / 2);
 }
 
 .grid {
@@ -289,6 +290,10 @@ p {
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     background: var(--primary-hover);
+  }
+  .hero .button:hover {
+    background: var(--on-primary);
+    border-color: var(--on-primary);
   }
   .button--secondary:hover {
     background: var(--bg);
@@ -405,7 +410,6 @@ p {
 
 .top-box__feat.is-current {
   color: var(--primary);
-  border-color: var(--gold);
 }
 
 .top-box__tools {
@@ -568,19 +572,26 @@ p {
 
 /* ---------- HERO: Compact First Screen ---------- */
 .hero {
-  min-height: calc(92svh - var(--top-box-h) - 4px);
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
+  /* 3.7rem leaves the marquee visible on the first screen */
+  min-height: max(19rem, calc(100svh - var(--top-box-h) - 3.7rem));
+  position: relative;
+  display: grid;
+  background: var(--body-ink);
+  color: var(--on-primary);
   view-timeline-name: --hero;
 }
 
 .hero__media {
-  position: relative;
-  height: clamp(340px, 38vw, 64svh);
-  min-height: 270px;
+  position: absolute;
+  inset: 0 0 14%;
   overflow: clip;
-  background: var(--surface);
+}
+
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--body-ink) 2%, transparent 52%);
 }
 
 .hero__media > img {
@@ -592,23 +603,24 @@ p {
   filter: brightness(0.96) contrast(1.03);
 }
 
-.hero__steam {
+.hero__steam,
+.embers {
   display: none;
 }
 
 .hero__band {
-  flex: 1;
+  position: relative;
+  z-index: 1;
+  align-self: end;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 1.05rem;
-  padding-bottom: 1rem;
-  gap: 0.95rem;
+  padding-bottom: clamp(1.25rem, 2.4vw, 2.25rem);
+  gap: clamp(0.85rem, 1.6vw, 1.5rem);
 }
 
 .hero__bar {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1.25rem 2rem;
 }
@@ -617,7 +629,16 @@ p {
   max-width: 48ch;
   font-size: var(--step-lead);
   line-height: 1.38;
+}
+
+.hero .button {
+  background: var(--gold);
+  border-color: var(--gold);
   color: var(--body-ink);
+}
+
+.hero .link-plain {
+  color: var(--on-primary);
 }
 
 .hero__actions {
@@ -634,6 +655,7 @@ p {
   line-height: 0.88;
   letter-spacing: -0.025em;
   margin-left: -0.03em;
+  color: var(--on-primary);
   transform-origin: left bottom;
 }
 
@@ -799,13 +821,35 @@ p {
   border-bottom: 2px solid var(--line);
 }
 
+.petal-nav__btn,
+.top-box__feat {
+  position: relative;
+}
+
+.petal-nav__btn::after,
+.top-box__feat::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease-expo);
+}
+
+.petal-nav__btn.is-active::after,
+.top-box__feat.is-current::after {
+  transform: none;
+  transform-origin: left;
+}
+
 .petal-nav__btn:active {
   transform: scale(0.97);
 }
 
 .petal-nav__btn.is-active {
   color: var(--primary);
-  border-color: var(--gold);
   font-weight: 600;
 }
 
@@ -1046,7 +1090,34 @@ p {
 
 /* ---------- 3. HOW IT WORKS: Interactive Tabbed Charcoal Oven (Desktop & Mobile!) ---------- */
 .craft {
-  background: var(--bg);
+  position: relative;
+  overflow: clip;
+  background: var(--body-ink);
+  color: var(--on-primary);
+  --line: color-mix(in srgb, var(--on-primary) 24%, transparent);
+}
+
+.craft > :not(.embers) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Coal glow at the foot of the section, hottest on the Bakar step */
+.craft::before {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: radial-gradient(60% 100% at 50% 100%, var(--primary), transparent);
+  opacity: 0.45;
+  transition: opacity 900ms ease;
+}
+
+.craft:has(#tahap-bakar.is-active)::before {
+  opacity: 1;
+}
+
+.craft :is(.head, .craft__verb, .lead, .link-plain, .craft-tabs__btn.is-active) {
+  color: var(--on-primary);
 }
 
 .craft__header {
@@ -1069,12 +1140,33 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(6.2rem, 1fr));
   gap: 0;
+  position: relative;
+}
+
+.craft-tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--gold);
+  transform: translateX(calc(var(--tab, 0) * 100%));
+  transition: transform 520ms var(--ease-expo);
+}
+
+.craft-tabs:has(> :nth-child(2).is-active) {
+  --tab: 1;
+}
+
+.craft-tabs:has(> :nth-child(3).is-active) {
+  --tab: 2;
 }
 
 .craft-tabs__btn {
   min-height: 2.75rem;
   padding: 0.45rem 1.1rem;
-  color: var(--body-ink);
+  color: var(--on-primary-muted);
   font-size: var(--step-body);
   font-weight: 500;
   transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, transform var(--t-press) var(--ease-out);
@@ -1086,26 +1178,20 @@ p {
 }
 
 .craft-tabs__btn.is-active {
-  color: var(--primary);
-  border-color: var(--gold);
   font-weight: 600;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .craft-tabs__btn:not(.is-active):hover {
     border-color: var(--gold);
-    color: var(--primary);
+    color: var(--on-primary);
   }
 }
 
 .craft__row {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: clip;
-  min-height: 390px;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
 }
 
 .js .craft__row {
@@ -1118,7 +1204,8 @@ p {
 
 .craft__media {
   overflow: clip;
-  max-height: 430px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
 }
 
 .craft__media img {
@@ -1128,8 +1215,14 @@ p {
   filter: brightness(0.95) contrast(1.03);
 }
 
+/* Same photo as the hero, cropped to the iron molds so the two do not read as a repeat */
+.craft__mold-img {
+  scale: 1.5;
+  transform-origin: 100% 38%;
+}
+
 .craft__copy {
-  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  padding-inline-start: clamp(1.5rem, 3.6vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1429,6 +1522,23 @@ p {
   font-weight: 600;
 }
 
+.fly-bread {
+  position: fixed;
+  z-index: 70;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.fly-bread img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.52);
+}
+
 #sum-harga {
   display: inline-block;
   color: var(--primary);
@@ -1681,6 +1791,7 @@ p {
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
+  min-width: 0;
 }
 
 .visit__title {
@@ -1696,6 +1807,27 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
+  position: relative;
+}
+
+.route-tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--gold);
+  transform: translateX(calc(var(--tab, 0) * 100%));
+  transition: transform 520ms var(--ease-expo);
+}
+
+.route-tabs:has(> :nth-child(2).is-active) {
+  --tab: 1;
+}
+
+.route-tabs:has(> :nth-child(3).is-active) {
+  --tab: 2;
 }
 
 .route-tabs__btn {
@@ -1714,7 +1846,6 @@ p {
 
 .route-tabs__btn.is-active {
   color: var(--primary);
-  border-color: var(--gold);
   font-weight: 600;
 }
 
@@ -1743,8 +1874,14 @@ p {
 
 .visit__row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
+}
+
+.visit__row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .visit__row dt {
@@ -1931,7 +2068,8 @@ p {
 
 /* ---------- SCROLL REVEAL & MOTION CHOREOGRAPHY ---------- */
 .lines .line {
-  display: block;
+  display: inline-block;
+  vertical-align: bottom;
   overflow: hidden;
   padding-bottom: 0.18em;
   margin-bottom: -0.18em;
@@ -1963,7 +2101,7 @@ p {
     position: absolute;
     left: var(--x);
     bottom: var(--b);
-    width: clamp(64px, 8vw, 132px);
+    width: clamp(56px, 6vw, 96px);
     aspect-ratio: 1 / 2.2;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(255 246 230 / 0.8), transparent);
@@ -1975,8 +2113,9 @@ p {
 
   /* shortcut: wisp positions assume the hero crop at ~390px and ≥1024px wide; retune --x/--b if the hero photo changes */
   @media (max-width: 700px) {
-    .hero__steam i:nth-child(2) { left: 82%; bottom: 60%; }
-    .hero__steam i:nth-child(3) { left: 78%; bottom: 28%; }
+    .hero__steam i:nth-child(1) { left: 25%; bottom: 52%; }
+    .hero__steam i:nth-child(2) { left: 86%; bottom: 62%; }
+    .hero__steam i:nth-child(3) { left: 78%; bottom: 34%; }
   }
 
   .js .hero [data-line] {
@@ -2002,18 +2141,31 @@ p {
       clip-path 980ms var(--ease-expo) var(--reveal-delay, 0ms);
   }
 
+  /* Headings rise out of a mask; the negative inset keeps g/j/p tails whole */
+  .js .head[data-reveal] {
+    transform: translateY(0.7em);
+    clip-path: inset(-0.2em 0 100% -0.1em);
+  }
+
+  .js .head[data-reveal].is-in {
+    clip-path: inset(-0.2em -0.1em -0.35em -0.1em);
+  }
+
   .js [data-reveal="scale"] {
     transform: translateY(22px) scale(0.97);
   }
 
   .js [data-reveal="shutter"] {
     transform: translateY(18px);
-    clip-path: inset(10% 0 0 0);
+    clip-path: inset(0 0 55% 0);
   }
 
   .js [data-reveal].is-in {
     opacity: 1;
     transform: none;
+  }
+
+  .js [data-reveal="shutter"].is-in {
     clip-path: inset(0);
   }
 
@@ -2030,12 +2182,67 @@ p {
     animation: craft-img-settle 620ms var(--ease-expo) both;
   }
 
+  .js .craft__row.is-entering-tab .craft__media {
+    animation: craft-wipe 820ms var(--ease-expo) both;
+  }
+
   .js .craft__row.is-entering-tab .craft__copy {
     animation: craft-copy-rise 480ms var(--ease-expo) both;
   }
 
   .js .craft__embers-img {
     animation: ember-breathe 14s ease-in-out infinite alternate;
+  }
+
+  .embers {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  /* shortcut: assumes the fire sits lower-left in roti-hero.webp; move this box if the hero photo changes */
+  .hero .embers {
+    z-index: 1;
+    inset: 0 62% 8% 6%;
+  }
+
+  .embers i {
+    position: absolute;
+    left: var(--x);
+    bottom: 0;
+    width: 1px;
+    height: 100%;
+    opacity: 0;
+    animation: ember-rise var(--t) linear var(--d) infinite;
+  }
+
+  .embers i::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--gold) 55%, var(--primary));
+  }
+
+  .js .octofoil.is-in #octofoil-petals:not(.has-bloomed) > * {
+    animation: petal-bloom 900ms var(--ease-expo) calc(150ms + var(--n) * 80ms) backwards;
+  }
+
+  .top-box__drawer:not([hidden]) .drawer-tile {
+    animation: load-rise-from 420ms var(--ease-expo) backwards;
+  }
+
+  .top-box__drawer .drawer-tile:nth-child(n + 3) {
+    animation-delay: 50ms;
+  }
+
+  .top-box__drawer .drawer-tile:nth-child(n + 5) {
+    animation-delay: 100ms;
   }
 
   .octofoil__halo {
@@ -2084,6 +2291,28 @@ p {
       animation-range: exit 0% exit 100%;
     }
 
+    .hero__media {
+      animation: hero-parallax linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .visit__media img {
+      animation: photo-parallax linear both;
+      animation-timeline: view();
+    }
+
+    /* Inline background runs on across line breaks, so the text inks in reading order */
+    .ink-fill {
+      color: transparent;
+      background: linear-gradient(90deg, var(--ink) 50%, color-mix(in srgb, var(--ink) 28%, transparent) 56%) 0 0 / 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: ink-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 42%;
+    }
+
     .footer__wordmark {
       animation: wordmark-arrive linear both;
       animation-timeline: --footword;
@@ -2103,6 +2332,70 @@ p {
   100% {
     opacity: 0;
     transform: translate(calc(-50% + var(--sway, 0px)), -85%) scale(1.35, 1.5);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sway), -88%);
+  }
+}
+
+@keyframes petal-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-50deg);
+  }
+}
+
+@keyframes load-rise-from {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes craft-wipe {
+  from {
+    clip-path: inset(0 100% 0 0 round 10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 10px);
+  }
+}
+
+@keyframes hero-parallax {
+  to {
+    transform: translateY(16%);
+  }
+}
+
+@keyframes photo-parallax {
+  from {
+    transform: scale(1.18) translateY(-6%);
+  }
+  to {
+    transform: scale(1.18) translateY(6%);
+  }
+}
+
+@keyframes ink-fill {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
   }
 }
 
@@ -2233,12 +2526,15 @@ p {
     display: inline-flex;
   }
 
-  .hero__media {
-    height: 42svh;
+  .hero__media > img {
+    object-position: 64% 47%;
   }
 
-  .showcase__stage {
-    grid-template-columns: 1fr;
+  .about__side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--gutter);
   }
 
   .intro__copy,
@@ -2298,22 +2594,16 @@ p {
   }
 
   .hero {
-    min-height: auto;
+    min-height: max(19rem, calc(100svh - var(--top-box-h) - 3.3rem));
   }
 
   .hero__media {
-    height: 36svh;
-    min-height: 210px;
+    bottom: 26%;
   }
 
-  .hero__band {
-    padding-top: 1rem;
-    padding-bottom: 1.15rem;
-    gap: 0.85rem;
-  }
-
-  .hero__title {
-    order: -1;
+  .showcase__stage,
+  .about__side {
+    grid-template-columns: 1fr;
   }
 
   .hero__bar {
@@ -2350,7 +2640,7 @@ p {
 
   /* Compact 1-Screen Asta Brata on Phone */
   .octofoil {
-    max-width: 236px;
+    max-width: min(100%, 320px);
   }
 
   .petal-card {
@@ -2369,13 +2659,8 @@ p {
     min-height: 0;
   }
 
-  .craft__media {
-    aspect-ratio: 16 / 9;
-    max-height: 220px;
-  }
-
   .craft__copy {
-    padding: 1.15rem;
+    padding: 1.15rem 0 0;
     gap: 0.65rem;
   }
 
@@ -2419,5 +2704,60 @@ p {
   .faq__tall img {
     aspect-ratio: 16 / 9;
     max-height: 210px;
+  }
+}
+
+/* Order desk follows the price board while it scrolls */
+@media (min-width: 1081px) and (min-height: 760px) {
+  .order-box {
+    position: sticky;
+    top: calc(var(--top-box-h) + 1rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .top-box__badge {
+    display: none;
+  }
+
+  .lang-switch__btn {
+    min-width: 1.5rem;
+    padding: 0 0.2rem;
+  }
+}
+
+/* Phone on its side: the text covers the photo, so darken all of it */
+@media (max-height: 500px) {
+  .hero__media::after {
+    background: linear-gradient(to top, var(--body-ink), color-mix(in srgb, var(--body-ink) 45%, transparent));
+  }
+}
+
+/* Fingers: 44px targets, and 16px fields so iOS does not zoom on focus */
+@media (pointer: coarse) {
+  .lang-switch__btn,
+  .top-box__order,
+  .top-box__toggle,
+  .petal-nav__btn,
+  .route-tabs__btn,
+  .preset-btn,
+  .menu-item__add,
+  .field {
+    min-height: 2.75rem;
+  }
+
+  .qty-btn,
+  .petal-step-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .field {
+    font-size: 1rem;
+  }
+
+  .footer__links .link {
+    display: inline-block;
+    padding-block: 0.3rem;
   }
 }

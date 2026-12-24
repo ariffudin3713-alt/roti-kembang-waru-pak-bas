@@ -700,6 +700,17 @@
     if (kotagedeMap) kotagedeMap.classList.add('is-drawn');
   }
 
+  /* ---------- 2B. CHARCOAL EMBERS ---------- */
+  document.querySelectorAll('[data-embers]').forEach((box) => {
+    const rand = (min, max) => min + Math.random() * (max - min);
+    for (let i = 0; i < Number(box.dataset.embers); i += 1) {
+      const spark = document.createElement('i');
+      const life = rand(4.5, 9);
+      spark.style.cssText = `--x:${rand(0, 100).toFixed(1)}%;--s:${rand(2, 5).toFixed(1)}px;--t:${life.toFixed(1)}s;--d:${(-rand(0, life)).toFixed(1)}s;--sway:${rand(-60, 60).toFixed(0)}px`;
+      box.append(spark);
+    }
+  });
+
   /* ---------- 3. INTERACTIVE 8-PETAL ASTA BRATA EXPLORER ---------- */
   const petalsGroup = document.getElementById('octofoil-petals');
   const octofoilPointer = document.getElementById('octofoil-pointer');
@@ -787,6 +798,7 @@
       path.setAttribute('tabindex', '0');
       path.setAttribute('aria-label', currentLang === 'en' ? `Petal ${item.nama}` : `Kelopak ${item.nama}`);
       path.dataset.petal = String(idx);
+      path.style.setProperty('--n', String(idx));
 
       path.addEventListener('click', (e) => {
         if (e.detail > 0 && typeof path.blur === 'function') path.blur();
@@ -803,6 +815,7 @@
       label.setAttribute('x', lx.toFixed(1));
       label.setAttribute('y', ly.toFixed(1));
       label.setAttribute('class', `octofoil__label${idx === activePetal ? ' is-active' : ''}`);
+      label.style.setProperty('--n', String(idx));
       label.textContent = item.nama;
 
       petalsGroup.append(path, label);
@@ -810,6 +823,13 @@
 
     petalBtns.forEach((btn, idx) => {
       if (list[idx]) btn.textContent = list[idx].nama;
+    });
+  }
+
+  // Bloom plays once; without this a language switch would replay it
+  if (petalsGroup) {
+    petalsGroup.addEventListener('animationend', (e) => {
+      if (e.target === petalsGroup.lastElementChild) petalsGroup.classList.add('has-bloomed');
     });
   }
 
@@ -1093,6 +1113,7 @@
       plus.addEventListener('click', () => {
         qtyState[pkg.id] = (qtyState[pkg.id] || 0) + 1;
         updateOrderUI();
+        flyBread(plus);
       });
 
       ctrl.append(minus, val, plus);
@@ -1184,6 +1205,51 @@
     ].join('\n');
   }
 
+  function flyBread(fromEl) {
+    if (reducedMotion.matches || !topOrderBtn || !rotiOctofoilImg) return;
+    const from = fromEl.getBoundingClientRect();
+    const to = topOrderBtn.getBoundingClientRect();
+    const bread = document.createElement('span');
+    bread.className = 'fly-bread';
+    bread.setAttribute('aria-hidden', 'true');
+    const img = new Image();
+    img.src = rotiOctofoilImg.src;
+    img.alt = '';
+    bread.append(img);
+    bread.style.left = `${from.left + from.width / 2}px`;
+    bread.style.top = `${from.top + from.height / 2}px`;
+    document.body.append(bread);
+
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const at = (x, y, scale, turn) => `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale}) rotate(${turn}deg)`;
+    const flight = bread.animate(
+      [
+        { transform: at(0, 0, 0.4, 0), opacity: 0 },
+        { transform: at(dx * 0.12, -46, 1, 60), opacity: 1, offset: 0.25 },
+        { transform: at(dx, dy, 0.35, 360), opacity: 0.9 }
+      ],
+      { duration: 780, easing: 'cubic-bezier(0.45, 0, 0.3, 1)' }
+    );
+    flight.onfinish = flight.oncancel = () => bread.remove();
+  }
+
+  let shownHarga = 0;
+  let hargaFrame = 0;
+
+  function rollHarga(target) {
+    cancelAnimationFrame(hargaFrame);
+    const from = shownHarga;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 420));
+      shownHarga = t < 1 ? Math.round((from + (target - from) * (1 - Math.pow(1 - t, 3))) / 500) * 500 : target;
+      sumHargaEl.textContent = formatRupiah(shownHarga);
+      if (t < 1) hargaFrame = requestAnimationFrame(tick);
+    };
+    hargaFrame = requestAnimationFrame(tick);
+  }
+
   function updateOrderUI() {
     const isEn = currentLang === 'en';
     const unitWord = isEn ? 'pcs' : 'buah';
@@ -1209,8 +1275,10 @@
     if (sumHargaEl) {
       const nextText = formatRupiah(totals.totalHarga);
       if (sumHargaEl.textContent !== nextText) {
-        sumHargaEl.textContent = nextText;
-        if (!reducedMotion.matches) {
+        if (reducedMotion.matches) {
+          sumHargaEl.textContent = nextText;
+        } else {
+          rollHarga(totals.totalHarga);
           sumHargaEl.classList.add('is-bumped');
           window.setTimeout(() => sumHargaEl.classList.remove('is-bumped'), 240);
         }
@@ -1259,6 +1327,7 @@
         qtyState[id] += 1;
         presetBtns.forEach((b) => b.classList.remove('is-selected'));
         updateOrderUI();
+        flyBread(btn);
         const pkg = PACKAGES_DATA.find((p) => p.id === id);
         showFeedback(
           currentLang === 'en'
