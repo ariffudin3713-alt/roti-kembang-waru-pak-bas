@@ -871,6 +871,13 @@
   const feedbackEl = document.getElementById('order-feedback');
   const presetBtns = [...document.querySelectorAll('[data-preset]')];
 
+  function markPreset(selected) {
+    presetBtns.forEach((b) => {
+      b.classList.toggle('is-selected', b === selected);
+      b.setAttribute('aria-pressed', String(b === selected));
+    });
+  }
+
   function pkgName(pkg) {
     return currentLang === 'en' ? pkg.namaEn : pkg.namaId;
   }
@@ -930,7 +937,7 @@
       minus.textContent = '−';
       minus.addEventListener('click', () => {
         qtyState[pkg.id] = Math.max(0, (qtyState[pkg.id] || 0) - 1);
-        presetBtns.forEach((b) => b.classList.remove('is-selected'));
+        markPreset(null);
         updateOrderUI();
       });
 
@@ -946,7 +953,7 @@
       plus.textContent = '+';
       plus.addEventListener('click', () => {
         qtyState[pkg.id] = (qtyState[pkg.id] || 0) + 1;
-        presetBtns.forEach((b) => b.classList.remove('is-selected'));
+        markPreset(null);
         updateOrderUI();
         flyBread(plus);
       });
@@ -1164,7 +1171,7 @@
       Object.keys(qtyState).forEach((k) => {
         qtyState[k] = 0;
       });
-      presetBtns.forEach((b) => b.classList.toggle('is-selected', b === btn));
+      markPreset(btn);
       const preset = btn.dataset.preset;
       if (preset === 'oleholeh') qtyState.kotak10 = 2;
       if (preset === 'hantaran') qtyState.besek16 = 2;
@@ -1183,7 +1190,7 @@
       Object.keys(qtyState).forEach((k) => {
         qtyState[k] = 0;
       });
-      presetBtns.forEach((b) => b.classList.remove('is-selected'));
+      markPreset(null);
       updateOrderUI();
       showFeedback(currentLang === 'en' ? 'Quantities reset to zero.' : 'Jumlah paket direset ke nol.');
     });
@@ -1347,7 +1354,7 @@
     }
   }
 
-  /* ---------- 8. APPLY LANGUAGE (ID / EN) INSTANTLY ---------- */
+  /* ---------- 8. APPLY LANGUAGE (ID / EN) ---------- */
   const langBtns = [...document.querySelectorAll('[data-lang-btn]')];
 
   function applyLanguage(lang) {
@@ -1408,7 +1415,13 @@
   langBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.langBtn || 'id';
-      if (next !== currentLang) applyLanguage(next);
+      if (next === currentLang) return;
+      // Cross-fade the old text into the new; instant where unsupported or motion is reduced
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyLanguage(next);
+        return;
+      }
+      document.startViewTransition(() => applyLanguage(next));
     });
   });
 

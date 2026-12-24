@@ -46,7 +46,7 @@ Website ini dirancang bukan sekadar brosur profil statis, melainkan **jembatan t
 ## 3. Sistem Desain & UI/UX
 
 - **Palet Warna**:
-  - Putih dan abu-abu muda sebagai dasar, merah marun (`#8F1D18`) untuk judul, tautan, dan tombol. Emas (`#C8962E`) hanya dipakai di tombol utama, penghitung pesanan, titik status buka, dan percikan bara.
+  - Putih dan abu-abu muda sebagai dasar, merah marun (`#6E1511`) untuk judul dan tautan. Tombol tekan, bagian Tungku Arang, dan footer bertekstur kayu mahoni (serat dari SVG di CSS, tanpa file gambar). Emas (`#C8962E`) hanya dipakai di penghitung pesanan, titik status buka, dan percikan bara.
   - Rasio kontras teks utama terhadap latar putih **16,9 : 1** (melampaui WCAG AAA).
 - **Bentuk**: Sudut siku dan garis tipis, sehingga satu-satunya bentuk lengkung yang menonjol adalah roda delapan kelopak.
 - **Tipografi**: **Gambarino** untuk judul dan **General Sans** untuk teks, dalam skala 5 ukuran dengan angka sejajar (`tabular-nums`) pada harga, jam buka, dan ringkasan pesanan.
