@@ -45,11 +45,12 @@ Website ini dirancang bukan sekadar brosur profil statis, melainkan **jembatan t
 
 ## 3. Sistem Desain & UI/UX
 
-- **Palet Warna Kontekstual (*Bottle Green & Waru Gold*)**:
-  - Hijau daun waru tua (`#133621` & `#1a4429`) berpadu dengan kuning keemasan bunga waru dan kulit roti panggang (`#f4d96c`), selaras dengan nuansa pusaka Mataram Yogyakarta.
-  - Rasio kontras teks utama terhadap latar mencapai **9,5 : 1** (melampaui standar aksesibilitas WCAG AAA).
-- **Tipografi Bersih & Terukur**: Menggunakan keluarga huruf **Clash Grotesk** dalam skala 5 ukuran terstruktur dengan angka sejajar (`tabular-nums`) pada seluruh daftar harga, jam buka, dan kalkulator.
-- **Responsif & Tampilan Khusus Mobile per Bagian**: Tata letak beradaptasi penuh pada layar desktop (`1440px`), tablet (`768px`), dan ponsel (`390px`) — di mana pada layar ponsel setiap topik dirancang khusus agar ringkas per layar (roda *Asta Brata* menyatu dengan kartu makna, *tab* interaktif *Adon / Bakar / Kemas* di bagian Dapur, serta kalkulator pesanan tunggal tanpa daftar menu ganda), dilengkapi `skip-link`, fokus keyboard jelas, dan dukungan `prefers-reduced-motion`.
+- **Palet Warna**:
+  - Putih dan abu-abu muda sebagai dasar, merah marun (`#8F1D18`) untuk judul, tautan, dan tombol. Emas (`#C8962E`) hanya dipakai di tombol utama, penghitung pesanan, titik status buka, dan percikan bara.
+  - Rasio kontras teks utama terhadap latar putih **16,9 : 1** (melampaui WCAG AAA).
+- **Bentuk**: Sudut siku dan garis tipis, sehingga satu-satunya bentuk lengkung yang menonjol adalah roda delapan kelopak.
+- **Tipografi**: **Gambarino** untuk judul dan **General Sans** untuk teks, dalam skala 5 ukuran dengan angka sejajar (`tabular-nums`) pada harga, jam buka, dan ringkasan pesanan.
+- **Responsif & Tampilan Khusus Mobile per Bagian**: Tata letak beradaptasi penuh pada layar desktop (`1440px`), tablet (`768px`), dan ponsel (`390px`) — di mana pada layar ponsel setiap topik dirancang khusus agar ringkas per layar (roda *Asta Brata* menyatu dengan kartu makna, *tab* interaktif *Adon / Bakar / Kemas* di bagian Dapur, serta daftar menu yang sekaligus menjadi pengatur jumlah pesanan), dilengkapi `skip-link`, fokus keyboard jelas, dan dukungan `prefers-reduced-motion`.
 
 ---
 
@@ -91,7 +92,7 @@ Proyek dibangun menggunakan **HTML5, CSS3, dan Vanilla JavaScript** murni tanpa 
 ```text
 .
 ├── index.html          # Struktur semantik halaman & seluruh konten UMKM
-├── styles.css          # Token desain, tata letak responsif 12-kolom, & animasi scroll
+├── styles.css          # Token desain, tata letak responsif 12-kolom, & animasi hero
 ├── app.js              # Logika 8 kelopak Asta Brata, kalkulator WA/IG, rute, & jam WIB
 ├── README.md           # Dokumentasi proyek & implementasi Vibe Coding
 └── assets/
@@ -110,7 +111,7 @@ Proyek dibangun menggunakan **HTML5, CSS3, dan Vanilla JavaScript** murni tanpa 
 
 Sesuai ketentuan E-Guidebook VibeIT 2026 terkait penggunaan materi pihak ketiga:
 
-- **Tipografi**: [Clash Grotesk](https://www.fontshare.com/fonts/clash-grotesk) oleh Indian Type Foundry, digunakan di bawah *Fontshare Free Font License* (bebas untuk penggunaan personal & komersial).
+- **Tipografi**: [Gambarino](https://www.fontshare.com/fonts/gambarino) dan [General Sans](https://www.fontshare.com/fonts/general-sans) oleh Indian Type Foundry, disajikan lewat Fontshare.
 - **Fotografi Kawasan Kotagede (Wikimedia Commons)**:
   1. [“Pintu depan Pasar Legi Kotagede”](https://commons.wikimedia.org/w/index.php?curid=165316270) oleh **Meniirtjakarintan** — Lisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   2. [“Masjid Gedhe Mataram Kotagede”](https://commons.wikimedia.org/wiki/Special:Redirect/page/110488559) oleh **Arry gunawan** — Lisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
