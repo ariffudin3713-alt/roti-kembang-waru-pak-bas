@@ -75,7 +75,7 @@ html {
 
 body {
   margin: 0;
-  padding-top: calc(var(--top-box-h) + 4px);
+  padding-top: calc(var(--top-box-h) + 1px);
   background: var(--bg);
   color: var(--body-ink);
   font-family: var(--font-text);
@@ -581,42 +581,10 @@ p {
   }
 }
 
-.scroll-progress {
-  height: 3px;
-  width: 100%;
-  background: var(--line);
-  pointer-events: none;
-}
-
-.scroll-progress > span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--mark);
-  transform-origin: left center;
-  transform: scaleX(var(--scroll-p, 0));
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress > span {
-    animation: scroll-fill linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes scroll-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: none;
-  }
-}
-
 /* ---------- HERO: Compact First Screen ---------- */
 .hero {
   --mark: var(--on-primary);
-  min-height: max(19rem, calc(100svh - var(--top-box-h) - 4px));
+  min-height: max(19rem, calc(100svh - var(--top-box-h) - 1px));
   position: relative;
   display: grid;
   background: var(--body-ink);
@@ -2133,7 +2101,7 @@ p {
   }
 
   .hero {
-    min-height: max(19rem, calc(100svh - var(--top-box-h) - 4px));
+    min-height: max(19rem, calc(100svh - var(--top-box-h) - 1px));
   }
 
   .hero__media {

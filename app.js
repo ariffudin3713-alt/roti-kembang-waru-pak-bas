@@ -425,7 +425,6 @@
 
   /* ---------- 1. STICKY TOP FEATURE BOX, DRAWER & SCROLLSPY ---------- */
   const topBox = document.getElementById('top-box');
-  const scrollProgress = CSS.supports('animation-timeline: scroll()') ? null : document.getElementById('scroll-progress');
   const topBoxToggle = document.getElementById('top-box-toggle');
   const topBoxDrawer = document.getElementById('top-box-drawer');
   const navLinks = [...document.querySelectorAll('.top-nav__link')];
@@ -476,13 +475,6 @@
 
   function syncTopBoxChrome() {
     const vh = window.innerHeight;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-
-    if (scrollProgress) {
-      scrollProgress.style.setProperty('--scroll-p', progress.toFixed(4));
-    }
-
     const probeY = vh * 0.36;
     let activeLink = null;
     for (const item of trackedSections) {
