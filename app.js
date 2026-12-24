@@ -97,6 +97,8 @@
       aboutLead: 'Sebelum membuat roti, Pak Basiran Basis Hargito dikenal sebagai seniman gamelan dan teater rakyat Kotagede. Bersama Bu Gidah, ia menerima tamu yang mampir mencicipi roti sambil berbincang sejarah lokal.',
       aboutCaption: 'Masjid Gedhe Mataram Kotagede, salah satu tempat parkir sebelum jalan kaki ke dapur.',
       mapKitchen: 'Dapur Pak Bas (KG III/452)',
+      mapWalk: '4 menit · 280 m',
+      mapNorth: 'U',
       fact4Label: 'Dapur sekarang',
       visitTitle: 'Rute ke Gang Bumen',
       routeCar: 'Bawa mobil',
@@ -224,6 +226,8 @@
       aboutLead: 'Before he baked bread, Pak Basiran Basis Hargito was known in Kotagede for gamelan and folk theatre. He and Bu Gidah welcome guests who stop by to taste the bread and talk about local history.',
       aboutCaption: 'Masjid Gedhe Mataram Kotagede, one of the places to park before walking to the kitchen.',
       mapKitchen: 'Pak Bas Kitchen (KG III/452)',
+      mapWalk: '4 min · 280 m',
+      mapNorth: 'N',
       fact4Label: 'Kitchen now',
       visitTitle: 'Alley route & hours',
       routeCar: 'By car',
@@ -706,7 +710,8 @@
     const deg = cumulativeStep * 45;
 
     if (octofoilPointer) octofoilPointer.style.setProperty('--pointer-deg', `${deg}deg`);
-    if (rotiOctofoilImg) rotiOctofoilImg.style.setProperty('--bread-rot', `${deg}deg`);
+    // shortcut: the centre loaf is held still for now; uncomment to let it turn with the wheel again
+    // if (rotiOctofoilImg) rotiOctofoilImg.style.setProperty('--bread-rot', `${deg}deg`);
 
     petalBtns.forEach((btn, idx) => {
       const selected = idx === activePetal;
@@ -757,8 +762,8 @@
     }
   }
 
+  // Runs under reduced motion too (owner's choice): phones with animations off would otherwise show a still wheel
   function startAutoTour() {
-    if (reducedMotion.matches) return;
     clearAutoTimers();
     isTouring = true;
     restartProgressBar();
@@ -768,9 +773,7 @@
     clearAutoTimers();
     if (filosofiProgress) filosofiProgress.classList.remove('is-running', 'is-paused');
     selectPetal(targetIndex, opts);
-    if (!reducedMotion.matches) {
-      resumeTimer = window.setTimeout(startAutoTour, MANUAL_PAUSE_MS);
-    }
+    resumeTimer = window.setTimeout(startAutoTour, MANUAL_PAUSE_MS);
   }
 
   petalBtns.forEach((btn) => {

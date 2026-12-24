@@ -1,18 +1,18 @@
 /* Roti Kembang Waru Pak Bas — Kotagede Yogyakarta
    Dual Type: Gambarino (Display Serif) + General Sans (Body/UI)
-   Brand Palette: White (#FFFFFF), Light Grey (#F3F2F0), Mataram Crimson (#6E1511), Espresso Ink (#241B18), Grey Line (#D8D4D0); Mahogany wood grain for press buttons, the oven section and the footer; Gold (#C8962E) only for the order badge, status dot and embers */
+   Brand Palette: Cream (#F7F3EA), Deep Cream (#EFE9DC), Mataram Crimson (#6E1511), Espresso Ink (#241B18), Sand Line (#D9CFC1); Mahogany wood grain for press buttons, the oven section and the footer; Gold (#C8962E) only for the order badge, status dot and embers */
 
 :root {
-  --top-bg: #FFFFFF;
-  --bg: #FFFFFF;
-  --bg-alt: #F3F2F0;
-  --surface: #FFFFFF;
+  --top-bg: #F7F3EA;
+  --bg: #F7F3EA;
+  --bg-alt: #EFE9DC;
+  --surface: #F7F3EA;
   --primary: #6E1511;
   --ink: #6E1511;
   --body-ink: #241B18;
   --muted: #59524E;
   --gold: #C8962E;
-  --line: #D8D4D0;
+  --line: #D9CFC1;
 
   /* Mahogany buttons: the grain is stretched SVG noise, no image file */
   --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='90'%3E%3Cfilter id='s' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.16' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.05 0 0 0 0 0.01 3 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='320' height='90' filter='url(%23s)'/%3E%3C/svg%3E");
@@ -24,8 +24,8 @@
   /* underlines, active tabs, hover borders, focus ring; dark sections flip it */
   --mark: var(--primary);
   --accent: #6E1511;
-  --accent-ink: #FFFFFF;
-  --on-primary: #FFFFFF;
+  --accent-ink: #F7F3EA;
+  --on-primary: #F7F3EA;
   --on-primary-muted: #EDE4E2;
 
   --font-display: 'Gambarino', Georgia, 'Times New Roman', serif;
@@ -52,7 +52,9 @@
   --t-press: 150ms;
   --t-hover: 200ms;
   --t-ui: 450ms;
-  --t-wheel: 900ms;
+  --t-wheel: 1600ms;
+  /* gentler than --ease-move, which rushes through the middle of a turn */
+  --ease-wheel: cubic-bezier(0.45, 0.05, 0.25, 1);
   --stagger-line: 90ms;
 }
 
@@ -264,7 +266,8 @@ p {
 .preset-btn,
 .qty-btn,
 .petal-step-btn,
-.craft-tabs__btn {
+.craft-tabs__btn,
+.petal-nav__btn {
   background: var(--wood-grain), linear-gradient(var(--wood-top), var(--wood-bottom));
   color: var(--wood-ink);
   border: 1px solid var(--wood-rim);
@@ -279,7 +282,8 @@ p {
 .preset-btn:active,
 .qty-btn:active,
 .petal-step-btn:active,
-.craft-tabs__btn:active {
+.craft-tabs__btn:active,
+.petal-nav__btn:active {
   transform: translateY(3px);
   box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3), 0 1px 0 var(--wood-edge);
 }
@@ -290,7 +294,8 @@ p {
 .preset-btn:active::before,
 .qty-btn:active::before,
 .petal-step-btn:active::before,
-.craft-tabs__btn:active::before {
+.craft-tabs__btn:active::before,
+.petal-nav__btn:active::before {
   content: '';
   position: absolute;
   inset: -5px 0 0;
@@ -328,7 +333,8 @@ p {
   .preset-btn:hover,
   .qty-btn:hover,
   .petal-step-btn:hover,
-  .craft-tabs__btn:hover {
+  .craft-tabs__btn:hover,
+  .petal-nav__btn:hover {
     filter: brightness(1.12);
   }
   .link:hover {
@@ -735,26 +741,28 @@ p {
 .petal-nav {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.35rem 0;
+  gap: 0.6rem 0.5rem;
 }
 
 .petal-nav__btn {
+  position: relative;
   min-height: 2.65rem;
   padding: 0.4rem 0.45rem;
   text-align: center;
-  color: var(--body-ink);
   font-size: var(--step-small);
-  font-weight: 500;
-  transition: background-color 280ms var(--ease-fluid), color 280ms var(--ease-fluid), border-color 280ms ease, transform 220ms var(--ease-out);
-  border-bottom: 2px solid var(--line);
+  font-weight: 600;
 }
 
-.petal-nav__btn,
+/* Selected petal stays pressed in, ringed like the order presets */
+.petal-nav__btn.is-active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3), 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+}
+
 .top-box__feat {
   position: relative;
 }
 
-.petal-nav__btn::after,
 .top-box__feat::after {
   content: '';
   position: absolute;
@@ -766,25 +774,9 @@ p {
   transition: transform var(--t-ui) var(--ease-move);
 }
 
-.petal-nav__btn.is-active::after,
 .top-box__feat.is-current::after {
   transform: none;
   transform-origin: left;
-}
-
-.petal-nav__btn:active {
-  transform: scale(0.97);
-}
-
-.petal-nav__btn.is-active {
-  color: var(--primary);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .petal-nav__btn:not(.is-active):hover {
-    border-color: var(--mark);
-    color: var(--primary);
-  }
 }
 
 .showcase__stage {
@@ -818,7 +810,7 @@ p {
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition: fill var(--t-wheel) var(--ease-move), stroke var(--t-wheel) var(--ease-move), transform var(--t-wheel) var(--ease-move);
+  transition: fill var(--t-wheel) var(--ease-wheel), stroke var(--t-wheel) var(--ease-wheel), transform var(--t-wheel) var(--ease-wheel);
   transform-origin: 250px 250px;
 }
 
@@ -848,7 +840,8 @@ p {
   text-anchor: middle;
   dominant-baseline: middle;
   transform-origin: 250px 250px;
-  transition: fill var(--t-wheel) var(--ease-move), transform var(--t-wheel) var(--ease-move);
+  /* the text colour flips quickly mid-turn, so it never fades into the petal behind it */
+  transition: fill 240ms linear calc(var(--t-wheel) / 2 - 120ms), transform var(--t-wheel) var(--ease-wheel);
 }
 
 .octofoil__label.is-active {
@@ -859,7 +852,7 @@ p {
 .octofoil__pointer {
   transform-origin: 250px 250px;
   transform: rotate(var(--pointer-deg, 0deg));
-  transition: transform var(--t-wheel) var(--ease-move);
+  transition: transform var(--t-wheel) var(--ease-wheel);
   pointer-events: none;
 }
 
@@ -883,14 +876,19 @@ p {
   border: 2px solid var(--mark);
   overflow: clip;
   pointer-events: none;
+  /* same veiled wood as the other red panels, showing through the cut-out photo */
+  background: linear-gradient(rgb(110 21 17 / 0.7), rgb(110 21 17 / 0.7)), var(--wood-grain) center / 320px 90px, var(--primary);
 }
 
 .octofoil__bread img {
+  background: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* centred, so the shadow does not swing round as the loaf turns */
+  filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.55));
   transform: scale(1.52) rotate(calc(-22.5deg + var(--bread-rot, 0deg)));
-  transition: transform var(--t-wheel) var(--ease-move);
+  transition: transform var(--t-wheel) var(--ease-wheel);
 }
 
 .petal-card {
@@ -905,16 +903,11 @@ p {
   min-height: 14.5rem;
 }
 
+/* Not shown, but still animated: its animationend is what turns the wheel */
 .petal-card__progress {
-  height: 3px;
-  background: var(--line);
+  height: 0;
   overflow: clip;
-  opacity: 0;
-  transition: opacity 280ms var(--ease-fluid);
-}
-
-.petal-card__progress.is-running {
-  opacity: 1;
+  visibility: hidden;
 }
 
 .petal-card__progress.is-running.is-paused > span {
@@ -1998,14 +1991,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .octofoil__wedge,
-  .octofoil__label,
-  .octofoil__pointer,
-  .octofoil__bread img,
   .petal-nav__btn,
   .petal-card__content,
-  .petal-card__progress,
-  .petal-nav__btn::after,
   .top-box__feat::after,
   .route-tabs::after,
   .faq__item::details-content,
@@ -2015,11 +2002,6 @@ p {
   .top-box__order,
   #sum-harga {
     transition: none;
-  }
-
-  .petal-card__progress.is-running > span {
-    animation: none;
-    transform: scaleX(1);
   }
 }
 
