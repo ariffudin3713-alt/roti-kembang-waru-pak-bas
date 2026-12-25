@@ -6,6 +6,34 @@
   /* ---------- 0. BILINGUAL DICTIONARY (ID & EN) ---------- */
   const I18N = {
     id: {
+      altHero: 'Tiga roti kembang waru berkelopak delapan berwarna cokelat keemasan di samping cetakan besi tempa dan tungku bara arang',
+      altArsip: 'Foto arsip hitam putih gerbang batu berukir kompleks makam di Kotagede',
+      altGapura: 'Gapura batu bertingkat dan tembok bata merah Masjid Gedhe Mataram Kotagede di bawah pohon besar',
+      altRoti: 'Tampak atas satu buah Roti Kembang Waru delapan kelopak berwarna cokelat keemasan',
+      altCetakan: 'Roti kembang waru matang berdampingan dengan cetakan besi delapan kelopak di meja kayu tua',
+      altOven: 'Oven kotak plat besi tradisional dengan bara arang menyala di kolong bawah dan di atas tutup besi',
+      altBesek: 'Empat buah roti kembang waru keemasan disusun di atas daun pisang dalam anyaman besek bambu',
+      altMasjid: 'Pendopo kayu Masjid Gedhe Mataram Kotagede yang menyala hangat di waktu senja',
+      altPasar: 'Fasad pintu depan Pasar Legi Kotagede dengan aksara Jawa sebagai patokan utama menuju Kampung Bumen',
+      altGang: 'Sudut tembok putih klasik dan tanaman berbunga di gang kawasan pusaka Kotagede Yogyakarta',
+      ariaTopBox: 'Fitur cepat dan navigasi',
+      ariaStatus: 'Status jam dapur saat ini',
+      ariaNav: 'Fitur penting',
+      ariaOrder: 'Lompat ke meja pesan roti',
+      ariaAsta: 'Delapan unsur Asta Brata',
+      ariaWheel: 'Diagram delapan kelopak Roti Kembang Waru',
+      ariaPrev: 'Kelopak sebelumnya',
+      ariaNext: 'Kelopak berikutnya',
+      ariaStages: 'Tahap pembuatan roti',
+      ariaPresets: 'Pilihan cepat skenario pesanan',
+      ariaRows: 'Pengatur jumlah paket',
+      ariaMap: 'Peta skematik lorong Pasar Legi menuju Kampung Bumen',
+      ariaRoute: 'Pilih kendaraan menuju lokasi',
+      mapTitle: 'Skema lorong dari Pasar Legi Kotagede ke Dapur Pak Bas di Kampung Bumen KG III/452',
+      lblPreview: 'Pratinjau pesan otomatis ke penjual',
+      errPast: 'Tanggal ambil sudah lewat. Pilih hari ini atau sesudahnya.',
+      errLead1: 'Pesanan di atas 25 buah perlu dipesan minimal H-1. Ganti tanggal ambil.',
+      errLead2: 'Pesanan di atas 60 buah perlu dipesan minimal H-2. Ganti tanggal ambil.',
       pageTitle: 'Roti Kembang Waru Pak Bas — Warisan Panggang Arang Kotagede Sejak 1983',
       pageDesc:
         'Roti manis delapan kelopak warisan Mataram Islam yang dipanggang bara arang oleh Pak Basiran Basis Hargito dan Bu Gidah di Kampung Bumen, Kotagede, Yogyakarta sejak 1983.',
@@ -37,7 +65,7 @@
       introStmt: 'Dahulu sajian bangsawan Mataram Islam. Kini dipanggang setiap hari di Kampung Bumen.',
       introBody: 'Bentuknya meniru bunga pohon waru di sekitar Pasar Legi Kotagede. Bahannya telur ayam kampung, terigu, gula, dan mentega.',
       introCap1: 'Gerbang kompleks makam di Kotagede. Foto arsip Foto Zindler, koleksi KITLV.',
-      introCap2: 'Gapura Masjid Agung Kotagede.',
+      introCap2: 'Gapura Masjid Gedhe Mataram Kotagede.',
       filoTitle: 'Delapan kelopak waru',
       filoIntro:
         'Tiap sisi roti melambangkan Asta Brata: delapan unsur alam pedoman hidup bijak. Ketuk kelopak mana saja untuk membaca maknanya.',
@@ -78,7 +106,7 @@
       preset3: 'Syukuran (50 buah)',
       sumCountLabel: 'Total roti',
       sumTipLabel: 'Saran pesan',
-      sumFreshLabel: 'Awet suhu ruang',
+      sumFreshLabel: 'Awet sampai',
       sumTotalLabel: 'Estimasi total',
       lblNama: 'Nama pemesan',
       phNama: 'Contoh: Rina Suryani',
@@ -135,6 +163,34 @@
         'Foto kawasan Kotagede: <a href="https://commons.wikimedia.org/w/index.php?curid=165316270">“Pintu depan Pasar Legi Kotagede”</a> oleh Meniirtjakarintan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/110488559">“Masjid Gedhe Mataram Kotagede”</a> oleh Arry gunawan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/w/index.php?curid=103508592">“Poort van de begraafplaats te Kotagede, KITLV 54354”</a> oleh Foto Zindler (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Kawasan_Roemah_Indisch_Kotagede_Yogyakarta.jpg">“Kawasan Roemah Indisch Kotagede Yogyakarta”</a> oleh Aqilla Rahmi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), dan <a href="https://commons.wikimedia.org/w/index.php?curid=81357497">“Gapura Masjid Agung Kotagede”</a> oleh Fandy Aprianto Rohman (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) via Wikimedia Commons. Visual ilustrasi roti dan tungku dibuat khusus untuk karya kompetisi VibeIT 2026.'
     },
     en: {
+      altHero: 'Three golden eight-petaled kembang waru breads beside a wrought-iron mold and a charcoal hearth',
+      altArsip: 'Black and white archive photo of the carved stone gate of a burial complex in Kotagede',
+      altGapura: 'Tiered stone gateway and red brick wall of the Great Mataram Mosque of Kotagede under a large tree',
+      altRoti: 'Top view of one golden eight-petaled Roti Kembang Waru',
+      altCetakan: 'Baked kembang waru bread next to an eight-petaled iron mold on an old wooden table',
+      altOven: 'Traditional sheet-iron box oven with glowing charcoal underneath and on top of the lid',
+      altBesek: 'Four golden kembang waru breads on banana leaves in a woven bamboo besek',
+      altMasjid: 'Warmly lit wooden pavilion of the Great Mataram Mosque of Kotagede at dusk',
+      altPasar: 'Front entrance of Pasar Legi Kotagede with Javanese script, the main landmark on the way to Kampung Bumen',
+      altGang: 'Classic white wall and flowering plants in a lane of the Kotagede heritage area, Yogyakarta',
+      ariaTopBox: 'Quick features and navigation',
+      ariaStatus: 'Current kitchen status',
+      ariaNav: 'Main sections',
+      ariaOrder: 'Jump to the order desk',
+      ariaAsta: 'Eight elements of Asta Brata',
+      ariaWheel: 'Eight-petal diagram of Roti Kembang Waru',
+      ariaPrev: 'Previous petal',
+      ariaNext: 'Next petal',
+      ariaStages: 'Bread making stages',
+      ariaPresets: 'Quick order presets',
+      ariaRows: 'Package quantities',
+      ariaMap: 'Schematic map of the lane from Pasar Legi to Kampung Bumen',
+      ariaRoute: 'Choose how you get there',
+      mapTitle: 'Lane map from Pasar Legi Kotagede to Pak Bas’s kitchen in Kampung Bumen KG III/452',
+      lblPreview: 'Preview of the automatic message to the seller',
+      errPast: 'That pickup date has passed. Choose today or later.',
+      errLead1: 'Orders above 25 pieces need at least 1 day. Change the pickup date.',
+      errLead2: 'Orders above 60 pieces need at least 2 days. Change the pickup date.',
       pageTitle: 'Roti Kembang Waru Pak Bas — Charcoal-Baked Heritage Bread in Kotagede Since 1983',
       pageDesc:
         'Eight-petaled Javanese heritage sweet bread baked over wood charcoal by Pak Basiran Basis Hargito and Bu Gidah in Kampung Bumen, Kotagede, Yogyakarta since 1983.',
@@ -166,7 +222,7 @@
       introStmt: 'Once served to Mataram Islam nobility. Now baked every day in Kampung Bumen.',
       introBody: 'Its shape follows the waru flowers around Pasar Legi Kotagede. It is made with free-range eggs, flour, sugar, and butter.',
       introCap1: 'Gate of the Kotagede burial complex. Archive photo by Foto Zindler, KITLV collection.',
-      introCap2: 'Gateway of the Great Mosque of Kotagede.',
+      introCap2: 'Gateway of the Great Mataram Mosque of Kotagede.',
       filoTitle: 'Eight waru petals',
       filoIntro:
         'Each petal embodies Asta Brata: eight natural elements guiding wise living. Tap any petal to read its meaning.',
@@ -891,14 +947,29 @@
     }).format(dateObj);
   }
 
+  // Local calendar date, `days` from today, in the format a date input uses
+  function isoDate(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
   function setDefaultDate() {
     if (!inputTanggal) return;
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const yyyy = tomorrow.getFullYear();
-    const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-    const dd = String(tomorrow.getDate()).padStart(2, '0');
-    inputTanggal.value = `${yyyy}-${mm}-${dd}`;
+    inputTanggal.min = isoDate(0);
+    inputTanggal.value = isoDate(1);
+  }
+
+  // An empty date is allowed: the message then says the kitchen's schedule decides
+  function blockedByDate(totalBiji) {
+    const value = inputTanggal && inputTanggal.value;
+    if (!value) return false;
+    const lead = totalBiji > 60 ? 2 : totalBiji > 25 ? 1 : 0;
+    const key = value < isoDate(0) ? 'errPast' : value < isoDate(lead) ? `errLead${lead}` : '';
+    if (!key) return false;
+    showFeedback(I18N[currentLang][key]);
+    inputTanggal.focus();
+    return true;
   }
 
   function renderOrderRows() {
@@ -1027,7 +1098,7 @@
         : '- Mohon info ketersediaan panggangan Roti Kembang Waru hari ini';
 
     return [
-      'Sugeng siang Pak Bas & Admin Roti Kembang Waru,',
+      'Nuwun sewu Pak Bas & Admin Roti Kembang Waru,',
       `Saya ${nama} ingin memesan Roti Kembang Waru:`,
       '',
       daftarPesanan,
@@ -1075,7 +1146,7 @@
     flight.onfinish = flight.oncancel = () => bread.remove();
   }
 
-  let shownHarga = 0;
+  let shownHarga = computeTotals().totalHarga; // matches the price already in the HTML
   let hargaFrame = 0;
 
   function rollHarga(target) {
@@ -1117,6 +1188,7 @@
       const nextText = formatRupiah(totals.totalHarga);
       if (sumHargaEl.textContent !== nextText) {
         if (reducedMotion.matches) {
+          shownHarga = totals.totalHarga;
           sumHargaEl.textContent = nextText;
         } else {
           rollHarga(totals.totalHarga);
@@ -1145,10 +1217,10 @@
           base.setDate(base.getDate() + 6);
           sumAwetEl.textContent = formatDateLocalized(base);
         } else {
-          sumAwetEl.textContent = isEn ? '5–7 days' : '5–7 hari';
+          sumAwetEl.textContent = isEn ? '5–7 days after pickup' : '5–7 hari setelah diambil';
         }
       } else {
-        sumAwetEl.textContent = isEn ? '5–7 days' : '5–7 hari';
+        sumAwetEl.textContent = isEn ? '5–7 days after pickup' : '5–7 hari setelah diambil';
       }
     }
 
@@ -1202,6 +1274,7 @@
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const totals = computeTotals();
+      if (blockedByDate(totals.totalBiji)) return;
       const text = buildOrderMessage(totals);
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
       showFeedback(
@@ -1216,6 +1289,7 @@
   if (btnSalinIg) {
     btnSalinIg.addEventListener('click', async () => {
       const totals = computeTotals();
+      if (blockedByDate(totals.totalBiji)) return;
       const text = buildOrderMessage(totals);
       let copied = false;
 
@@ -1283,7 +1357,7 @@
       } else if (hour >= 8 && hour < 20) {
         label = isEn ? `Open now · ${jamStr}` : `Buka · ${jamStr}`;
       } else {
-        label = isEn ? `Opens 08:00 · ${jamStr}` : `Tutup · Buka 08.00`;
+        label = isEn ? 'Closed · opens 08:00' : 'Tutup · buka 08.00';
       }
 
       if (statusDapurEl) statusDapurEl.textContent = label;
@@ -1385,6 +1459,9 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => el.setAttribute('alt', dict[el.dataset.i18nAlt]));
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', dict[el.dataset.i18nAria]));
+
     const mapKitchenLbl = document.getElementById('map-kitchen-label');
     if (mapKitchenLbl) mapKitchenLbl.textContent = dict.mapKitchen;
 
@@ -1424,6 +1501,7 @@
   setDefaultDate();
   applyLanguage(currentLang);
   startAutoTour();
+  setInterval(updateKitchenStatus, 30000);
   fitFooterWordmark();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
